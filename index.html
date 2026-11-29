@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pramila Joshi Fitness & Wellness Coaching</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        sage: {
+                            50: '#f4f7f4',
+                            100: '#e5ebe5',
+                            600: '#587a58',
+                            700: '#445f44',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-sage-50 text-emerald-900 antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- Notification / Promo Banner -->
+    <div class="bg-emerald-800 text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium sticky top-0 z-50 shadow-md">
+        <span class="bg-emerald-700 text-emerald-100 text-xs px-2 py-0.5 rounded-full uppercase tracking-wider font-bold mr-2">Transform Today</span>
+        <span>✨ Start your <strong class="underline">1-Week Coaching Trial</strong> and begin your wellness journey today!</span>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="bg-white/90 backdrop-blur-md sticky top-[38px] sm:top-[42px] z-40 border-b border-emerald-100 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full bg-emerald-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-emerald-600/30">
+                    PJ
+                </div>
+                <div>
+                    <span class="text-lg font-bold tracking-tight block text-emerald-900">Pramila Joshi</span>
+                    <span class="text-xs text-emerald-600 font-medium block">Holistic Fitness & Wellness Coach</span>
+                </div>
+            </div>
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-emerald-800">
+                <a href="#about" class="hover:text-emerald-600 transition">About</a>
+                <a href="#transformations" class="hover:text-emerald-600 transition">Success Stories</a>
+                <a href="#services" class="hover:text-emerald-600 transition">Programs</a>
+                <a href="#apply" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl shadow-md shadow-emerald-600/20 transition transform hover:-translate-y-0.5">Book Now</a>
+            </nav>
+            <div class="md:hidden">
+                <a href="#apply" class="bg-emerald-600 text-white text-xs px-4 py-2 rounded-lg font-medium shadow">Book Now</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-32 bg-gradient-to-b from-emerald-50/50 to-sage-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-emerald-100/80 text-emerald-800 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+                        <i class="fa-solid fa-leaf text-emerald-600"></i>
+                        <span>Transform Your Body, Mind & Life</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-emerald-950 tracking-tight leading-tight">
+                        Reclaim Your Strength With <span class="text-emerald-600">Pramila Joshi</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-emerald-800/80 max-w-2xl mx-auto lg:mx-0">
+                        Specialized fitness coaching tailored for women, moms, and busy professionals. Build sustainable habits, lose fat, regain energy, and feel confident in your own skin.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#apply" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white text-center font-semibold px-8 py-4 rounded-xl shadow-xl shadow-emerald-600/30 transition transform hover:-translate-y-0.5 flex items-center justify-center space-x-2">
+                            <span>Book 1-Week Trial</span>
+                            <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </a>
+                        <a href="#services" class="w-full sm:w-auto bg-white hover:bg-emerald-50 text-emerald-900 border border-emerald-200 text-center font-semibold px-6 py-4 rounded-xl shadow-sm transition">
+                            Explore Services
+                        </a>
+                    </div>
+                    <div class="pt-6 grid grid-cols-3 gap-4 border-t border-emerald-200/60 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-2xl font-bold text-emerald-900">500+</p>
+                            <p class="text-xs text-emerald-700">Lives Transformed</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-bold text-emerald-900">100%</p>
+                            <p class="text-xs text-emerald-700">Customized Plans</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-bold text-emerald-900">24/7</p>
+                            <p class="text-xs text-emerald-700">Dedicated Support</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hero Image Card / Visual element -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="absolute -inset-1.5 bg-gradient-to-r from-emerald-600 to-sage-600 rounded-3xl blur-lg opacity-30 animate-pulse"></div>
+                        <div class="relative bg-white p-4 sm:p-6 rounded-3xl shadow-2xl border border-emerald-100">
+                            <img src="https://placehold.co/600x700/e6f4ea/047857?text=Pramila+Joshi+Fitness" alt="Pramila Joshi Coaching" class="w-full h-80 sm:h-96 object-cover rounded-2xl shadow-inner mb-6" onerror="this.src='https://placehold.co/600x700/d1fae5/065f46?text=Fitness+Coach'">
+                            <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-100 flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-emerald-600 rounded-xl flex items-center justify-center text-white text-xl flex-shrink-0 shadow-md">
+                                    <i class="fa-solid fa-sparkles"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-emerald-900 text-sm sm:text-base">Welcome Coaching Experience</h4>
+                                    <p class="text-xs sm:text-sm text-emerald-700">Begin with a 1-Week Trial to experience personalized guidance firsthand!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="inline-block bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
+                        Meet Your Coach
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-emerald-950">
+                        Empowering You To Discover Your Strongest Self
+                    </h2>
+                    <p class="text-emerald-800/80 leading-relaxed">
+                        Hi, I am Pramila Joshi. As a dedicated fitness and wellness coach, my mission is to help women and individuals break through plateaus, eliminate fatigue, and build balanced lifestyles without starvation or exhausting, unrealistic gym routines.
+                    </p>
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <p class="text-sm text-emerald-900 font-medium">Personalized workout routines fit for home or gym.</p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <p class="text-sm text-emerald-900 font-medium">Sustainable nutrition guidance that fits your cultural preferences and family life.</p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <p class="text-sm text-emerald-900 font-medium">Constant accountability, check-ins, and holistic mindset coaching.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <img src="https://placehold.co/400x500/d1fae5/065f46?text=Workout" alt="Workout session" class="rounded-2xl shadow-lg w-full h-64 object-cover">
+                        <div class="bg-emerald-900 text-white p-6 rounded-2xl shadow-lg text-center">
+                            <p class="text-3xl font-extrabold text-emerald-300">98%</p>
+                            <p class="text-xs text-emerald-100 mt-1">Client Satisfaction Rate</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <div class="bg-emerald-50 p-6 rounded-2xl border border-emerald-100 text-emerald-900">
+                            <i class="fa-solid fa-heart-pulse text-emerald-600 text-2xl mb-2"></i>
+                            <h4 class="font-bold text-sm">Holistic Care</h4>
+                            <p class="text-xs text-emerald-700 mt-1">Focusing on physical vitality and mental peace.</p>
+                        </div>
+                        <img src="https://placehold.co/400x500/e6f4ea/047857?text=Wellness" alt="Wellness" class="rounded-2xl shadow-lg w-full h-64 object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Highlights -->
+    <section id="services" class="py-20 bg-sage-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Tailored Programs</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-emerald-950">Choose Your Path to Wellness</h2>
+                <p class="text-emerald-800/80">Every program begins with our <strong class="text-emerald-900">1-Week Coaching Trial</strong> to ensure the perfect fit for your lifestyle.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Plan 1 -->
+                <div class="bg-white rounded-3xl p-8 shadow-lg border border-emerald-100 flex flex-col justify-between hover:border-emerald-500 transition relative">
+                    <div class="absolute -top-3 right-6 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Popular</div>
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-emerald-950 mb-2">1-on-1 Personal Coaching</h3>
+                        <p class="text-xs text-emerald-600 font-medium mb-4">Fully customized for your individual goals</p>
+                        <p class="text-emerald-800/80 text-sm mb-6">Custom workout splits, personalized macro-based diet plans, weekly video check-ins, and 24/7 WhatsApp support.</p>
+                        <ul class="space-y-3 text-xs text-emerald-900 font-medium mb-8">
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Custom Workout Design</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Diet & Recipe Planning</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Weekly Progress Review</span></li>
+                        </ul>
+                    </div>
+                    <a href="#apply" class="w-full bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-900 font-semibold py-3 rounded-xl text-center text-sm transition border border-emerald-200">
+                        Book Now
+                    </a>
+                </div>
+
+                <!-- Plan 2 -->
+                <div class="bg-white rounded-3xl p-8 shadow-lg border border-emerald-100 flex flex-col justify-between hover:border-emerald-500 transition">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-emerald-950 mb-2">Moms & Women Fitness Group</h3>
+                        <p class="text-xs text-emerald-600 font-medium mb-4">Community-driven transformation</p>
+                        <p class="text-emerald-800/80 text-sm mb-6">Designed specially for mothers juggling kids, career, and household duties. Quick home workouts and supportive community.</p>
+                        <ul class="space-y-3 text-xs text-emerald-900 font-medium mb-8">
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Postpartum Safe Routines</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Time-saving 30-min Workouts</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Private Community Access</span></li>
+                        </ul>
+                    </div>
+                    <a href="#apply" class="w-full bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-900 font-semibold py-3 rounded-xl text-center text-sm transition border border-emerald-200">
+                        Book Now
+                    </a>
+                </div>
+
+                <!-- Plan 3 -->
+                <div class="bg-white rounded-3xl p-8 shadow-lg border border-emerald-100 flex flex-col justify-between hover:border-emerald-500 transition">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-apple-whole"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-emerald-950 mb-2">Nutrition & Habit Reset</h3>
+                        <p class="text-xs text-emerald-600 font-medium mb-4">Focus on dietary transformation</p>
+                        <p class="text-emerald-800/80 text-sm mb-6">Fix your gut health, overcome emotional eating, and learn how to fuel your body correctly without giving up your favorite foods.</p>
+                        <ul class="space-y-3 text-xs text-emerald-900 font-medium mb-8">
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Personalized Calorie Targets</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Gut Health & Energy Blueprint</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Healthy Recipe Guides</span></li>
+                        </ul>
+                    </div>
+                    <a href="#apply" class="w-full bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-900 font-semibold py-3 rounded-xl text-center text-sm transition border border-emerald-200">
+                        Book Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application / Intake Form Section -->
+    <section id="apply" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-emerald-900 to-emerald-950 rounded-3xl p-6 sm:p-12 shadow-2xl text-white relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-64 h-64 bg-emerald-800 rounded-full blur-3xl opacity-40"></div>
+                
+                <div class="relative z-10 text-center max-w-2xl mx-auto mb-10 space-y-3">
+                    <span class="bg-emerald-800/80 text-emerald-200 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider border border-emerald-700">Get Started Today</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Book Your 1-Week Coaching Trial</h2>
+                    <p class="text-emerald-200 text-sm sm:text-base">Please fill out your details below so Pramila Joshi can customize the best coaching program for your lifestyle and goals.</p>
+                </div>
+
+                <form id="intakeForm" class="relative z-10 space-y-6 bg-white text-emerald-950 p-6 sm:p-10 rounded-2xl shadow-xl">
+                    <div id="formSuccess" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-900 p-6 rounded-xl text-center space-y-3">
+                        <div class="w-14 h-14 bg-emerald-600 text-white rounded-full flex items-center justify-center text-2xl mx-auto shadow-md">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Application Submitted Successfully!</h3>
+                        <p class="text-sm text-emerald-700">Thank you! Pramila Joshi and her team have received your details. Your 1-week trial booking is confirmed, and we will contact you via phone/email shortly to get started.</p>
+                        <button type="button" onclick="resetForm()" class="mt-4 bg-emerald-600 text-white text-xs px-5 py-2.5 rounded-lg font-semibold shadow hover:bg-emerald-700 transition">Submit Another Response</button>
+                    </div>
+
+                    <div id="formFields" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <!-- Name -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Full Name <span class="text-red-500">*</span></label>
+                                <input type="text" id="fullName" required placeholder="e.g. Priya Sharma" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
+                            </div>
+                            <!-- Age -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Age <span class="text-red-500">*</span></label>
+                                <input type="number" id="age" min="15" max="90" required placeholder="e.g. 32" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <!-- Occupation -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Occupation <span class="text-red-500">*</span></label>
+                                <input type="text" id="occupation" required placeholder="e.g. Software Engineer / Homemaker" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
+                            </div>
+                            <!-- Marital Status -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Marital Status <span class="text-red-500">*</span></label>
+                                <select id="maritalStatus" required class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
+                                    <option value="" disabled selected>Select marital status</option>
+                                    <option value="Single">Single</option>
+                                    <option value="Married">Married</option>
+                                    <option value="Divorced">Divorced</option>
+                                    <option value="Widowed">Widowed</option>
+                                    <option value="In a Relationship">In a Relationship</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <!-- No. of Kids -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">No. Of Kids <span class="text-red-500">*</span></label>
+                                <select id="numKids" onchange="toggleKidsAgeField()" required class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
+                                    <option value="" disabled selected>Select number of kids</option>
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4+">4 or more</option>
+                                </select>
+                            </div>
+                            <!-- Kids Age -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Kids Age (Mention all kids ages)</label>
+                                <input type="text" id="kidsAge" placeholder="e.g. 5 years, 8 years" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
+                            </div>
+                        </div>
+
+                        <!-- What other services tried -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">What other services you have already tried in other places?</label>
+                            <input type="text" id="otherServices" placeholder="e.g. Gym membership, Keto diet, Yoga classes, F45, None" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
+                        </div>
+
+                        <!-- Mention your problem -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Mention Your Main Problem / Goal <span class="text-red-500">*</span></label>
+                            <textarea id="problem" rows="4" required placeholder="Tell us about your fitness struggles, weight plateau, post-pregnancy body concerns, lack of energy, or what you want to achieve..." class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50"></textarea>
+                        </div>
+
+                        <div class="pt-2">
+                            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-emerald-600/30 transition transform hover:-translate-y-0.5 text-base flex items-center justify-center space-x-2">
+                                <span>Book Now & Start 1-Week Trial</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <p class="text-xs text-center text-emerald-700 mt-3 font-medium">🔒 Your information is confidential and used solely for personalized fitness planning.</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials / Success Stories -->
+    <section id="transformations" class="py-20 bg-sage-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Success Stories</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-emerald-950">Real Women, Real Transformations</h2>
+                <p class="text-emerald-800/80">See how Pramila Joshi's coaching changed lives across the community.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-8 rounded-3xl shadow-md border border-emerald-100 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex text-amber-400 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-emerald-900 text-sm leading-relaxed">"As a mom of two toddlers, I had zero time for myself. Pramila’s program fit seamlessly into my routine. I lost 8kgs and gained my confidence back!"</p>
+                    </div>
+                    <div class="flex items-center space-x-3 pt-6 mt-6 border-t border-emerald-50">
+                        <div class="w-10 h-10 rounded-full bg-emerald-200 flex items-center justify-center font-bold text-emerald-800 text-sm">SN</div>
+                        <div>
+                            <h4 class="text-xs font-bold text-emerald-950">Sunita Nair</h4>
+                            <p class="text-[10px] text-emerald-600">Mother of 2, Verified Client</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-8 rounded-3xl shadow-md border border-emerald-100 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex text-amber-400 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-emerald-900 text-sm leading-relaxed">"I tried everything from crash diets to random gym memberships with no results. Pramila's diet guidance and custom workouts made fat loss feel sustainable and simple."</p>
+                    </div>
+                    <div class="flex items-center space-x-3 pt-6 mt-6 border-t border-emerald-50">
+                        <div class="w-10 h-10 rounded-full bg-emerald-200 flex items-center justify-center font-bold text-emerald-800 text-sm">AK</div>
+                        <div>
+                            <h4 class="text-xs font-bold text-emerald-950">Ananya Kapoor</h4>
+                            <p class="text-[10px] text-emerald-600">Working Professional</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-8 rounded-3xl shadow-md border border-emerald-100 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex text-amber-400 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-emerald-900 text-sm leading-relaxed">"The 1-week trial convinced me instantly. The level of personal attention and constant check-ins from Pramila is unmatched anywhere else."</p>
+                    </div>
+                    <div class="flex items-center space-x-3 pt-6 mt-6 border-t border-emerald-50">
+                        <div class="w-10 h-10 rounded-full bg-emerald-200 flex items-center justify-center font-bold text-emerald-800 text-sm">RP</div>
+                        <div>
+                            <h4 class="text-xs font-bold text-emerald-950">Ritu Patel</h4>
+                            <p class="text-[10px] text-emerald-600">Entrepreneur</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-emerald-950 text-emerald-200 py-12 border-t border-emerald-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <div>
+                <div class="flex items-center justify-center md:justify-start space-x-3 mb-2">
+                    <div class="w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center text-white font-bold text-sm">PJ</div>
+                    <span class="text-white font-bold text-base">Pramila Joshi Fitness</span>
+                </div>
+                <p class="text-xs text-emerald-400">Holistic fitness coaching for sustainable health and strength.</p>
+            </div>
+            <div class="text-xs text-emerald-400">
+                &copy; 2026 Pramila Joshi. All rights reserved. Inspired by professional wellness programs.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script to handle form submission -->
+    <script>
+        function toggleKidsAgeField() {
+            const numKids = document.getElementById('numKids').value;
+            const kidsAgeInput = document.getElementById('kidsAge');
+            if(numKids === "0") {
+                kidsAgeInput.value = "N/A";
+                kidsAgeInput.disabled = true;
+            } else {
+                if(kidsAgeInput.value === "N/A") kidsAgeInput.value = "";
+                kidsAgeInput.disabled = false;
+            }
+        }
+
+        document.getElementById('intakeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data for potential processing or display
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                age: document.getElementById('age').value,
+                occupation: document.getElementById('occupation').value,
+                maritalStatus: document.getElementById('maritalStatus').value,
+                numKids: document.getElementById('numKids').value,
+                kidsAge: document.getElementById('kidsAge').value,
+                otherServices: document.getElementById('otherServices').value,
+                problem: document.getElementById('problem').value
+            };
+
+            // Switch view to success message
+            document.getElementById('formFields').classList.add('hidden');
+            document.getElementById('formSuccess').classList.remove('hidden');
+            
+            // Scroll slightly to top of form
+            document.getElementById('apply').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        function resetForm() {
+            document.getElementById('intakeForm').reset();
+            document.getElementById('formSuccess').classList.add('hidden');
+            document.getElementById('formFields').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
