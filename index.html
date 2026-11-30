@@ -486,35 +486,12 @@
             </div>
             <div class="flex flex-col md:items-end gap-2 text-xs text-emerald-400">
                 <span>&copy; 2026 Pramila Joshi. All rights reserved. Inspired by professional wellness programs.</span>
-                <button type="button" onclick="openLeadsModal()" class="text-[11px] text-emerald-400 hover:text-emerald-200 underline transition">
-                    🔒 Coach Leads View (<span id="leadsCountBadge">0</span>)
-                </button>
+               
             </div>
         </div>
     </footer>
 
-    <!-- Coach Leads Modal -->
-    <div id="leadsModal" class="fixed inset-0 z-50 hidden bg-emerald-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-emerald-200 overflow-hidden">
-            <div class="bg-emerald-900 text-white px-6 py-4 flex items-center justify-between">
-                <div>
-                    <h3 class="text-lg font-bold">Saved Booking Leads</h3>
-                    <p class="text-xs text-emerald-200">Live submissions saved to your Firebase database</p>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="exportLeadsCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 text-xs font-bold transition">
-                        ⬇ Export CSV
-                    </button>
-                    <button type="button" onclick="closeLeadsModal()" class="p-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white text-sm font-bold">
-                        ✕
-                    </button>
-                </div>
-            </div>
-            <div id="leadsListContainer" class="p-6 overflow-y-auto space-y-4 bg-sage-50 flex-1">
-                <p class="text-sm text-emerald-700 text-center py-8">Loading saved leads...</p>
-            </div>
-        </div>
-    </div>
+    
 
     <!-- Script to handle form submission & Firebase Firestore storage -->
     <script type="module">
