@@ -1436,7 +1436,8 @@
           const leadData = {
             sourcePage: 'Holistic Wellness Transformation Page',
             selectedPlan: planLabel,
-            amountPaid: amount,
+            amountPaid: Number(amount) || 0,
+            amountFormatted: Number(amount) > 0 ? `₹${Number(amount).toLocaleString('en-IN')}` : '₹0 (Free Assessment)',
             currency: 'INR',
             fullName: document.getElementById('full-name')?.value.trim() || '',
             age: document.getElementById('age')?.value.trim() || '',
@@ -1461,6 +1462,8 @@
             try {
               const payload = {
                 ...leadData,
+                amountPaid: 0,
+                amountFormatted: '₹0 (Free Assessment)',
                 upiTransactionId: 'N/A (Free Assessment)',
                 upiIdPaidTo: COACH_UPI_ID,
                 paymentMethod: 'Free Assessment Booking',
@@ -1519,6 +1522,8 @@
           try {
             const finalPayload = {
               ...pendingLeadRecord,
+              amountPaid: Number(pendingLeadRecord.amountPaid) || 0,
+              amountFormatted: `₹${(Number(pendingLeadRecord.amountPaid) || 0).toLocaleString('en-IN')}`,
               upiTransactionId: utr,
               upiIdPaidTo: COACH_UPI_ID,
               paymentMethod: 'UPI + WhatsApp Receipt',
