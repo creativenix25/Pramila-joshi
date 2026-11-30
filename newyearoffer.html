@@ -1,658 +1,756 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fit With Pramila Joshi | Holistic Fitness & Wellness for Women (30–50)</title>
-  <!-- Google Fonts: Inter & Playfair Display -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            serif: ['Playfair Display', 'serif'],
-          },
-          colors: {
-            brand: {
-              50: '#f0fdf4',
-              100: '#dcfce7',
-              200: '#bbf7d0',
-              300: '#86efac',
-              400: '#4ade80',
-              500: '#22c55e',
-              600: '#16a34a',
-              700: '#15803d',
-              800: '#166534',
-              900: '#14532d',
-              950: '#052e16',
-            },
-            sage: {
-              50: '#f4f7f4',
-              100: '#e3ebe3',
-              200: '#c7d7c8',
-              700: '#3a5a40',
-              800: '#2d4732',
-              900: '#1b2e1e',
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pramila Joshi Fitness & Wellness Coaching</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        sage: {
+                            50: '#f4f7f4',
+                            100: '#e5ebe5',
+                            600: '#587a58',
+                            700: '#445f44',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
             }
-          }
         }
-      }
-    };
-  </script>
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
 </head>
-<body class="bg-sage-50 text-slate-800 font-sans antialiased selection:bg-brand-200 selection:text-brand-950">
+<body class="bg-sage-50 text-emerald-900 antialiased selection:bg-emerald-500 selection:text-white">
 
-  <!-- Top Promo Banner -->
-  <div class="bg-brand-900 text-brand-50 text-xs sm:text-sm py-2.5 px-4 text-center font-medium tracking-wide">
-    <span class="inline-block bg-amber-400 text-brand-950 font-extrabold uppercase px-2 py-0.5 rounded mr-1.5 animate-pulse">Pay Right Now</span>
-    <span>Get Full 1 Month at <strong class="text-amber-300 text-sm sm:text-base underline">₹2,000 ONLY</strong> (Save ₹1,000) • </span>
-    <span class="underline decoration-brand-400 font-semibold">1-Week Trial at ₹500</span> • 
-    <span class="text-brand-200 font-semibold">Dec Special: 6M ₹8,000 / 1Y ₹12,000</span>
-  </div>
-
-  <!-- Navigation Header -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-brand-100 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-      <!-- Brand Logo -->
-      <a href="#" class="flex items-center gap-2.5 group">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 4a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2" />
-          </svg>
-        </div>
-        <div>
-          <span class="font-serif font-bold text-lg sm:text-xl text-brand-950 block leading-tight">Fit With Pramila Joshi</span>
-          <span class="text-[11px] uppercase tracking-widest text-brand-700 font-semibold block">Holistic Healing &amp; Fitness Coach</span>
-        </div>
-      </a>
-
-      <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-        <a href="#offers" class="hover:text-brand-700 transition-colors">Starter Offers</a>
-        <a href="#december-special" class="hover:text-brand-700 transition-colors">December Special</a>
-        <a href="#struggles" class="hover:text-brand-700 transition-colors">What We Heal</a>
-        <a href="#assessment" class="hover:text-brand-700 transition-colors">Book Trial</a>
-      </nav>
-
-      <!-- Header CTA -->
-      <div class="flex items-center gap-2.5">
-        <a href="https://wa.me/919821004542?text=Hi%20Pramila%2C%20I%20want%20to%20book%20the%20%E2%82%B9500%201-Week%20Trial!" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-brand-800 border border-brand-200 text-xs sm:text-sm font-semibold transition-all">
-          <span>💬 9821004542</span>
-        </a>
-        <a href="#assessment" onclick="selectOffer('1-Week Trial (₹500 - Adjustable)')" class="inline-flex items-center justify-center px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold shadow-sm hover:shadow transition-all">
-          Try 1 Week @ ₹500
-        </a>
-        <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl text-slate-600 hover:bg-brand-50 hover:text-brand-800">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-      </div>
+    <!-- Notification / Promo Banner -->
+    <div class="bg-emerald-900 text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium sticky top-0 z-50 shadow-md">
+        <span class="bg-amber-400 text-emerald-950 text-xs px-2.5 py-0.5 rounded-full uppercase tracking-wider font-extrabold mr-2">Pay Right Now</span>
+        <span>⚡ Get 1 Full Month for <strong class="text-amber-300 underline">₹2,000</strong> (Save ₹1,000) or start a <strong class="underline">1-Week Trial at ₹500</strong>!</span>
     </div>
 
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-brand-100 px-4 pt-2 pb-5 space-y-2">
-      <a href="#offers" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">Starter Offers (₹500 &amp; ₹2,000)</a>
-      <a href="#december-special" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">December Special (6M &amp; 1Y)</a>
-      <a href="#struggles" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">What We Heal</a>
-      <a href="https://wa.me/919821004542" target="_blank" rel="noopener" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-brand-700 bg-brand-50">WhatsApp: 9821004542</a>
-    </div>
-  </header>
-
-  <!-- HERO SECTION: Crisp, Low-Barrier Hook -->
-  <section class="relative overflow-hidden bg-gradient-to-b from-brand-50 via-white to-sage-50 pt-10 pb-14 sm:pt-14 sm:pb-20">
-    <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-200/40 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute top-1/2 -left-24 w-80 h-80 bg-emerald-200/30 rounded-full blur-3xl pointer-events-none"></div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <!-- Left Copy -->
-        <div class="lg:col-span-7 text-center lg:text-left">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100 border border-brand-200 text-brand-900 text-xs sm:text-sm font-semibold mb-5">
-            <span>🌸 Don't Carry Your Old Problems Into 2027!</span>
-          </div>
-
-          <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-bold text-brand-950 leading-[1.15] tracking-tight mb-5">
-            Experience Real Healing &amp; Fitness First — <span class="text-brand-700 italic">Start With a 1-Week Trial at Just ₹500.</span>
-          </h1>
-
-          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-7">
-            Not ready for a big commitment yet? Test our <strong>5-days-a-week live yoga classes</strong> plus a <strong>30-minute 1-on-1 personal session</strong> for just <strong>₹500</strong>—and get your ₹500 adjusted when you upgrade!
-          </p>
-
-          <!-- Primary & Secondary CTAs -->
-          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-7">
-            <a href="#assessment" onclick="selectOffer('1-Week Trial (₹500 - Adjustable)')" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-base shadow-lg shadow-brand-700/20 hover:shadow-xl transition-all text-center">
-              Start 1-Week Trial @ ₹500 →
-            </a>
-            <a href="#pay-right-now-card" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-brand-950 border-2 border-amber-500 font-extrabold text-base shadow-md transition-all text-center">
-              ⚡ Pay now and get huge discount
-            </a>
-          </div>
-
-          <!-- 4 Core Healing Pillars from Video -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-brand-200/70 max-w-2xl mx-auto lg:mx-0">
-            <div class="bg-white/80 rounded-2xl p-3 border border-brand-100 text-center lg:text-left">
-              <p class="font-bold text-sm text-brand-900">🧘‍♀️ Yoga &amp; Meditation</p>
-              <p class="text-xs text-slate-500">5 Days / Week</p>
+    <!-- Navigation Header -->
+    <header class="bg-white/95 backdrop-blur-md sticky top-[38px] sm:top-[42px] z-40 border-b border-emerald-100 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full bg-emerald-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-emerald-600/30">
+                    PJ
+                </div>
+                <div>
+                    <span class="text-lg font-bold tracking-tight block text-emerald-900">Pramila Joshi</span>
+                    <span class="text-xs text-emerald-600 font-medium block">Holistic Fitness & Wellness Coach</span>
+                </div>
             </div>
-            <div class="bg-white/80 rounded-2xl p-3 border border-brand-100 text-center lg:text-left">
-              <p class="font-bold text-sm text-brand-900">✨ Chakra Healing</p>
-              <p class="text-xs text-slate-500">Inner Balance</p>
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-emerald-800">
+                <a href="#services" class="hover:text-emerald-600 transition">Offers</a>
+                <a href="#about" class="hover:text-emerald-600 transition">Meet Coach</a>
+                <a href="#transformations" class="hover:text-emerald-600 transition">Success Stories</a>
+                <a href="#apply" onclick="selectPlanAndScroll('1-Week Trial (₹500)', 500)" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl shadow-md shadow-emerald-600/20 transition transform hover:-translate-y-0.5">Book ₹500 Trial</a>
+            </nav>
+            <div class="md:hidden">
+                <a href="#apply" onclick="selectPlanAndScroll('1-Week Trial (₹500)', 500)" class="bg-emerald-600 text-white text-xs px-4 py-2 rounded-lg font-semibold shadow">Book ₹500 Trial</a>
             </div>
-            <div class="bg-white/80 rounded-2xl p-3 border border-brand-100 text-center lg:text-left">
-              <p class="font-bold text-sm text-brand-900">💪 Fitness Training</p>
-              <p class="text-xs text-slate-500">Strength &amp; Tone</p>
-            </div>
-            <div class="bg-white/80 rounded-2xl p-3 border border-brand-100 text-center lg:text-left">
-              <p class="font-bold text-sm text-brand-900">💬 Counselling</p>
-              <p class="text-xs text-slate-500">1-on-1 Guidance</p>
-            </div>
-          </div>
         </div>
+    </header>
 
-        <!-- Right Featured Low-Ticket Card: 1-Week Trial @ ₹500 -->
-        <div class="lg:col-span-5">
-          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-brand-600 relative">
-            <div class="absolute -top-3.5 right-6 bg-amber-400 text-brand-950 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow">
-              100% Adjustable Trial Fee
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28 bg-gradient-to-b from-emerald-50/70 to-sage-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-emerald-100/80 text-emerald-800 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+                        <i class="fa-solid fa-leaf text-emerald-600"></i>
+                        <span>For Women 30–50 &bull; Weight, PCOD/PCOS & Stress Relief</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-emerald-950 tracking-tight leading-tight">
+                        Reclaim Your Strength With <span class="text-emerald-600">Pramila Joshi</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-emerald-800/80 max-w-2xl mx-auto lg:mx-0">
+                        Start small with our <strong>₹500 1-Week Trial</strong> (one 30-min 1-on-1 personal class + 5 days/week live yoga, adjustable when you upgrade) or lock in our instant <strong>₹2,000 Pay Right Now</strong> monthly offer.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#apply" onclick="selectPlanAndScroll('1-Week Trial (₹500)', 500)" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white text-center font-bold px-8 py-4 rounded-xl shadow-xl shadow-emerald-600/30 transition transform hover:-translate-y-0.5 flex items-center justify-center space-x-2">
+                            <span>Book 1-Week Trial (₹500)</span>
+                            <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </a>
+                        <a href="#pay-right-now-card" class="w-full sm:w-auto bg-amber-400 hover:bg-amber-500 text-emerald-950 text-center font-extrabold px-6 py-4 rounded-xl shadow-lg shadow-amber-400/30 transition transform hover:-translate-y-0.5 flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>Pay now and get huge discount</span>
+                        </a>
+                    </div>
+                    <div class="pt-6 grid grid-cols-3 gap-4 border-t border-emerald-200/60 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-2xl font-bold text-emerald-900">500+</p>
+                            <p class="text-xs text-emerald-700">Women Transformed</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-bold text-emerald-900">5 Days/Wk</p>
+                            <p class="text-xs text-emerald-700">Live Yoga & Fitness</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-bold text-emerald-900">1-on-1</p>
+                            <p class="text-xs text-emerald-700">Personal Guidance</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hero Image Card / Owner Photo Space -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="absolute -inset-1.5 bg-gradient-to-r from-emerald-600 to-sage-600 rounded-3xl blur-lg opacity-30"></div>
+                        <div class="relative bg-white p-4 sm:p-6 rounded-3xl shadow-2xl border border-emerald-100">
+                            <img src="./IMG-20261118-WA0002.jpg" alt="Pramila Joshi - Holistic Fitness & Wellness Coach" class="w-full h-80 sm:h-96 object-cover object-top rounded-2xl shadow-inner mb-5" onerror="this.onerror=null; this.src='https://placehold.co/600x700/e6f4ea/047857?text=Pramila+Joshi';">
+                            <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-100 flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-emerald-600 rounded-xl flex items-center justify-center text-white text-xl flex-shrink-0 shadow-md">
+                                    <i class="fa-solid fa-sparkles"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-emerald-900 text-sm sm:text-base">₹500 Trial = Zero Risk Start</h4>
+                                    <p class="text-xs sm:text-sm text-emerald-700">Includes 1-on-1 30-min session + 5 days/week yoga. ₹500 adjusted on upgrade!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-
-            <span class="text-xs font-bold uppercase tracking-widest text-brand-700">Zero-Risk Starter Pass</span>
-            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-brand-950 mt-1 mb-2">
-              1-Week Experience Trial
-            </h2>
-            <p class="text-sm text-slate-600 mb-5">
-              Feel the difference in your energy, flexibility, and stress levels before choosing a monthly or yearly plan.
-            </p>
-
-            <div class="bg-brand-50 rounded-2xl p-4 mb-5 border border-brand-200 flex items-center justify-between">
-              <div>
-                <span class="text-xs text-brand-700 font-semibold block">7-Day Trial Access</span>
-                <span class="text-4xl font-extrabold text-brand-950">₹500</span>
-                <span class="text-xs text-slate-600 font-medium"> only</span>
-              </div>
-              <span class="bg-brand-700 text-white text-xs font-semibold px-3 py-1.5 rounded-xl text-right leading-snug">
-                Adjusted if you<br/>upgrade any plan!
-              </span>
-            </div>
-
-            <ul class="space-y-3 text-sm text-slate-700 mb-6">
-              <li class="flex items-start gap-2.5">
-                <span class="text-brand-600 font-bold mt-0.5">✓</span>
-                <span><strong>One-to-One Half-Hour (30 Min) Personal Class</strong> with Pramila Joshi</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-brand-600 font-bold mt-0.5">✓</span>
-                <span><strong>5 Days a Week Live Yoga &amp; Fitness Classes</strong></span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-brand-600 font-bold mt-0.5">✓</span>
-                <span><strong>Personal Problem Assessment</strong> (Stress, Health, PCOD, Relationships)</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-brand-600 font-bold mt-0.5">✓</span>
-                <span><strong>₹500 Fee Adjusted</strong> when you continue with a longer plan</span>
-              </li>
-            </ul>
-
-            <a href="#assessment" onclick="selectOffer('1-Week Trial (₹500 - Adjustable)')" class="block w-full py-3.5 px-6 rounded-2xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-center shadow-md transition-all">
-              Book My ₹500 Trial Now →
-            </a>
-            <p class="text-xs text-center text-slate-500 mt-3">
-              Or WhatsApp directly: <a href="https://wa.me/919821004542?text=Hi%2C%20I%20want%20to%20join%20the%20%E2%82%B9500%201-Week%20Trial" target="_blank" rel="noopener" class="font-bold text-brand-700 underline">9821004542</a>
-            </p>
-          </div>
         </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- SECTION 1: CRISP STARTER OFFERS (₹500 Trial & ₹2,000 Instant Pay Monthly) -->
-  <section id="offers" class="py-14 sm:py-20 bg-white border-t border-brand-100">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-xs font-bold uppercase tracking-widest text-brand-700">Simple &amp; Budget-Friendly</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-950 mt-2 mb-3">
-          Start Small. Pay Only When You're Convinced.
-        </h2>
-        <p class="text-slate-600 text-sm sm:text-base">
-          Designed for newcomers who want real guidance without heavy upfront fees.
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-        <!-- Option A: 1-Week Trial -->
-        <div class="bg-sage-50 rounded-3xl p-7 sm:p-8 border border-brand-200 flex flex-col justify-between">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-brand-100 text-brand-800 text-xs font-bold uppercase mb-3">
-              Step 1 • Try Before You Commit
-            </span>
-            <h3 class="font-serif text-2xl font-bold text-brand-950">1-Week Trial Pass</h3>
-            <div class="my-4 flex items-baseline gap-2">
-              <span class="text-4xl font-extrabold text-brand-900">₹500</span>
-              <span class="text-xs font-semibold text-brand-700 bg-brand-100 px-2.5 py-1 rounded-lg">100% Adjustable on Upgrade</span>
+    <!-- Offers & Pricing Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Low-Barrier Starter Offers</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-emerald-950">Start Small, Feel the Difference</h2>
+                <p class="text-emerald-800/80">Begin with a <strong class="text-emerald-900">₹500 1-Week Trial</strong> or grab our <strong class="text-emerald-900">Pay Right Now ₹2,000</strong> monthly discount.</p>
             </div>
-            <ul class="space-y-3 text-sm text-slate-700 mb-7">
-              <li class="flex items-start gap-2.5"><span class="text-brand-600 font-bold">✓</span><span><strong>1-to-1 Half-Hour Personal Class</strong> (30 mins focused on your goals)</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-brand-600 font-bold">✓</span><span><strong>5 Days a Week Yoga &amp; Fitness Classes</strong></span></li>
-              <li class="flex items-start gap-2.5"><span class="text-brand-600 font-bold">✓</span><span><strong>Adjustable Fee:</strong> Your ₹500 goes toward your next plan if you continue</span></li>
-            </ul>
-          </div>
-          <a href="#assessment" onclick="selectOffer('1-Week Trial (₹500 - Adjustable)')" class="block w-full py-3.5 px-5 rounded-2xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-center transition-all">
-            Claim ₹500 1-Week Trial
-          </a>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+                <!-- Plan 1: 1-Week Trial -->
+                <div class="bg-sage-50 rounded-3xl p-8 shadow-lg border border-emerald-200 flex flex-col justify-between hover:border-emerald-500 transition relative">
+                    <div class="absolute -top-3 right-6 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Best For Beginners</div>
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-emerald-950 mb-1">1-Week Coaching Trial</h3>
+                        <p class="text-3xl font-extrabold text-emerald-600 mb-2">₹500 <span class="text-xs font-semibold text-emerald-700 block sm:inline">(Adjusted when you upgrade)</span></p>
+                        <p class="text-emerald-800/80 text-sm mb-6">Experience 1-on-1 personal guidance and live group yoga before committing to a full plan.</p>
+                        <ul class="space-y-3 text-xs text-emerald-900 font-medium mb-8">
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>One 30-Min 1-on-1 Personal Class</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>5 Days/Week Live Yoga Classes</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>₹500 Adjusted If Your Plan Exceeds</span></li>
+                        </ul>
+                    </div>
+                    <a href="#apply" onclick="selectPlanAndScroll('1-Week Trial (₹500)', 500)" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl text-center text-sm transition shadow">
+                        Select ₹500 Trial
+                    </a>
+                </div>
+
+                <!-- Plan 2: Pay Right Now Offer -->
+                <div id="pay-right-now-card" class="bg-gradient-to-b from-amber-50 to-white rounded-3xl p-8 shadow-2xl border-2 border-amber-400 flex flex-col justify-between relative transform md:-translate-y-2">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-amber-400 text-emerald-950 text-xs font-extrabold px-4 py-1 rounded-full shadow uppercase tracking-wider whitespace-nowrap">
+                        ⚡ Pay Right Now Offer
+                    </div>
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-emerald-950 mb-1">1-Month Wellness Plan</h3>
+                        <div class="bg-amber-100/80 border border-amber-300 rounded-2xl p-3 my-3">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-900 block">Pay Right Now Price</span>
+                            <p class="text-3xl font-extrabold text-emerald-900">₹2,000 <span class="text-sm line-through text-gray-500 font-medium">₹3,000/mo</span></p>
+                        </div>
+                        <p class="text-emerald-800/90 text-sm mb-6">Pay right now and save ₹1,000 instantly on your first full month of guided transformation.</p>
+                        <ul class="space-y-3 text-xs text-emerald-900 font-semibold mb-8">
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>20 Live Yoga & Fitness Classes (Mon–Fri)</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Personalized Nutrition & Habit Guidance</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Weight, Stress & PCOD/PCOS Support</span></li>
+                        </ul>
+                    </div>
+                    <a href="#apply" onclick="selectPlanAndScroll('1-Month Pay Right Now Offer (₹2,000)', 2000)" class="w-full bg-amber-400 hover:bg-amber-500 text-emerald-950 font-extrabold py-4 rounded-xl text-center text-sm transition shadow-lg">
+                        Pay ₹2,000 Right Now
+                    </a>
+                </div>
+
+                <!-- Plan 3: December Special Offer -->
+                <div class="bg-sage-50 rounded-3xl p-8 shadow-lg border border-emerald-200 flex flex-col justify-between hover:border-emerald-500 transition relative">
+                    <div class="absolute -top-3 right-6 bg-emerald-900 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Valid Till December</div>
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-crown"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-emerald-950 mb-1">Holistic Healing Special</h3>
+                        <p class="text-xl font-extrabold text-emerald-600 mb-2">₹8,000 (6M) / ₹12,000 (1Y)</p>
+                        <p class="text-emerald-800/80 text-sm mb-6">Limited to 7 serious students! One-time payment offer valid till December (Regular ₹3,000/mo).</p>
+                        <ul class="space-y-3 text-xs text-emerald-900 font-medium mb-8">
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Yoga, Meditation & Chakra Healing</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Fitness Training & Personal Counseling</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Direct WhatsApp Support: 9821004542</span></li>
+                        </ul>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <a href="#apply" onclick="selectPlanAndScroll('6-Month Special Offer (₹8,000)', 8000)" class="bg-white hover:bg-emerald-600 hover:text-white text-emerald-900 font-bold py-3 rounded-xl text-center text-xs transition border border-emerald-300">
+                            6M — ₹8,000
+                        </a>
+                        <a href="#apply" onclick="selectPlanAndScroll('1-Year Special Offer (₹12,000)', 12000)" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl text-center text-xs transition shadow">
+                            1Y — ₹12,000
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <!-- Option B: Pay Right Now 1-Month Offer -->
-        <div id="pay-right-now-card" class="scroll-mt-24 bg-gradient-to-b from-amber-50 via-white to-brand-50 rounded-3xl p-7 sm:p-8 border-[3px] border-amber-400 shadow-2xl ring-4 ring-amber-400/20 flex flex-col justify-between relative transform md:-translate-y-1">
-          <div class="absolute -top-4 right-5 bg-amber-400 text-brand-950 text-xs sm:text-sm font-black uppercase tracking-wider px-4 py-1.5 rounded-full shadow-md flex items-center gap-1.5">
-            <span>⚡ PAY RIGHT NOW OFFER</span>
-          </div>
-          <div>
-            <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-brand-900 text-amber-300 text-xs font-extrabold uppercase tracking-wide mb-3">
-              <span>🔥 Pay Right Now &amp; Save ₹1,000 Instantly</span>
+    <!-- About Coach Section -->
+    <section id="about" class="py-20 bg-sage-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="inline-block bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
+                        Meet Your Coach
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-emerald-950">
+                        Empowering Women To Feel Strong, Calm & Confident
+                    </h2>
+                    <p class="text-emerald-800/80 leading-relaxed">
+                        Hi, I am Pramila Joshi. I specialize in helping women aged 30–50 manage weight, PCOD/PCOS, stress, and emotional fatigue through sustainable home-friendly yoga, fitness, and personal guidance—without extreme diets.
+                    </p>
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <p class="text-sm text-emerald-900 font-medium">5 days a week live yoga & strength classes designed for busy schedules.</p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <p class="text-sm text-emerald-900 font-medium">Practical nutrition guidance that works with regular Indian home meals.</p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <p class="text-sm text-emerald-900 font-medium">Personal 1-on-1 attention, stress relief, and emotional wellness coaching.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <img src="https://placehold.co/400x500/d1fae5/065f46?text=Yoga+%26+Strength" alt="Yoga session" class="rounded-2xl shadow-lg w-full h-64 object-cover">
+                        <div class="bg-emerald-900 text-white p-6 rounded-2xl shadow-lg text-center">
+                            <p class="text-3xl font-extrabold text-emerald-300">98%</p>
+                            <p class="text-xs text-emerald-100 mt-1">Client Satisfaction Rate</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <div class="bg-white p-6 rounded-2xl border border-emerald-100 text-emerald-900 shadow-sm">
+                            <i class="fa-solid fa-heart-pulse text-emerald-600 text-2xl mb-2"></i>
+                            <h4 class="font-bold text-sm">Holistic Care</h4>
+                            <p class="text-xs text-emerald-700 mt-1">Body, mind, hormones & emotional balance together.</p>
+                        </div>
+                        <img src="https://placehold.co/400x500/e6f4ea/047857?text=Mindful+Wellness" alt="Wellness" class="rounded-2xl shadow-lg w-full h-64 object-cover">
+                    </div>
+                </div>
             </div>
-            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-brand-950">1-Month Full Access</h3>
-            <div class="my-4 p-4 rounded-2xl bg-amber-100/80 border border-amber-300 flex items-center justify-between">
-              <div>
-                <span class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-900">If You Pay Right Now</span>
-                <span class="text-5xl font-black text-brand-950 tracking-tight">₹2,000</span>
-                <span class="text-sm font-bold text-brand-800">/month</span>
-              </div>
-              <div class="text-right">
-                <span class="block text-xs text-slate-500 line-through font-semibold">Regular: ₹3,000</span>
-                <span class="inline-block mt-1 px-2.5 py-1 rounded-lg bg-brand-700 text-white text-xs font-extrabold">SAVE ₹1,000</span>
-              </div>
-            </div>
-            <ul class="space-y-3 text-sm text-slate-700 mb-7">
-              <li class="flex items-start gap-2.5"><span class="text-brand-600 font-bold">✓</span><span><strong>Pay Right Now Special:</strong> Pay just <strong>₹2,000</strong> instead of ₹3,000 for a full month</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-brand-600 font-bold">✓</span><span><strong>5 Days a Week Live Classes</strong> (Yoga, Meditation &amp; Fitness)</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-brand-600 font-bold">✓</span><span><strong>Complete Structured Routine</strong> for energy, stress relief &amp; weight support</span></li>
-            </ul>
-          </div>
-          <a href="#assessment" onclick="selectOffer('1-Month Instant Offer (₹2,000 - Save ₹1,000)')" class="block w-full py-4 px-5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-brand-950 font-black text-base uppercase tracking-wide text-center shadow-lg transition-all">
-            ⚡ Pay Right Now — ₹2,000 Only →
-          </a>
         </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- SECTION 2: DECEMBER-ONLY NEW YEAR SPECIAL OFFER (From Promo Video) -->
-  <section id="december-special" class="py-14 sm:py-20 bg-brand-950 text-white relative overflow-hidden">
-    <div class="absolute -top-24 right-0 w-96 h-96 bg-brand-700/20 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="text-center max-w-3xl mx-auto mb-10">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400 text-brand-950 text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-4">
-          ⏳ Valid Till This Month • Limited to Only 7 Serious Students!
-        </div>
-        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mb-3">
-          Holistic Healing Program — New Year Special Offer
-        </h2>
-        <p class="text-brand-200 text-base sm:text-lg">
-          Don't carry your old problems into 2027! Lock in long-term transformation at a fraction of the ₹3,000/month regular fee.
-        </p>
-      </div>
+    <!-- Application / Intake Form Section -->
+    <section id="apply" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-emerald-900 to-emerald-950 rounded-3xl p-6 sm:p-12 shadow-2xl text-white relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-64 h-64 bg-emerald-800 rounded-full blur-3xl opacity-40"></div>
+                
+                <div class="relative z-10 text-center max-w-2xl mx-auto mb-10 space-y-3">
+                    <span class="bg-emerald-800/80 text-emerald-200 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider border border-emerald-700">Step 1: Details &bull; Step 2: UPI Payment</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Book Your Program & Pay via UPI</h2>
+                    <p class="text-emerald-200 text-sm sm:text-base">Select your preferred plan below, fill in your details, and complete your instant UPI payment.</p>
+                </div>
 
-      <!-- 6 Months & 1 Year Special Cards -->
-      <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-10">
-        <!-- 6 Months Special -->
-        <div class="bg-brand-900/90 rounded-3xl p-7 sm:p-8 border border-brand-700 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-bold uppercase tracking-widest text-brand-300">6 Months Plan</span>
-              <span class="px-3 py-1 rounded-full bg-brand-800 text-brand-200 text-xs font-semibold">Save ₹10,000</span>
+                <form id="intakeForm" class="relative z-10 space-y-6 bg-white text-emerald-950 p-6 sm:p-10 rounded-2xl shadow-xl">
+                    <div id="formSuccess" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-900 p-6 rounded-xl text-center space-y-3">
+                        <div class="w-14 h-14 bg-emerald-600 text-white rounded-full flex items-center justify-center text-2xl mx-auto shadow-md">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Booking & Payment Recorded!</h3>
+                        <p id="successSummaryText" class="text-sm text-emerald-700">Thank you! Your details have been saved. Please send your UPI payment screenshot on WhatsApp below so Pramila Joshi's team can confirm your slot immediately.</p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                            <a id="successWhatsappBtn" href="https://wa.me/919821004542" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white text-xs px-6 py-3 rounded-xl font-bold shadow-md flex items-center justify-center space-x-2 transition">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>Send Payment Screenshot on WhatsApp</span>
+                            </a>
+                            <button type="button" onclick="resetForm()" class="w-full sm:w-auto bg-emerald-600 text-white text-xs px-5 py-3 rounded-xl font-semibold shadow hover:bg-emerald-700 transition">Book Another Session</button>
+                        </div>
+                    </div>
+
+                    <div id="formFields" class="space-y-6">
+                        <!-- Plan Selection & Dynamic Amount -->
+                        <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-2xl">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Choose Your Program / Plan <span class="text-red-500">*</span></label>
+                            <select id="selectedPlan" onchange="updateSelectedAmount()" required class="w-full px-4 py-3 rounded-xl border border-emerald-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm font-semibold bg-white text-emerald-950">
+                                <option value="1-Week Trial (₹500)" data-amount="500" selected>1-Week Trial — ₹500 (30-min 1-on-1 + 5 Days Yoga)</option>
+                                <option value="1-Month Pay Right Now Offer (₹2,000)" data-amount="2000">Pay Right Now: 1-Month Offer — ₹2,000 (Save ₹1,000)</option>
+                                <option value="6-Month Special Offer (₹8,000)" data-amount="8000">December Special: 6 Months — ₹8,000 (One-Time)</option>
+                                <option value="1-Year Special Offer (₹12,000)" data-amount="12000">December Special: 1 Year — ₹12,000 (One-Time)</option>
+                            </select>
+                            <div class="mt-2 flex items-center justify-between text-xs text-emerald-800 px-1">
+                                <span>Payable Amount via UPI:</span>
+                                <span id="displayPayableAmount" class="text-base font-extrabold text-emerald-700">₹500</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <!-- Name -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Full Name <span class="text-red-500">*</span></label>
+                                <input type="text" id="fullName" required placeholder="e.g. Priya Sharma" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
+                            </div>
+                            <!-- Phone / WhatsApp -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">WhatsApp / Phone Number <span class="text-red-500">*</span></label>
+                                <input type="tel" id="phone" required placeholder="e.g. 9876543210" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                            <!-- Age -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Age <span class="text-red-500">*</span></label>
+                                <input type="number" id="age" min="15" max="90" required placeholder="e.g. 32" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
+                            </div>
+                            <!-- Occupation -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Occupation <span class="text-red-500">*</span></label>
+                                <input type="text" id="occupation" required placeholder="e.g. Homemaker / Engineer" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
+                            </div>
+                            <!-- Marital Status -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Marital Status <span class="text-red-500">*</span></label>
+                                <select id="maritalStatus" required class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
+                                    <option value="" disabled selected>Select status</option>
+                                    <option value="Single">Single</option>
+                                    <option value="Married">Married</option>
+                                    <option value="Divorced">Divorced</option>
+                                    <option value="Widowed">Widowed</option>
+                                    <option value="In a Relationship">In a Relationship</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <!-- No. of Kids -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">No. Of Kids <span class="text-red-500">*</span></label>
+                                <select id="numKids" onchange="toggleKidsAgeField()" required class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
+                                    <option value="" disabled selected>Select number of kids</option>
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4+">4 or more</option>
+                                </select>
+                            </div>
+                            <!-- Kids Age -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Kids Age (Mention all kids ages)</label>
+                                <input type="text" id="kidsAge" placeholder="e.g. 5 years, 8 years" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
+                            </div>
+                        </div>
+
+                        <!-- What other services tried -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">What other services you have already tried in other places?</label>
+                            <input type="text" id="otherServices" placeholder="e.g. Gym membership, Keto diet, Yoga classes, None" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
+                        </div>
+
+                        <!-- Mention your problem -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Mention Your Main Problem / Goal <span class="text-red-500">*</span></label>
+                            <textarea id="problem" rows="3" required placeholder="Tell us about your weight goals, PCOD/PCOS, stress, low energy, or what you want to achieve..." class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50"></textarea>
+                        </div>
+
+                        <div class="pt-2">
+                            <button type="submit" id="proceedToPayBtn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-emerald-600/30 transition transform hover:-translate-y-0.5 text-base flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-qrcode"></i>
+                                <span id="proceedBtnText">Proceed to Pay ₹500 via UPI</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <p class="text-xs text-center text-emerald-700 mt-3 font-medium">🔒 Instant UPI QR & App Payment (GPay, PhonePe, Paytm, BHIM).</p>
+                        </div>
+                    </div>
+                </form>
             </div>
-            <div class="flex items-baseline gap-3 my-3">
-              <span class="text-4xl sm:text-5xl font-extrabold text-white">₹8,000</span>
-              <span class="text-sm text-brand-400 line-through">₹18,000 value</span>
-            </div>
-            <p class="text-xs text-amber-300 font-semibold uppercase tracking-wide mb-5">
-              One-Time Payment Only • Valid Till This Month
-            </p>
-            <ul class="space-y-2.5 text-sm text-brand-100 mb-7">
-              <li class="flex items-center gap-2.5"><span class="text-brand-400 font-bold">✓</span><span>Yoga &amp; Meditation + Fitness Training</span></li>
-              <li class="flex items-center gap-2.5"><span class="text-brand-400 font-bold">✓</span><span>Chakra Healing &amp; Personal Counselling</span></li>
-              <li class="flex items-center gap-2.5"><span class="text-brand-400 font-bold">✓</span><span>Effective ₹1,333/month (vs ₹3,000 regular)</span></li>
-            </ul>
-          </div>
-          <a href="#assessment" onclick="selectOffer('December Special - 6 Months (₹8,000 One-Time)')" class="block w-full py-3.5 px-6 rounded-2xl bg-white hover:bg-brand-50 text-brand-950 font-bold text-center transition-all">
-            Claim 6 Months @ ₹8,000
-          </a>
         </div>
+    </section>
 
-        <!-- 1 Year Special -->
-        <div class="bg-gradient-to-br from-brand-800 to-brand-900 rounded-3xl p-7 sm:p-8 border-2 border-amber-400 shadow-2xl flex flex-col justify-between relative">
-          <div class="absolute -top-3.5 right-6 bg-amber-400 text-brand-950 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full">
-            Best Annual Value
-          </div>
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-bold uppercase tracking-widest text-amber-300">1 Year Plan</span>
-              <span class="px-3 py-1 rounded-full bg-brand-950/60 text-amber-200 text-xs font-semibold">Save ₹24,000</span>
-            </div>
-            <div class="flex items-baseline gap-3 my-3">
-              <span class="text-4xl sm:text-5xl font-extrabold text-white">₹12,000</span>
-              <span class="text-sm text-brand-300 line-through">₹36,000 value</span>
-            </div>
-            <p class="text-xs text-amber-300 font-semibold uppercase tracking-wide mb-5">
-              One-Time Payment Only • Valid Till This Month
-            </p>
-            <ul class="space-y-2.5 text-sm text-brand-100 mb-7">
-              <li class="flex items-center gap-2.5"><span class="text-amber-300 font-bold">✓</span><span>Full Year of Yoga, Meditation &amp; Fitness Training</span></li>
-              <li class="flex items-center gap-2.5"><span class="text-amber-300 font-bold">✓</span><span>Chakra Healing &amp; Holistic Counselling Support</span></li>
-              <li class="flex items-center gap-2.5"><span class="text-amber-300 font-bold">✓</span><span>Just ₹1,000/month for complete 2027 transformation</span></li>
-            </ul>
-          </div>
-          <a href="#assessment" onclick="selectOffer('December Special - 1 Year (₹12,000 One-Time)')" class="block w-full py-3.5 px-6 rounded-2xl bg-amber-400 hover:bg-amber-300 text-brand-950 font-extrabold text-center shadow-lg transition-all">
-            Claim 1 Year @ ₹12,000
-          </a>
-        </div>
-      </div>
-
-      <!-- Direct WhatsApp Enrollment Bar -->
-      <div class="max-w-3xl mx-auto bg-brand-900/80 border border-brand-700 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-        <div>
-          <p class="text-sm font-bold text-white">Have questions before booking? Chat directly with us!</p>
-          <p class="text-xs text-brand-300">Only 7 seats open under the December Special Offer.</p>
-        </div>
-        <a href="https://wa.me/919821004542?text=Hi%20Pramila%2C%20I%20saw%20your%20December%20Special%20Offer%20and%20want%20to%20know%20more." target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-brand-950 font-bold text-sm shrink-0 transition-all">
-          <span>💬 WhatsApp: 9821004542</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 3: WHAT WE HELP YOU OVERCOME (Crisp 3-Card Focus from Video) -->
-  <section id="struggles" class="py-14 sm:py-20 bg-sage-50">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-xs font-bold uppercase tracking-widest text-brand-700">It's Time to Heal, Grow &amp; Glow</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-950 mt-2 mb-3">
-          Struggling With Any of These Right Now?
-        </h2>
-          <p class="text-slate-600 text-sm sm:text-base">
-            Whether you start with our ₹500 1-week trial or join the December special, every session is built to create real, lasting relief.
-          </p>
-        </div>
-
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-brand-100 shadow-sm">
-          <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-800 flex items-center justify-center text-2xl mb-4">🧘‍♀️</div>
-          <h3 class="font-serif text-xl font-bold text-brand-950 mb-2">Anxiety, Stress &amp; Overthinking</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Calm a racing mind, improve sleep quality, and release daily emotional tension with guided meditation, breathwork, and Chakra healing.
-          </p>
-        </div>
-
-        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-brand-100 shadow-sm">
-          <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-800 flex items-center justify-center text-2xl mb-4">💪</div>
-          <h3 class="font-serif text-xl font-bold text-brand-950 mb-2">Health, Weight &amp; PCOD/PCOS</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Build strength, flexibility, and hormonal balance through consistent 5-days-a-week yoga and practical fitness training.
-          </p>
-        </div>
-
-        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-brand-100 shadow-sm">
-          <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-800 flex items-center justify-center text-2xl mb-4">💞</div>
-          <h3 class="font-serif text-xl font-bold text-brand-950 mb-2">Relationship &amp; Confidence Blocks</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Get compassionate 1-on-1 counselling to heal relationship stress, set healthy boundaries, and step into 2027 feeling confident.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 3.5: MEET YOUR COACH (Space for Owner Photo) -->
-  <section id="about-coach" class="py-12 sm:py-16 bg-white border-t border-brand-100">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-gradient-to-br from-brand-50 via-sage-50 to-white rounded-3xl p-6 sm:p-10 border border-brand-200 shadow-sm grid md:grid-cols-12 gap-8 items-center">
-        <!-- Owner Photo Slot -->
-        <div class="md:col-span-5 flex justify-center">
-          <div class="relative w-64 h-72 sm:w-72 sm:h-80 rounded-3xl overflow-hidden border-4 border-white shadow-xl bg-brand-100 group">
-            <!-- Replace src below with Pramila Joshi's actual photo URL or file path -->
-            <img
-              src="https://placehold.co/600x700/dcfce7/14532d?text=Add+Pramila+Joshi%0APhoto+Here"
-              onerror="this.src='https://placehold.co/600x700/dcfce7/14532d?text=Pramila+Joshi'"
-              alt="Pramila Joshi - Fitness Life Coach & Relationship Coach"
-              class="w-full h-full object-cover object-top"
-            />
-            <div class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-sm px-3.5 py-2 rounded-2xl border border-brand-100 text-center shadow-sm">
-              <p class="font-serif font-bold text-sm text-brand-950">Pramila Joshi</p>
-              <p class="text-[11px] font-semibold text-brand-700">Fitness, Yoga &amp; Relationship Coach</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Coach Bio & Promise -->
-        <div class="md:col-span-7 text-center md:text-left">
-          <span class="inline-block px-3 py-1 rounded-full bg-brand-100 text-brand-800 text-xs font-bold uppercase tracking-wider mb-3">
-            Your Personal Guide
-          </span>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-brand-950 mb-3">
-            "Your Health Is Your Wealth. Your Peace Is Your Power."
-          </h2>
-          <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
-            Hi, I’m <strong>Pramila Joshi</strong>. I help busy women build sustainable strength, balance hormones, release emotional stress, and create happier relationships—without extreme diets or overwhelming routines.
-          </p>
-          <p class="text-sm text-slate-600 leading-relaxed mb-6">
-            Whether you start with my <strong>₹500 1-week trial</strong> or jump straight into the <strong>₹2,000/month</strong> offer, you’ll get direct guidance, live 5-day classes, and compassionate personal support.
-          </p>
-          <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
-            <a href="#assessment" onclick="selectOffer('1-Week Trial (₹500 - Adjustable)')" class="px-5 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold transition-all">
-              Book 30-Min 1-on-1 With Me →
-            </a>
-            <a href="https://wa.me/919821004542?text=Hi%20Pramila%2C%20I%20would%20love%20to%20connect%20with%20you!" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl bg-white hover:bg-brand-50 text-brand-800 border border-brand-200 text-sm font-semibold transition-all">
-              💬 Chat on WhatsApp
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 4: QUICK BOOKING & ASSESSMENT FORM -->
-  <section id="assessment" class="py-14 sm:py-20 bg-white border-t border-brand-100">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-sage-50 rounded-3xl shadow-xl border border-brand-200 overflow-hidden">
-        <!-- Form Header -->
-        <div class="bg-brand-800 text-white px-6 py-7 sm:px-10 text-center">
-          <span class="inline-block px-3 py-1 rounded-full bg-brand-700 text-brand-100 text-xs font-semibold uppercase tracking-wider mb-2">
-            Takes Less Than 60 Seconds
-          </span>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold mb-1.5">
-            Reserve Your ₹500 Trial or Special Offer
-          </h2>
-          <p class="text-brand-100 text-xs sm:text-sm max-w-xl mx-auto">
-            Fill in your details below so Pramila Joshi can schedule your 30-minute 1-on-1 session and 5-day yoga batch.
-          </p>
-        </div>
-
-        <!-- Intake Form -->
-        <form id="wellness-form" class="p-6 sm:p-9 space-y-5 bg-white">
-          <!-- Selected Program Dropdown -->
-          <div>
-            <label for="selected-program" class="block text-xs font-bold uppercase tracking-wider text-brand-800 mb-1.5">
-              Choose Your Offer *
-            </label>
-            <select id="selected-program" name="selected_program" class="w-full px-4 py-3.5 rounded-2xl bg-brand-50 border border-brand-300 text-brand-950 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-brand-600">
-              <option value="1-Week Trial (₹500 - Adjustable)" selected>🌿 1-Week Trial @ ₹500 (30-Min 1-on-1 + 5 Days Yoga — Adjustable)</option>
-              <option value="1-Month Instant Offer (₹2,000 - Save ₹1,000)">✨ Pay Right Now: 1-Month Plan @ ₹2,000 (Save ₹1,000)</option>
-              <option value="December Special - 6 Months (₹8,000 One-Time)">🔥 December Special: 6 Months @ ₹8,000 (One-Time Payment)</option>
-              <option value="December Special - 1 Year (₹12,000 One-Time)">🌟 December Special: 1 Year @ ₹12,000 (One-Time Payment)</option>
-            </select>
-          </div>
-
-          <!-- Row 1: Name & Age -->
-          <div class="grid sm:grid-cols-3 gap-4">
-            <div class="sm:col-span-2">
-              <label for="full-name" class="block text-sm font-semibold text-slate-700 mb-1">Full Name *</label>
-              <input type="text" id="full-name" name="full_name" required placeholder="e.g., Neha Verma" class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:border-brand-600 focus:ring-2 focus:ring-brand-200 outline-none text-sm" />
-            </div>
-            <div>
-              <label for="age" class="block text-sm font-semibold text-slate-700 mb-1">Age *</label>
-              <input type="number" id="age" name="age" min="18" max="85" required placeholder="e.g., 36" class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:border-brand-600 focus:ring-2 focus:ring-brand-200 outline-none text-sm" />
-            </div>
-          </div>
-
-          <!-- Row 2: WhatsApp & Occupation -->
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label for="phone" class="block text-sm font-semibold text-slate-700 mb-1">WhatsApp Number *</label>
-              <input type="tel" id="phone" name="phone" required placeholder="e.g., +91 98765 43210" class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:border-brand-600 focus:ring-2 focus:ring-brand-200 outline-none text-sm" />
-            </div>
-            <div>
-              <label for="occupation" class="block text-sm font-semibold text-slate-700 mb-1">Occupation *</label>
-              <input type="text" id="occupation" name="occupation" required placeholder="e.g., Homemaker, Working Professional" class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:border-brand-600 focus:ring-2 focus:ring-brand-200 outline-none text-sm" />
-            </div>
-          </div>
-
-          <!-- Row 3: Marital Status & Kids -->
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label for="marital-status" class="block text-sm font-semibold text-slate-700 mb-1">Marital Status *</label>
-              <select id="marital-status" name="marital_status" required class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-white focus:border-brand-600 focus:ring-2 focus:ring-brand-200 outline-none text-sm">
-                <option value="" disabled selected>Select status</option>
-                <option value="Married">Married</option>
-                <option value="Unmarried">Unmarried</option>
-                <option value="Separated / Divorced">Separated / Divorced</option>
-                <option value="Widowed">Widowed</option>
-              </select>
-            </div>
-            <div>
-              <label for="kids-info" class="block text-sm font-semibold text-slate-700 mb-1">Number &amp; Ages of Kids (if any)</label>
-              <input type="text" id="kids-info" name="kids_info" placeholder="e.g., 1 kid (age 7) or None" class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:border-brand-600 focus:ring-2 focus:ring-brand-200 outline-none text-sm" />
-            </div>
-          </div>
-
-          <!-- Row 4: Tried Services -->
-          <div>
-            <label for="tried-services" class="block text-sm font-semibold text-slate-700 mb-1">Have you tried any yoga, gym, or wellness programs before?</label>
-            <input type="text" id="tried-services" name="tried_services" placeholder="e.g., Home workouts, diet plans, or Nothing yet" class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:border-brand-600 focus:ring-2 focus:ring-brand-200 outline-none text-sm" />
-          </div>
-
-          <!-- Row 5: Primary Challenge -->
-          <div>
-            <label for="primary-problem" class="block text-sm font-semibold text-slate-700 mb-1">
-              What problem would you like help with first? *
-            </label>
-            <textarea id="primary-problem" name="primary_problem" rows="3" required placeholder="Share briefly: weight management, PCOD/PCOS, anxiety/stress, or relationship challenges..." class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:border-brand-600 focus:ring-2 focus:ring-brand-200 outline-none text-sm"></textarea>
-          </div>
-
-          <!-- Submit Button -->
-          <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-base shadow-lg shadow-brand-700/20 transition-all">
-            Confirm My Spot &amp; Get WhatsApp Details →
-          </button>
-
-          <p class="text-[11px] text-slate-500 text-center leading-relaxed">
-            *₹500 1-week trial fee is adjustable if you upgrade to a monthly, 6-month, or 1-year plan. Special offers (₹8,000 / ₹12,000) are valid till this month for up to 7 serious students. For medical/PCOD conditions, please continue prescribed healthcare advice.
-          </p>
-        </form>
-
-        <!-- Confirmation Message Box -->
-        <div id="form-success" class="hidden p-8 sm:p-12 text-center space-y-4 bg-white">
-          <div class="w-16 h-16 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center text-3xl mx-auto">
-            ✓
-          </div>
-          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-brand-950">
-            You're In, <span id="confirm-name">Friend</span>!
-          </h3>
-          <p class="text-slate-600 max-w-md mx-auto text-sm sm:text-base leading-relaxed">
-            We've noted your interest in <strong id="confirm-program" class="text-brand-800"></strong>. You can also message us directly on WhatsApp to confirm your batch timing right away.
-          </p>
-          <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
-            <a id="whatsapp-confirm-link" href="https://wa.me/919821004542" target="_blank" rel="noopener" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition-all">
-              💬 Message on WhatsApp (9821004542)
-            </a>
-            <button type="button" onclick="resetFormView()" class="px-6 py-3 rounded-xl bg-brand-100 hover:bg-brand-200 text-brand-900 text-sm font-semibold transition-all">
-              Edit Details
+    <!-- UPI Payment Modal -->
+    <div id="upiPaymentModal" class="fixed inset-0 z-50 hidden bg-emerald-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-emerald-100 relative text-emerald-950 my-8">
+            <button type="button" onclick="closeUpiModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 flex items-center justify-center transition" aria-label="Close payment modal">
+                <i class="fa-solid fa-xmark"></i>
             </button>
-          </div>
+
+            <div class="text-center space-y-2 mb-5">
+                <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Secure UPI Payment</span>
+                <h3 id="modalPlanTitle" class="text-xl font-extrabold text-emerald-950">1-Week Trial</h3>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl py-2.5 px-4 inline-block">
+                    <span class="text-xs text-emerald-700 block">Amount to Pay</span>
+                    <span id="modalAmountDisplay" class="text-3xl font-extrabold text-emerald-700">₹500</span>
+                </div>
+            </div>
+
+            <!-- Dynamic UPI QR Code -->
+            <div class="bg-sage-50 border border-emerald-200 rounded-2xl p-4 text-center space-y-3 mb-5">
+                <p class="text-xs font-semibold text-emerald-800">Scan QR with GPay, PhonePe, Paytm or any UPI App</p>
+                <div class="bg-white p-3 rounded-2xl inline-block shadow-sm border border-emerald-100">
+                    <img id="upiQrImage" src="" alt="Scan UPI QR Code" class="w-44 h-44 mx-auto object-contain">
+                </div>
+                <div class="flex items-center justify-center space-x-2 text-xs">
+                    <span class="text-emerald-700 font-medium">UPI ID:</span>
+                    <code id="merchantUpiText" class="bg-white px-2.5 py-1 rounded-lg border border-emerald-200 font-bold text-emerald-900 select-all">9821004542@ptyes</code>
+                    <button type="button" onclick="copyUpiId()" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-2.5 py-1 rounded-lg font-semibold transition">
+                        <i class="fa-regular fa-copy"></i> Copy
+                    </button>
+                </div>
+                <p id="copyFeedback" class="text-[11px] text-emerald-600 font-semibold hidden">UPI ID copied to clipboard!</p>
+
+                <!-- Direct Mobile UPI Deep Link -->
+                <a id="upiDeepLinkBtn" href="#" class="block w-full bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold py-3 rounded-xl shadow transition">
+                    <i class="fa-solid fa-mobile-screen-button mr-1.5"></i> Open UPI App Directly on Mobile
+                </a>
+            </div>
+
+            <!-- Payment Confirmation & WhatsApp Screenshot Handoff -->
+            <form id="upiConfirmForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-1.5">
+                        UPI Transaction ID / UTR <span class="text-emerald-600 font-normal normal-case">(Optional if sending screenshot on WhatsApp)</span>
+                    </label>
+                    <input type="text" id="upiTransactionId" maxlength="30" placeholder="e.g. 432198765432 or WhatsApp Screenshot" class="w-full px-4 py-3 rounded-xl border border-emerald-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm font-mono bg-sage-50/50">
+                    <p class="text-[11px] text-emerald-700 mt-1">After paying, click below to save your booking & open WhatsApp to attach your payment screenshot.</p>
+                </div>
+
+                <div id="modalErrorMsg" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 p-2.5 rounded-xl font-medium"></div>
+
+                <button type="submit" id="confirmPaymentBtn" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-green-600/30 transition text-sm flex items-center justify-center space-x-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>I Have Paid — Send Screenshot on WhatsApp</span>
+                </button>
+            </form>
         </div>
-      </div>
     </div>
-  </section>
 
-  <!-- FOOTER -->
-  <footer class="bg-brand-950 text-brand-200 py-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
-      <div>
-        <p class="font-serif text-lg font-bold text-white">Fit With Pramila Joshi</p>
-        <p class="text-xs text-brand-300">Holistic Healing, Yoga &amp; Fitness • WhatsApp: +91 9821004542</p>
-      </div>
-      <p class="text-xs text-brand-400">© 2026 Fit With Pramila Joshi. Invest in yourself because you deserve the best!</p>
-    </div>
-  </footer>
+    <!-- Testimonials / Success Stories -->
+    <section id="transformations" class="py-20 bg-sage-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Success Stories</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-emerald-950">Real Women, Real Transformations</h2>
+                <p class="text-emerald-800/80">See how Pramila Joshi's coaching changed lives across the community.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-md border border-emerald-100 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex text-amber-400 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-emerald-900 text-sm leading-relaxed">"As a mom of two toddlers, I had zero time for myself. Pramila’s program fit seamlessly into my routine. I lost 8kgs and gained my confidence back!"</p>
+                    </div>
+                    <div class="flex items-center space-x-3 pt-6 mt-6 border-t border-emerald-50">
+                        <div class="w-10 h-10 rounded-full bg-emerald-200 flex items-center justify-center font-bold text-emerald-800 text-sm">SN</div>
+                        <div>
+                            <h4 class="text-xs font-bold text-emerald-950">Sunita Nair</h4>
+                            <p class="text-[10px] text-emerald-600">Mother of 2, Verified Client</p>
+                        </div>
+                    </div>
+                </div>
 
-  <!-- Interactive JavaScript -->
-  <script>
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
+                <div class="bg-white p-8 rounded-3xl shadow-md border border-emerald-100 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex text-amber-400 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-emerald-900 text-sm leading-relaxed">"I tried everything from crash diets to random gym memberships with no results. Pramila's diet guidance and custom workouts made fat loss feel sustainable and simple."</p>
+                    </div>
+                    <div class="flex items-center space-x-3 pt-6 mt-6 border-t border-emerald-50">
+                        <div class="w-10 h-10 rounded-full bg-emerald-200 flex items-center justify-center font-bold text-emerald-800 text-sm">AK</div>
+                        <div>
+                            <h4 class="text-xs font-bold text-emerald-950">Ananya Kapoor</h4>
+                            <p class="text-[10px] text-emerald-600">Working Professional</p>
+                        </div>
+                    </div>
+                </div>
 
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
+                <div class="bg-white p-8 rounded-3xl shadow-md border border-emerald-100 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex text-amber-400 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-emerald-900 text-sm leading-relaxed">"The 1-week trial convinced me instantly. The level of personal attention and constant check-ins from Pramila is unmatched anywhere else."</p>
+                    </div>
+                    <div class="flex items-center space-x-3 pt-6 mt-6 border-t border-emerald-50">
+                        <div class="w-10 h-10 rounded-full bg-emerald-200 flex items-center justify-center font-bold text-emerald-800 text-sm">RP</div>
+                        <div>
+                            <h4 class="text-xs font-bold text-emerald-950">Ritu Patel</h4>
+                            <p class="text-[10px] text-emerald-600">Entrepreneur</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-      });
-    });
+    <!-- Footer -->
+    <footer class="bg-emerald-950 text-emerald-200 py-12 border-t border-emerald-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <div>
+                <div class="flex items-center justify-center md:justify-start space-x-3 mb-2">
+                    <div class="w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center text-white font-bold text-sm">PJ</div>
+                    <span class="text-white font-bold text-base">Pramila Joshi Fitness</span>
+                </div>
+                <p class="text-xs text-emerald-400">Holistic fitness coaching for sustainable health and strength. WhatsApp: 9821004542</p>
+            </div>
+            <div class="text-xs text-emerald-400">
+                &copy; 2026 Pramila Joshi. All rights reserved. Results vary by individual consistency; please consult a healthcare professional for medical conditions.
+            </div>
+        </div>
+    </footer>
 
-    function selectOffer(offerName) {
-      const selectEl = document.getElementById('selected-program');
-      for (let i = 0; i < selectEl.options.length; i++) {
-        if (selectEl.options[i].value === offerName || selectEl.options[i].value.includes(offerName)) {
-          selectEl.selectedIndex = i;
-          break;
+    <!-- Script to handle form submission, UPI modal & Firebase Firestore storage -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =====================================================================
+        // 👉 MERCHANT UPI ID CONFIGURATION
+        // =====================================================================
+        const COACH_UPI_ID = "9821004542@ptyes";
+        const COACH_PAYEE_NAME = "Pramila Joshi";
+
+        // Your Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCYE26mXsoadY9ox_FvbIION9CVKislaQc",
+            authDomain: "fit-with-pramila-cd79f.firebaseapp.com",
+            projectId: "fit-with-pramila-cd79f",
+            storageBucket: "fit-with-pramila-cd79f.firebasestorage.app",
+            messagingSenderId: "453938937512",
+            appId: "1:453938937512:web:2a0b6c51057075ad9a4c9d",
+            measurementId: "G-L50N1XZT3G"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        signInAnonymously(auth).catch((error) => {
+            console.error("Firebase auth error:", error);
+        });
+
+        let pendingLeadData = null;
+
+        window.getSelectedPlanInfo = function() {
+            const selectEl = document.getElementById('selectedPlan');
+            if (!selectEl) return { planName: '1-Week Trial (₹500)', amount: 500 };
+            const selectedOption = selectEl.options[selectEl.selectedIndex];
+            return {
+                planName: selectedOption.value,
+                amount: Number(selectedOption.getAttribute('data-amount')) || 500
+            };
+        };
+
+        window.updateSelectedAmount = function() {
+            const { amount } = window.getSelectedPlanInfo();
+            const displayEl = document.getElementById('displayPayableAmount');
+            const btnTextEl = document.getElementById('proceedBtnText');
+            if (displayEl) displayEl.textContent = `₹${amount.toLocaleString('en-IN')}`;
+            if (btnTextEl) btnTextEl.textContent = `Proceed to Pay ₹${amount.toLocaleString('en-IN')} via UPI`;
+        };
+
+        window.selectPlanAndScroll = function(planValue, amount) {
+            const selectEl = document.getElementById('selectedPlan');
+            if (selectEl) {
+                selectEl.value = planValue;
+                window.updateSelectedAmount();
+            }
+        };
+
+        window.toggleKidsAgeField = function() {
+            const numKids = document.getElementById('numKids')?.value;
+            const kidsAgeInput = document.getElementById('kidsAge');
+            if (!kidsAgeInput) return;
+            if (numKids === "0") {
+                kidsAgeInput.value = "N/A";
+                kidsAgeInput.disabled = true;
+            } else {
+                if (kidsAgeInput.value === "N/A") kidsAgeInput.value = "";
+                kidsAgeInput.disabled = false;
+            }
+        };
+
+        function openUpiModal(leadData) {
+            pendingLeadData = leadData;
+            const amount = leadData.amountPaid;
+            const upiUri = `upi://pay?pa=${encodeURIComponent(COACH_UPI_ID)}&pn=${encodeURIComponent(COACH_PAYEE_NAME)}&am=${amount}&cu=INR&tn=${encodeURIComponent(leadData.selectedPlan)}`;
+            const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
+
+            document.getElementById('modalPlanTitle').textContent = leadData.selectedPlan;
+            document.getElementById('modalAmountDisplay').textContent = `₹${amount.toLocaleString('en-IN')}`;
+            document.getElementById('merchantUpiText').textContent = COACH_UPI_ID;
+            document.getElementById('upiQrImage').src = qrApiUrl;
+            document.getElementById('upiDeepLinkBtn').href = upiUri;
+            document.getElementById('upiTransactionId').value = "";
+            document.getElementById('modalErrorMsg').classList.add('hidden');
+
+            document.getElementById('upiPaymentModal').classList.remove('hidden');
         }
-      }
-      const assessmentSection = document.getElementById('assessment');
-      if (assessmentSection) {
-        assessmentSection.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
 
-    const wellnessForm = document.getElementById('wellness-form');
-    const formSuccess = document.getElementById('form-success');
+        window.closeUpiModal = function() {
+            document.getElementById('upiPaymentModal')?.classList.add('hidden');
+        };
 
-    wellnessForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      try {
-        const nameInput = document.getElementById('full-name').value.trim();
-        const programInput = document.getElementById('selected-program').value;
-        const problemInput = document.getElementById('primary-problem').value.trim();
+        window.copyUpiId = function() {
+            const tempInput = document.createElement('input');
+            tempInput.value = COACH_UPI_ID;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
 
-        document.getElementById('confirm-name').textContent = nameInput || 'Friend';
-        document.getElementById('confirm-program').textContent = programInput;
+            const feedback = document.getElementById('copyFeedback');
+            if (feedback) {
+                feedback.classList.remove('hidden');
+                setTimeout(() => feedback.classList.add('hidden'), 2500);
+            }
+        };
 
-        const waMessage = encodeURIComponent(
-          `Hi Pramila! My name is ${nameInput}. I just booked: ${programInput}. My primary focus: ${problemInput}`
-        );
-        document.getElementById('whatsapp-confirm-link').href = `https://wa.me/919821004542?text=${waMessage}`;
+        function bindIntakeForm() {
+            const intakeForm = document.getElementById('intakeForm');
+            if (intakeForm && intakeForm.dataset.bound !== "true") {
+                intakeForm.dataset.bound = "true";
+                intakeForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const { planName, amount } = window.getSelectedPlanInfo();
 
-        wellnessForm.classList.add('hidden');
-        formSuccess.classList.remove('hidden');
-        formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      } catch (err) {
-        console.error('Error submitting form:', err);
-      }
-    });
+                    const formData = {
+                        selectedPlan: planName,
+                        amountPaid: amount,
+                        currency: "INR",
+                        fullName: document.getElementById('fullName')?.value.trim() || "",
+                        phone: document.getElementById('phone')?.value.trim() || "",
+                        age: document.getElementById('age')?.value.trim() || "",
+                        occupation: document.getElementById('occupation')?.value.trim() || "",
+                        maritalStatus: document.getElementById('maritalStatus')?.value || "",
+                        numKids: document.getElementById('numKids')?.value || "",
+                        kidsAge: document.getElementById('kidsAge')?.value.trim() || "",
+                        otherServices: document.getElementById('otherServices')?.value.trim() || "",
+                        problem: document.getElementById('problem')?.value.trim() || ""
+                    };
 
-    function resetFormView() {
-      formSuccess.classList.add('hidden');
-      wellnessForm.classList.remove('hidden');
-    }
-  </script>
+                    openUpiModal(formData);
+                });
+            }
+
+            const upiConfirmForm = document.getElementById('upiConfirmForm');
+            if (upiConfirmForm && upiConfirmForm.dataset.bound !== "true") {
+                upiConfirmForm.dataset.bound = "true";
+                upiConfirmForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    const utrInput = document.getElementById('upiTransactionId')?.value.trim() || "";
+                    const utr = utrInput || "Screenshot via WhatsApp";
+                    const errorBox = document.getElementById('modalErrorMsg');
+                    const confirmBtn = document.getElementById('confirmPaymentBtn');
+                    const originalBtnHtml = confirmBtn.innerHTML;
+
+                    errorBox.classList.add('hidden');
+                    confirmBtn.disabled = true;
+                    confirmBtn.innerHTML = '<span>Saving Booking & Opening WhatsApp...</span>';
+
+                    try {
+                        const finalPayload = {
+                            ...pendingLeadData,
+                            upiTransactionId: utr,
+                            upiIdPaidTo: COACH_UPI_ID,
+                            paymentMethod: "UPI + WhatsApp Receipt",
+                            paymentStatus: "Submitted (Awaiting Screenshot Verification)",
+                            createdAtMs: Date.now(),
+                            createdAt: serverTimestamp()
+                        };
+
+                        await addDoc(collection(db, "wellness_leads"), finalPayload);
+
+                        const waMessage = `Hi Pramila! I have just paid ₹${finalPayload.amountPaid.toLocaleString('en-IN')} via UPI for *${finalPayload.selectedPlan}*.\n\n*Name:* ${finalPayload.fullName}\n*Phone:* ${finalPayload.phone}\n*UPI Ref:* ${utr}\n\nAttaching my payment screenshot below 👇`;
+                        const waUrl = `https://wa.me/919821004542?text=${encodeURIComponent(waMessage)}`;
+
+                        window.closeUpiModal();
+                        const summaryEl = document.getElementById('successSummaryText');
+                        if (summaryEl) {
+                            summaryEl.textContent = `Thank you, ${finalPayload.fullName}! Your booking for "${finalPayload.selectedPlan}" (₹${finalPayload.amountPaid.toLocaleString('en-IN')}) is saved. Please attach your payment screenshot in the WhatsApp chat that just opened.`;
+                        }
+                        const waBtn = document.getElementById('successWhatsappBtn');
+                        if (waBtn) {
+                            waBtn.href = waUrl;
+                        }
+                        document.getElementById('formFields')?.classList.add('hidden');
+                        document.getElementById('formSuccess')?.classList.remove('hidden');
+                        document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth' });
+
+                        // Automatically open WhatsApp with pre-filled payment receipt message
+                        window.open(waUrl, '_blank', 'noopener,noreferrer');
+                    } catch (err) {
+                        console.error("Error saving payment & lead to Firebase:", err);
+                        errorBox.textContent = "Could not save booking right now. Please check your connection and try again.";
+                        errorBox.classList.remove('hidden');
+                    } finally {
+                        confirmBtn.disabled = false;
+                        confirmBtn.innerHTML = originalBtnHtml;
+                    }
+                });
+            }
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", () => {
+                window.updateSelectedAmount();
+                bindIntakeForm();
+            });
+        } else {
+            window.updateSelectedAmount();
+            bindIntakeForm();
+        }
+
+        window.resetForm = function() {
+            const intakeForm = document.getElementById('intakeForm');
+            if (intakeForm) intakeForm.reset();
+            const kidsAgeInput = document.getElementById('kidsAge');
+            if (kidsAgeInput) kidsAgeInput.disabled = false;
+            pendingLeadData = null;
+            window.updateSelectedAmount();
+            document.getElementById('formSuccess')?.classList.add('hidden');
+            document.getElementById('formFields')?.classList.remove('hidden');
+        };
+    </script>
 </body>
 </html>
