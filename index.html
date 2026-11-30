@@ -486,5 +486,235 @@
             document.getElementById('formFields').classList.remove('hidden');
         }
     </script>
+
+    <!-- ... existing code ... -->
+    <!-- Footer -->
+    <footer class="bg-emerald-950 text-emerald-200 py-12 border-t border-emerald-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <div>
+                <div class="flex items-center justify-center md:justify-start space-x-3 mb-2">
+                    <div class="w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center text-white font-bold text-sm">PJ</div>
+                    <span class="text-white font-bold text-base">Pramila Joshi Fitness</span>
+                </div>
+                <p class="text-xs text-emerald-400">Holistic fitness coaching for sustainable health and strength.</p>
+            </div>
+            <div class="flex flex-col md:items-end gap-2 text-xs text-emerald-400">
+                <span>&copy; 2026 Pramila Joshi. All rights reserved. Inspired by professional wellness programs.</span>
+                <button type="button" onclick="openLeadsModal()" class="text-[11px] text-emerald-400 hover:text-emerald-200 underline transition">
+                    🔒 Coach Leads View (<span id="leadsCountBadge">0</span>)
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Coach Leads Modal -->
+    <div id="leadsModal" class="fixed inset-0 z-50 hidden bg-emerald-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-emerald-200 overflow-hidden">
+            <div class="bg-emerald-900 text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-bold">Saved Booking Leads</h3>
+                    <p class="text-xs text-emerald-200">Live submissions saved to your Firebase database</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="exportLeadsCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 text-xs font-bold transition">
+                        ⬇ Export CSV
+                    </button>
+                    <button type="button" onclick="closeLeadsModal()" class="p-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white text-sm font-bold">
+                        ✕
+                    </button>
+                </div>
+            </div>
+            <div id="leadsListContainer" class="p-6 overflow-y-auto space-y-4 bg-sage-50 flex-1">
+                <p class="text-sm text-emerald-700 text-center py-8">Loading saved leads...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script to handle form submission & Firebase Firestore storage -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Your Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCYE26mXsoadY9ox_FvbIION9CVKislaQc",
+            authDomain: "fit-with-pramila-cd79f.firebaseapp.com",
+            projectId: "fit-with-pramila-cd79f",
+            storageBucket: "fit-with-pramila-cd79f.firebasestorage.app",
+            messagingSenderId: "453938937512",
+            appId: "1:453938937512:web:2a0b6c51057075ad9a4c9d",
+            measurementId: "G-L50N1XZT3G"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        let currentUser = null;
+        let cachedLeads = [];
+
+        signInAnonymously(auth).catch((error) => {
+            console.error("Firebase auth error:", error);
+        });
+
+        onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            if (user) {
+                const leadsRef = collection(db, "wellness_leads");
+                onSnapshot(leadsRef, (snapshot) => {
+                    const items = [];
+                    snapshot.forEach((docSnap) => {
+                        items.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+                    items.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+                    cachedLeads = items;
+                    document.getElementById("leadsCountBadge").textContent = String(items.length);
+                    renderLeadsList();
+                }, (err) => {
+                    console.error("Firestore read error:", err);
+                });
+            }
+        });
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function renderLeadsList() {
+            const container = document.getElementById("leadsListContainer");
+            if (!cachedLeads.length) {
+                container.innerHTML = '<p class="text-sm text-emerald-700 text-center py-8">No bookings saved yet. Form submissions will appear here automatically.</p>';
+                return;
+            }
+            container.innerHTML = cachedLeads.map((lead) => `
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-emerald-200 shadow-sm space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="font-bold text-base text-emerald-950">${escapeHtml(lead.fullName)}</span>
+                            <span class="text-xs text-emerald-700 ml-2">Age: ${escapeHtml(lead.age)} • ${escapeHtml(lead.maritalStatus)}</span>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold">1-Week Trial</span>
+                    </div>
+                    <div class="grid sm:grid-cols-3 gap-2 text-xs text-emerald-800 pt-1">
+                        <div><strong>Occupation:</strong> ${escapeHtml(lead.occupation)}</div>
+                        <div><strong>No. of Kids:</strong> ${escapeHtml(lead.numKids)}</div>
+                        <div><strong>Kids Age:</strong> ${escapeHtml(lead.kidsAge || "N/A")}</div>
+                    </div>
+                    <p class="text-xs text-emerald-900 bg-sage-50 p-2.5 rounded-xl border border-emerald-100">
+                        <strong>Main Problem / Goal:</strong> ${escapeHtml(lead.problem)}
+                        ${lead.otherServices ? `<br/><span class="text-emerald-700"><strong>Tried earlier:</strong> ${escapeHtml(lead.otherServices)}</span>` : ""}
+                    </p>
+                </div>
+            `).join("");
+        }
+
+        window.openLeadsModal = function() {
+            document.getElementById("leadsModal").classList.remove("hidden");
+            renderLeadsList();
+        };
+
+        window.closeLeadsModal = function() {
+            document.getElementById("leadsModal").classList.add("hidden");
+        };
+
+        window.exportLeadsCSV = function() {
+            if (!cachedLeads.length) return;
+            const headers = ["Full Name", "Age", "Occupation", "Marital Status", "No. of Kids", "Kids Age", "Other Services Tried", "Main Problem / Goal"];
+            const rows = cachedLeads.map((l) => [
+                l.fullName, l.age, l.occupation, l.maritalStatus, l.numKids, l.kidsAge, l.otherServices, l.problem
+            ]);
+            const csv = [headers, ...rows]
+                .map((r) => r.map((v) => `"${String(v || "").replace(/"/g, '""')}"`).join(","))
+                .join("\n");
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "pramila-joshi-leads.csv";
+            a.click();
+            URL.revokeObjectURL(url);
+        };
+
+        window.toggleKidsAgeField = function() {
+            const numKids = document.getElementById('numKids')?.value;
+            const kidsAgeInput = document.getElementById('kidsAge');
+            if (!kidsAgeInput) return;
+            if (numKids === "0") {
+                kidsAgeInput.value = "N/A";
+                kidsAgeInput.disabled = true;
+            } else {
+                if (kidsAgeInput.value === "N/A") kidsAgeInput.value = "";
+                kidsAgeInput.disabled = false;
+            }
+        };
+
+        function bindIntakeForm() {
+            const intakeForm = document.getElementById('intakeForm');
+            if (!intakeForm || intakeForm.dataset.bound === "true") return;
+            intakeForm.dataset.bound = "true";
+
+            intakeForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<span>Saving Booking...</span>';
+                }
+
+                try {
+                    const formData = {
+                        fullName: document.getElementById('fullName')?.value.trim() || "",
+                        age: document.getElementById('age')?.value.trim() || "",
+                        occupation: document.getElementById('occupation')?.value.trim() || "",
+                        maritalStatus: document.getElementById('maritalStatus')?.value || "",
+                        numKids: document.getElementById('numKids')?.value || "",
+                        kidsAge: document.getElementById('kidsAge')?.value.trim() || "",
+                        otherServices: document.getElementById('otherServices')?.value.trim() || "",
+                        problem: document.getElementById('problem')?.value.trim() || "",
+                        createdAtMs: Date.now(),
+                        createdAt: serverTimestamp()
+                    };
+
+                    await addDoc(collection(db, "wellness_leads"), formData);
+
+                    // Switch view to success message
+                    document.getElementById('formFields')?.classList.add('hidden');
+                    document.getElementById('formSuccess')?.classList.remove('hidden');
+                    document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth' });
+                } catch (err) {
+                    console.error("Error saving lead to Firebase:", err);
+                } finally {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalBtnHtml;
+                    }
+                }
+            });
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", bindIntakeForm);
+        } else {
+            bindIntakeForm();
+        }
+
+        window.resetForm = function() {
+            const intakeForm = document.getElementById('intakeForm');
+            if (intakeForm) intakeForm.reset();
+            const kidsAgeInput = document.getElementById('kidsAge');
+            if (kidsAgeInput) kidsAgeInput.disabled = false;
+            document.getElementById('formSuccess')?.classList.add('hidden');
+            document.getElementById('formFields')?.classList.remove('hidden');
+        };
+    </script>
+</body>
+</html>
+    
 </body>
 </html>
