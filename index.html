@@ -52,12 +52,12 @@
     }
   </script>
 </head>
-<body class="bg-forest-50 text-slate-800 font-sans antialiased selection:bg-forest-200 selection:text-forest-900">
+<body class="bg-forest-50 text-slate-800 font-sans antialiased selection:bg-forest-200 selection:text-forest-900 overflow-x-hidden">
 
   <!-- TOP DECEMBER PROMO BAR -->
-  <div class="bg-forest-950 text-white py-2.5 px-4 text-xs sm:text-sm border-b border-forest-800 sticky top-0 z-50">
+  <div class="bg-forest-950 text-white py-2.5 px-3 sm:px-4 text-xs sm:text-sm border-b border-forest-800 sticky top-0 z-50">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-      <div class="flex items-center justify-center sm:justify-start gap-2">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
         <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amberwarm-500 text-forest-950">
           December Special
         </span>
@@ -67,7 +67,7 @@
       </div>
       <a href="#pay-now-offer"
          onclick="selectPlan('₹2,000 — 1-Month Regular Fitness (Pay Right Now Special)')"
-         class="inline-flex items-center gap-1.5 bg-amberwarm-500 hover:bg-amberwarm-600 text-forest-950 font-bold px-3.5 py-1 rounded-full transition-all shadow-sm whitespace-nowrap text-xs sm:text-sm">
+         class="inline-flex items-center gap-1.5 bg-amberwarm-500 hover:bg-amberwarm-600 text-forest-950 font-bold px-3.5 py-1.5 rounded-full transition-all shadow-sm whitespace-nowrap text-xs sm:text-sm">
         <span>Pay now and get huge discount</span>
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
       </a>
@@ -75,21 +75,21 @@
   </div>
 
   <!-- MAIN NAVIGATION -->
-  <header class="bg-white/95 backdrop-blur-md border-b border-forest-100 sticky top-[58px] sm:top-[45px] z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+  <header class="bg-white/95 backdrop-blur-md border-b border-forest-100 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
       <!-- Brand Identity -->
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-forest-700 to-forest-900 flex items-center justify-center text-white font-serif font-bold text-xl shadow-sm group-hover:scale-105 transition-transform">
+      <a href="#" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-forest-700 to-forest-900 flex items-center justify-center text-white font-serif font-bold text-lg sm:text-xl shadow-sm group-hover:scale-105 transition-transform shrink-0">
           PJ
         </div>
-        <div>
-          <span class="block font-serif font-bold text-lg sm:text-xl text-forest-900 leading-tight">Pramila Joshi</span>
-          <span class="block text-[11px] sm:text-xs font-medium text-forest-600 tracking-wide">Fitness Life & Relationship Coach</span>
+        <div class="min-w-0">
+          <span class="block font-serif font-bold text-base sm:text-xl text-forest-900 leading-tight truncate">Pramila Joshi</span>
+          <span class="block text-[11px] sm:text-xs font-medium text-forest-600 tracking-wide truncate">Fitness Life & Relationship Coach</span>
         </div>
       </a>
 
       <!-- Desktop Navigation Links -->
-      <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-slate-700">
+      <nav class="hidden lg:flex items-center gap-7 xl:gap-8 text-sm font-semibold text-slate-700">
         <a href="#struggles" class="hover:text-forest-700 transition-colors">Is This You?</a>
         <a href="#pay-now-offer" class="hover:text-forest-700 transition-colors">Fitness & Trial Plans</a>
         <a href="#signature-journey" class="hover:text-forest-700 transition-colors">6-Month Holistic Journey</a>
@@ -97,14 +97,14 @@
       </nav>
 
       <!-- Header Actions -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <a href="#apply" onclick="selectPlan('Free Wellness Assessment Call First')" class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-sm font-semibold text-forest-900 bg-forest-100 hover:bg-forest-200 transition-colors">
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="#apply" onclick="selectPlan('Free Wellness Assessment Call First')" class="hidden md:inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-sm font-semibold text-forest-900 bg-forest-100 hover:bg-forest-200 transition-colors">
           Free Assessment
         </a>
-        <a href="#pay-now-offer" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-forest-800 hover:bg-forest-900 shadow-sm transition-all">
+        <a href="#pay-now-offer" class="inline-flex items-center justify-center px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-forest-800 hover:bg-forest-900 shadow-sm transition-all">
           View Offers
         </a>
-        <!-- Mobile Menu Button -->
+        <!-- Mobile & Tablet Menu Button -->
         <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-xl text-forest-900 hover:bg-forest-100 transition-colors">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
@@ -113,18 +113,19 @@
       </div>
     </div>
 
-    <!-- Mobile Dropdown Menu -->
+    <!-- Mobile & Tablet Dropdown Menu -->
     <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-forest-100 px-4 pt-2 pb-5 space-y-2 shadow-lg">
       <a href="#struggles" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-forest-50">Is This You? (Women 30–50)</a>
       <a href="#pay-now-offer" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-forest-50">December Offers & ₹500 Trial</a>
       <a href="#signature-journey" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-forest-50">6-Month Signature Journey</a>
       <a href="#roadmap" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-forest-50">6-Month Roadmap</a>
-      <a href="#apply" class="block px-3 py-3 rounded-xl text-sm font-bold text-center bg-forest-800 text-white mt-2">Book Your Personal Assessment</a>
+      <a href="#apply" onclick="selectPlan('Free Wellness Assessment Call First')" class="block px-3 py-3 rounded-xl text-sm font-bold text-center bg-forest-800 text-white mt-2">Book Your Personal Assessment</a>
     </div>
   </header>
 
   <!-- HERO SECTION -->
   <section class="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24 bg-gradient-to-b from-white via-forest-50 to-forest-50">
+    <!-- Subtle Decorative Background Circles -->
     <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-forest-100/60 blur-3xl pointer-events-none"></div>
     <div class="absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-amberwarm-100/50 blur-3xl pointer-events-none"></div>
 
@@ -1237,7 +1238,7 @@
 
     function validateAssessmentForm() {
       let valid = true;
-      ['full-name', 'age', 'phone', 'occupation', 'marital-status', 'tried-services', 'primary-problem'].forEach(id => showInputError(id, ''));
+      ['full-name', 'email', 'age', 'phone', 'occupation', 'marital-status', 'tried-services', 'primary-problem'].forEach(id => showInputError(id, ''));
       document.getElementById('form-general-error')?.classList.add('hidden');
 
       // 1. Name
@@ -1250,7 +1251,18 @@
         valid = false;
       }
 
-      // 2. Age
+      // 2. Email
+      const emailVal = document.getElementById('email')?.value.trim() || '';
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      if (!emailVal) {
+        showInputError('email', 'Please enter your email address.');
+        valid = false;
+      } else if (!emailRegex.test(emailVal)) {
+        showInputError('email', 'Please enter a valid email address (e.g., name@example.com).');
+        valid = false;
+      }
+
+      // 3. Age
       const ageVal = Number(document.getElementById('age')?.value);
       if (!ageVal || ageVal < 18 || ageVal > 85) {
         showInputError('age', 'Please enter a valid age between 18 and 85.');
@@ -1440,6 +1452,7 @@
             amountFormatted: Number(amount) > 0 ? `₹${Number(amount).toLocaleString('en-IN')}` : '₹0 (Free Assessment)',
             currency: 'INR',
             fullName: document.getElementById('full-name')?.value.trim() || '',
+            email: document.getElementById('email')?.value.trim().toLowerCase() || '',
             age: document.getElementById('age')?.value.trim() || '',
             countryCode: code,
             phone: formattedPhone,
@@ -1583,7 +1596,7 @@
       pendingLeadRecord = null;
       window.updatePlanPayableDisplay();
       window.updatePhoneRules();
-      ['full-name', 'age', 'phone', 'occupation', 'marital-status', 'tried-services', 'primary-problem'].forEach(id => showInputError(id, ''));
+      ['full-name', 'email', 'age', 'phone', 'occupation', 'marital-status', 'tried-services', 'primary-problem'].forEach(id => showInputError(id, ''));
       document.getElementById('form-general-error')?.classList.add('hidden');
       document.getElementById('intake-confirmation')?.classList.add('hidden');
       document.getElementById('wellness-intake-form')?.classList.remove('hidden');
