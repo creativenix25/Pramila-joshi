@@ -1,335 +1,407 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coach Leads Dashboard — Pramila Joshi Fitness</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        emerald: {
-                            50: '#ecfdf5',
-                            100: '#d1fae5',
-                            500: '#10b981',
-                            600: '#059669',
-                            700: '#047857',
-                            800: '#065f46',
-                            900: '#064e3b',
-                            950: '#022c22',
-                        },
-                        sage: {
-                            50: '#f4f7f4',
-                            100: '#e5ebe5',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coach Leads & Payments Admin Dashboard | Pramila Joshi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
 </head>
-<body class="bg-sage-50 text-emerald-950 min-h-screen antialiased">
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen">
 
-    <!-- Coach Passcode Gate -->
-    <div id="loginGate" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-950">
-        <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl border border-emerald-200 space-y-6">
-            <div class="text-center space-y-2">
-                <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-2xl font-bold mx-auto shadow-lg shadow-emerald-600/30">
-                    <i class="fa-solid fa-lock"></i>
-                </div>
-                <h1 class="text-2xl font-extrabold text-emerald-950">Coach Leads Portal</h1>
-                <p class="text-xs text-emerald-700">Enter your private coach passcode to view client bookings.</p>
-            </div>
-
-            <form id="passcodeForm" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-1.5">Passcode</label>
-                    <input type="password" id="passcodeInput" required placeholder="Enter coach passcode" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50">
-                </div>
-                <p id="passcodeError" class="hidden text-xs text-red-600 font-semibold">Incorrect passcode. Please try again.</p>
-                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-emerald-600/25 transition text-sm">
-                    Unlock Leads Dashboard
-                </button>
-            </form>
-            <p class="text-[11px] text-center text-emerald-600">Default passcode: <code class="bg-emerald-50 px-1.5 py-0.5 rounded font-bold">pramila2026</code> (change inside admin.html)</p>
+  <!-- ADMIN PASSCODE GATE (KEEPS PUBLIC VISITORS OUT) -->
+  <div id="admin-lock-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-900">
+    <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl border border-emerald-100 space-y-6">
+      <div class="text-center space-y-2">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-800 text-white font-bold text-xl flex items-center justify-center mx-auto shadow">
+          PJ
         </div>
+        <h1 class="text-2xl font-extrabold text-emerald-950">Coach Admin Dashboard</h1>
+        <p class="text-xs sm:text-sm text-slate-600">
+          Private access for Pramila Joshi to review leads, selected plans, and paid amounts.
+        </p>
+      </div>
+
+      <form id="admin-login-form" class="space-y-4">
+        <div>
+          <label for="admin-passcode" class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-1.5">
+            Enter Coach Passcode
+          </label>
+          <input
+            type="password"
+            id="admin-passcode"
+            required
+            placeholder="Enter admin passcode"
+            class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
+          />
+          <p class="text-[11px] text-slate-500 mt-1.5">Default passcode: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold text-slate-700">pramila2026</code> (change inside HTML anytime)</p>
+        </div>
+
+        <p id="login-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 p-2.5 rounded-xl">
+          Incorrect passcode. Please try again.
+        </p>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm shadow-lg transition cursor-pointer">
+          Unlock Leads & Payments
+        </button>
+      </form>
     </div>
+  </div>
 
-    <!-- Main Admin Dashboard -->
-    <div id="dashboardContent" class="hidden">
-        <!-- Top Bar -->
-        <header class="bg-emerald-950 text-white sticky top-0 z-30 shadow-lg">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-                <div class="flex items-center space-x-3">
-                    <div class="w-9 h-9 rounded-full bg-emerald-600 flex items-center justify-center font-bold text-sm">PJ</div>
-                    <div>
-                        <span class="font-bold text-sm sm:text-base block leading-tight">Coach Leads Dashboard</span>
-                        <span class="text-[11px] text-emerald-300 block">Live Firebase Submissions</span>
-                    </div>
-                </div>
-                <div class="flex items-center gap-2 sm:gap-3">
-                    <button type="button" onclick="exportLeadsCSV()" class="bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold text-xs px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 shadow">
-                        <i class="fa-solid fa-file-csv"></i>
-                        <span>Export CSV</span>
-                    </button>
-                    <button type="button" onclick="logoutCoach()" class="bg-emerald-900 hover:bg-emerald-800 text-emerald-200 text-xs px-3 py-2 rounded-xl border border-emerald-800 transition">
-                        Lock
-                    </button>
-                </div>
-            </div>
-        </header>
+  <!-- MAIN ADMIN DASHBOARD -->
+  <div id="admin-dashboard" class="hidden">
+    <!-- Top Header -->
+    <header class="bg-emerald-950 text-white sticky top-0 z-30 shadow-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-700 flex items-center justify-center font-bold text-base">PJ</div>
+          <div>
+            <span class="font-bold text-sm sm:text-base block leading-tight">Coach Leads & Payments</span>
+            <span class="text-[11px] text-emerald-300 block">Live Firebase Database (`wellness_leads`)</span>
+          </div>
+        </div>
 
-        <!-- Stats & Search Controls -->
-        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div class="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm">
-                    <p class="text-xs font-semibold text-emerald-600 uppercase">Total Leads</p>
-                    <p id="statTotal" class="text-3xl font-extrabold text-emerald-950 mt-1">0</p>
-                </div>
-                <div class="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm">
-                    <p class="text-xs font-semibold text-emerald-600 uppercase">Submitted Today</p>
-                    <p id="statToday" class="text-3xl font-extrabold text-emerald-950 mt-1">0</p>
-                </div>
-                <div class="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm">
-                    <p class="text-xs font-semibold text-emerald-600 uppercase">Database Status</p>
-                    <p id="statStatus" class="text-sm font-bold text-emerald-700 mt-2 flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span>Connected (Live)</span>
-                    </p>
-                </div>
-            </div>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button type="button" onclick="exportLeadsCsv()" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-emerald-950 font-extrabold text-xs transition cursor-pointer">
+            Export CSV
+          </button>
+          <button type="button" onclick="lockDashboard()" class="px-3 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-emerald-200 font-semibold text-xs border border-emerald-700 transition cursor-pointer">
+            Lock
+          </button>
+        </div>
+      </div>
+    </header>
 
-            <!-- Search Input -->
-            <div class="bg-white p-4 rounded-2xl border border-emerald-100 shadow-sm flex flex-col sm:flex-row gap-3 items-center justify-between">
-                <div class="relative w-full sm:max-w-md">
-                    <i class="fa-solid fa-magnifying-glass text-emerald-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-sm"></i>
-                    <input type="text" id="searchInput" oninput="renderLeads()" placeholder="Search by name, age, occupation, or goal..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-emerald-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-sage-50/50">
-                </div>
-                <p id="showingCount" class="text-xs text-emerald-700 font-medium">Showing 0 leads</p>
-            </div>
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Leads</span>
+          <p id="stat-total-leads" class="text-3xl font-extrabold text-slate-900 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-emerald-200 shadow-xs">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Paid Bookings</span>
+          <p id="stat-paid-count" class="text-3xl font-extrabold text-emerald-800 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-amber-200 shadow-xs">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Total Amount Submitted</span>
+          <p id="stat-total-amount" class="text-3xl font-extrabold text-amber-600 mt-1">₹0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Free Assessments</span>
+          <p id="stat-free-count" class="text-3xl font-extrabold text-slate-800 mt-1">0</p>
+        </div>
+      </div>
 
-            <!-- Leads Feed -->
-            <div id="leadsContainer" class="space-y-4">
-                <div class="bg-white rounded-2xl p-10 text-center border border-emerald-100 text-sm text-emerald-700">
-                    Connecting to Firebase database...
-                </div>
-            </div>
-        </main>
-    </div>
+      <!-- Search & Filter Bar -->
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <input
+          type="text"
+          id="search-input"
+          oninput="renderFilteredLeads()"
+          placeholder="Search by name, phone, plan, or UTR..."
+          class="w-full sm:w-96 rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
+        />
 
-    <!-- Firebase SDK & Dashboard Logic -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        <div class="flex items-center gap-2">
+          <select id="payment-filter" onchange="renderFilteredLeads()" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-700">
+            <option value="ALL">All Submissions</option>
+            <option value="PAID">Paid Only (&gt; ₹0)</option>
+            <option value="FREE">Free Assessments (₹0)</option>
+          </select>
+        </div>
+      </div>
 
-        // ============================================================
-        // CHANGE YOUR ADMIN PASSCODE BELOW ANYTIME:
-        // ============================================================
-        const COACH_PASSCODE = "pramila2026";
+      <!-- Leads & Amount Paid Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
+                <th class="py-3.5 px-4">Date & Time</th>
+                <th class="py-3.5 px-4">Client Details</th>
+                <th class="py-3.5 px-4">Selected Plan</th>
+                <th class="py-3.5 px-4">Amount Paid</th>
+                <th class="py-3.5 px-4">Payment / UTR</th>
+                <th class="py-3.5 px-4">Goal & Background</th>
+                <th class="py-3.5 px-4">Quick Action</th>
+              </tr>
+            </thead>
+            <tbody id="leads-table-body" class="divide-y divide-slate-100 text-sm">
+              <tr>
+                <td colspan="7" class="py-10 text-center text-slate-500">Loading leads from Firebase...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
 
-        // Your Firebase Configuration (fit-with-pramila-cd79f)
-        const firebaseConfig = {
-            apiKey: "AIzaSyCYE26mXsoadY9ox_FvbIION9CVKislaQc",
-            authDomain: "fit-with-pramila-cd79f.firebaseapp.com",
-            projectId: "fit-with-pramila-cd79f",
-            storageBucket: "fit-with-pramila-cd79f.firebasestorage.app",
-            messagingSenderId: "453938937512",
-            appId: "1:453938937512:web:2a0b6c51057075ad9a4c9d",
-            measurementId: "G-L50N1XZT3G"
-        };
+  <!-- FIREBASE REALTIME LISTENER -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-        let allLeads = [];
+    const ADMIN_PASSCODE = "pramila2026";
 
-        // Passcode Check
-        function unlockDashboard() {
-            sessionStorage.setItem("pj_coach_unlocked", "true");
-            document.getElementById("loginGate").classList.add("hidden");
-            document.getElementById("dashboardContent").classList.remove("hidden");
-            startListeningToLeads();
-        }
+    const firebaseConfig = {
+      apiKey: "AIzaSyCYE26mXsoadY9ox_FvbIION9CVKislaQc",
+      authDomain: "fit-with-pramila-cd79f.firebaseapp.com",
+      projectId: "fit-with-pramila-cd79f",
+      storageBucket: "fit-with-pramila-cd79f.firebasestorage.app",
+      messagingSenderId: "453938937512",
+      appId: "1:453938937512:web:2a0b6c51057075ad9a4c9d",
+      measurementId: "G-L50N1XZT3G"
+    };
 
-        window.logoutCoach = function() {
-            sessionStorage.removeItem("pj_coach_unlocked");
-            location.reload();
-        };
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-        document.getElementById("passcodeForm").addEventListener("submit", (e) => {
-            e.preventDefault();
-            const entered = document.getElementById("passcodeInput").value.trim();
-            if (entered === COACH_PASSCODE) {
-                document.getElementById("passcodeError").classList.add("hidden");
-                unlockDashboard();
-            } else {
-                document.getElementById("passcodeError").classList.remove("hidden");
+    let allLeads = [];
+    let unsubscribeSnapshot = null;
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatTimestamp(lead) {
+      let dateObj = null;
+      if (lead.createdAt && typeof lead.createdAt.toDate === 'function') {
+        dateObj = lead.createdAt.toDate();
+      } else if (lead.createdAtMs) {
+        dateObj = new Date(lead.createdAtMs);
+      }
+      if (!dateObj || isNaN(dateObj.getTime())) return 'Recent';
+      return dateObj.toLocaleString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function startListeningToLeads() {
+      signInAnonymously(auth)
+        .then(() => {
+          if (unsubscribeSnapshot) unsubscribeSnapshot();
+          unsubscribeSnapshot = onSnapshot(
+            collection(db, 'wellness_leads'),
+            (snapshot) => {
+              const rows = [];
+              snapshot.forEach((docSnap) => {
+                rows.push({ id: docSnap.id, ...docSnap.data() });
+              });
+              rows.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+              allLeads = rows;
+              updateSummaryCards();
+              window.renderFilteredLeads();
+            },
+            (err) => {
+              console.error('Firestore read error:', err);
+              const tbody = document.getElementById('leads-table-body');
+              if (tbody) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-8 px-4 text-center text-red-600 font-semibold">Unable to read Firestore leads. Ensure Firestore rules allow reading <code>wellness_leads</code>.</td></tr>`;
+              }
             }
+          );
+        })
+        .catch((err) => {
+          console.error('Auth error:', err);
         });
+    }
 
-        if (sessionStorage.getItem("pj_coach_unlocked") === "true") {
-            unlockDashboard();
+    function updateSummaryCards() {
+      const totalLeads = allLeads.length;
+      let paidCount = 0;
+      let freeCount = 0;
+      let totalAmount = 0;
+
+      allLeads.forEach((lead) => {
+        const amt = Number(lead.amountPaid) || 0;
+        if (amt > 0) {
+          paidCount += 1;
+          totalAmount += amt;
+        } else {
+          freeCount += 1;
         }
+      });
 
-        function startListeningToLeads() {
-            signInAnonymously(auth).catch((err) => {
-                console.error("Auth error:", err);
-                document.getElementById("statStatus").innerHTML = '<span class="text-red-600">Auth Error — Enable Anonymous Sign-In</span>';
-            });
+      document.getElementById('stat-total-leads').textContent = totalLeads;
+      document.getElementById('stat-paid-count').textContent = paidCount;
+      document.getElementById('stat-free-count').textContent = freeCount;
+      document.getElementById('stat-total-amount').textContent = `₹${totalAmount.toLocaleString('en-IN')}`;
+    }
 
-            onAuthStateChanged(auth, (user) => {
-                if (!user) return;
-                const leadsRef = collection(db, "wellness_leads");
-                onSnapshot(leadsRef, (snapshot) => {
-                    const items = [];
-                    snapshot.forEach((docSnap) => {
-                        items.push({ id: docSnap.id, ...docSnap.data() });
-                    });
-                    items.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-                    allLeads = items;
-                    updateStats();
-                    window.renderLeads();
-                }, (err) => {
-                    console.error("Firestore read error:", err);
-                    document.getElementById("leadsContainer").innerHTML = `
-                        <div class="bg-red-50 border border-red-200 text-red-800 rounded-2xl p-6 text-sm space-y-2">
-                            <p class="font-bold">Firestore Permission Error</p>
-                            <p>Make sure your Firestore Rules allow reading <code>wellness_leads</code> (<code>allow create, read: if true;</code>).</p>
-                        </div>
-                    `;
-                });
-            });
+    window.renderFilteredLeads = function () {
+      const tbody = document.getElementById('leads-table-body');
+      if (!tbody) return;
+
+      const query = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+      const filterType = document.getElementById('payment-filter')?.value || 'ALL';
+
+      const filtered = allLeads.filter((lead) => {
+        const amt = Number(lead.amountPaid) || 0;
+        if (filterType === 'PAID' && amt <= 0) return false;
+        if (filterType === 'FREE' && amt > 0) return false;
+
+        if (!query) return true;
+        const haystack = [
+          lead.fullName,
+          lead.phone,
+          lead.selectedPlan,
+          lead.upiTransactionId,
+          lead.occupation,
+          lead.problem,
+          String(amt)
+        ].join(' ').toLowerCase();
+        return haystack.includes(query);
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-slate-500">No matching bookings found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((lead) => {
+        const amt = Number(lead.amountPaid) || 0;
+        const amtLabel = lead.amountFormatted || (amt > 0 ? `₹${amt.toLocaleString('en-IN')}` : '₹0 (Free)');
+        const badgeClass = amt > 0
+          ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
+          : 'bg-slate-100 text-slate-700 border-slate-200';
+
+        const cleanWaDigits = String(lead.phone || '').replace(/\D/g, '');
+        const waReplyText = `Hi ${lead.fullName || ''}, thank you for registering for ${lead.selectedPlan || 'Pramila Joshi Fitness'} (${amtLabel}). Let's confirm your schedule!`;
+        const waHref = cleanWaDigits ? `https://wa.me/${cleanWaDigits}?text=${encodeURIComponent(waReplyText)}` : '#';
+
+        return `
+          <tr class="hover:bg-slate-50/80 align-top">
+            <td class="py-4 px-4 text-xs text-slate-500 whitespace-nowrap">${escapeHtml(formatTimestamp(lead))}</td>
+            <td class="py-4 px-4">
+              <div class="font-bold text-slate-900">${escapeHtml(lead.fullName || '—')}</div>
+              <div class="text-xs font-semibold text-emerald-800">${escapeHtml(lead.phone || '—')}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Age: ${escapeHtml(lead.age || '—')} • ${escapeHtml(lead.maritalStatus || '—')}</div>
+            </td>
+            <td class="py-4 px-4 max-w-xs">
+              <span class="text-xs font-bold text-slate-800 block">${escapeHtml(lead.selectedPlan || '—')}</span>
+              <span class="text-[11px] text-slate-500">${escapeHtml(lead.sourcePage || '')}</span>
+            </td>
+            <td class="py-4 px-4 whitespace-nowrap">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold border ${badgeClass}">
+                ${escapeHtml(amtLabel)}
+              </span>
+            </td>
+            <td class="py-4 px-4 text-xs">
+              <div class="font-semibold text-slate-800">${escapeHtml(lead.paymentStatus || '—')}</div>
+              <div class="font-mono text-[11px] text-slate-500 mt-0.5">Ref: ${escapeHtml(lead.upiTransactionId || '—')}</div>
+            </td>
+            <td class="py-4 px-4 text-xs text-slate-700 max-w-sm">
+              <div><strong>Occupation:</strong> ${escapeHtml(lead.occupation || '—')}</div>
+              <div><strong>Kids:</strong> ${escapeHtml(lead.kidsInfo || lead.numKids || '—')}</div>
+              <div class="mt-1 text-slate-600"><strong>Goal:</strong> ${escapeHtml(lead.problem || '—')}</div>
+            </td>
+            <td class="py-4 px-4 whitespace-nowrap">
+              ${cleanWaDigits
+                ? `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xs font-bold shadow-xs transition">WhatsApp</a>`
+                : '<span class="text-xs text-slate-400">No phone</span>'}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    };
+
+    window.exportLeadsCsv = function () {
+      if (!allLeads.length) return;
+      const headers = [
+        'Date',
+        'Full Name',
+        'Phone',
+        'Age',
+        'Occupation',
+        'Marital Status',
+        'Kids Info',
+        'Selected Plan',
+        'Amount Paid (INR)',
+        'Amount Formatted',
+        'Payment Status',
+        'UPI Reference',
+        'Tried Services',
+        'Primary Goal'
+      ];
+
+      const csvRows = [headers.join(',')];
+      allLeads.forEach((lead) => {
+        const amt = Number(lead.amountPaid) || 0;
+        const values = [
+          formatTimestamp(lead),
+          lead.fullName || '',
+          lead.phone || '',
+          lead.age || '',
+          lead.occupation || '',
+          lead.maritalStatus || '',
+          lead.kidsInfo || lead.numKids || '',
+          lead.selectedPlan || '',
+          amt,
+          lead.amountFormatted || `₹${amt}`,
+          lead.paymentStatus || '',
+          lead.upiTransactionId || '',
+          lead.otherServices || '',
+          lead.problem || ''
+        ].map((v) => `"${String(v).replace(/"/g, '""')}"`);
+        csvRows.push(values.join(','));
+      });
+
+      const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `pramila-joshi-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    // Passcode Gate Handling
+    const loginForm = document.getElementById('admin-login-form');
+    if (loginForm) {
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = document.getElementById('admin-passcode')?.value || '';
+        const errEl = document.getElementById('login-error');
+        if (entered === ADMIN_PASSCODE) {
+          sessionStorage.setItem('pj_admin_unlocked', 'true');
+          errEl?.classList.add('hidden');
+          document.getElementById('admin-lock-screen')?.classList.add('hidden');
+          document.getElementById('admin-dashboard')?.classList.remove('hidden');
+          startListeningToLeads();
+        } else {
+          errEl?.classList.remove('hidden');
         }
+      });
+    }
 
-        function updateStats() {
-            document.getElementById("statTotal").textContent = String(allLeads.length);
-            const startOfDay = new Date();
-            startOfDay.setHours(0, 0, 0, 0);
-            const todayCount = allLeads.filter((l) => (l.createdAtMs || 0) >= startOfDay.getTime()).length;
-            document.getElementById("statToday").textContent = String(todayCount);
-        }
+    window.lockDashboard = function () {
+      sessionStorage.removeItem('pj_admin_unlocked');
+      if (unsubscribeSnapshot) unsubscribeSnapshot();
+      document.getElementById('admin-dashboard')?.classList.add('hidden');
+      document.getElementById('admin-lock-screen')?.classList.remove('hidden');
+      document.getElementById('admin-passcode').value = '';
+    };
 
-        function escapeHtml(str) {
-            return String(str || "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
-        }
-
-        function formatDate(ms) {
-            if (!ms) return "Recently submitted";
-            return new Date(ms).toLocaleString("en-IN", {
-                day: "2-digit",
-                month: "short",
-                year: "numeric",
-                hour: "2-digit",
-                minute: "2-digit"
-            });
-        }
-
-        window.renderLeads = function() {
-            const container = document.getElementById("leadsContainer");
-            const query = (document.getElementById("searchInput")?.value || "").toLowerCase().trim();
-
-            const filtered = allLeads.filter((lead) => {
-                if (!query) return true;
-                return [
-                    lead.fullName,
-                    lead.age,
-                    lead.occupation,
-                    lead.maritalStatus,
-                    lead.otherServices,
-                    lead.problem
-                ].some((field) => String(field || "").toLowerCase().includes(query));
-            });
-
-            document.getElementById("showingCount").textContent = `Showing ${filtered.length} of ${allLeads.length} leads`;
-
-            if (!filtered.length) {
-                container.innerHTML = `
-                    <div class="bg-white rounded-2xl p-10 text-center border border-emerald-100 text-sm text-emerald-700">
-                        No matching leads found yet.
-                    </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = filtered.map((lead) => `
-                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-emerald-100 shadow-sm hover:border-emerald-300 transition space-y-3">
-                    <div class="flex flex-wrap items-start justify-between gap-2 border-b border-emerald-50 pb-3">
-                        <div>
-                            <h2 class="text-lg font-extrabold text-emerald-950">${escapeHtml(lead.fullName)}</h2>
-                            <p class="text-xs text-emerald-700 mt-0.5">
-                                Age: <strong>${escapeHtml(lead.age)}</strong> • ${escapeHtml(lead.maritalStatus)} • ${escapeHtml(lead.occupation)}
-                            </p>
-                        </div>
-                        <div class="text-right">
-                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold">1-Week Trial</span>
-                            <span class="block text-[11px] text-emerald-600 mt-1">${escapeHtml(formatDate(lead.createdAtMs))}</span>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-emerald-900">
-                        <div class="bg-sage-50 px-3 py-2 rounded-xl">
-                            <span class="text-emerald-600 block text-[11px]">No. of Kids</span>
-                            <strong>${escapeHtml(lead.numKids)}</strong>
-                        </div>
-                        <div class="bg-sage-50 px-3 py-2 rounded-xl">
-                            <span class="text-emerald-600 block text-[11px]">Kids Age</span>
-                            <strong>${escapeHtml(lead.kidsAge || "N/A")}</strong>
-                        </div>
-                        <div class="bg-sage-50 px-3 py-2 rounded-xl">
-                            <span class="text-emerald-600 block text-[11px]">Tried Earlier</span>
-                            <strong>${escapeHtml(lead.otherServices || "None mentioned")}</strong>
-                        </div>
-                    </div>
-
-                    <div class="bg-emerald-50/70 p-3.5 rounded-xl border border-emerald-100 text-xs sm:text-sm text-emerald-950">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 block mb-1">Main Problem / Goal</span>
-                        <p class="leading-relaxed">${escapeHtml(lead.problem)}</p>
-                    </div>
-                </div>
-            `).join("");
-        };
-
-        window.exportLeadsCSV = function() {
-            if (!allLeads.length) return;
-            const headers = ["Date", "Full Name", "Age", "Occupation", "Marital Status", "No. of Kids", "Kids Age", "Other Services Tried", "Main Problem / Goal"];
-            const rows = allLeads.map((l) => [
-                formatDate(l.createdAtMs),
-                l.fullName,
-                l.age,
-                l.occupation,
-                l.maritalStatus,
-                l.numKids,
-                l.kidsAge,
-                l.otherServices,
-                l.problem
-            ]);
-            const csv = [headers, ...rows]
-                .map((r) => r.map((v) => `"${String(v || "").replace(/"/g, '""')}"`).join(","))
-                .join("\n");
-            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = "pramila-joshi-leads.csv";
-            a.click();
-            URL.revokeObjectURL(url);
-        };
-    </script>
+    if (sessionStorage.getItem('pj_admin_unlocked') === 'true') {
+      document.getElementById('admin-lock-screen')?.classList.add('hidden');
+      document.getElementById('admin-dashboard')?.classList.remove('hidden');
+      startListeningToLeads();
+    }
+  </script>
 </body>
 </html>
