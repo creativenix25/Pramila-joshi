@@ -40,34 +40,34 @@
         body { font-family: 'Inter', sans-serif; }
     </style>
 </head>
-<body class="bg-sage-50 text-emerald-900 antialiased selection:bg-emerald-500 selection:text-white">
+<body class="bg-sage-50 text-emerald-900 antialiased selection:bg-emerald-500 selection:text-white overflow-x-hidden">
 
     <!-- Notification / Promo Banner -->
-    <div class="bg-emerald-900 text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium sticky top-0 z-50 shadow-md">
-        <span class="bg-amber-400 text-emerald-950 text-xs px-2.5 py-0.5 rounded-full uppercase tracking-wider font-extrabold mr-2">Pay Right Now</span>
+    <div id="top-promo-bar" class="bg-emerald-900 text-white text-xs sm:text-sm py-2.5 px-3 sm:px-4 text-center font-medium sticky top-0 z-50 shadow-md">
+        <span class="bg-amber-400 text-emerald-950 text-[11px] sm:text-xs px-2.5 py-0.5 rounded-full uppercase tracking-wider font-extrabold mr-1.5 sm:mr-2">Pay Right Now</span>
         <span>⚡ Get 1 Full Month for <strong class="text-amber-300 underline">₹2,000</strong> (Save ₹1,000) or start a <strong class="underline">1-Week Trial at ₹500</strong>!</span>
     </div>
 
     <!-- Navigation Header -->
-    <header class="bg-white/95 backdrop-blur-md sticky top-[38px] sm:top-[42px] z-40 border-b border-emerald-100 transition-all">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-full bg-emerald-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-emerald-600/30">
+    <header class="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-emerald-100 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+            <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-emerald-600 flex items-center justify-center text-white font-bold text-lg sm:text-xl shadow-lg shadow-emerald-600/30 flex-shrink-0">
                     PJ
                 </div>
-                <div>
-                    <span class="text-lg font-bold tracking-tight block text-emerald-900">Pramila Joshi</span>
-                    <span class="text-xs text-emerald-600 font-medium block">Holistic Fitness & Wellness Coach</span>
+                <div class="min-w-0">
+                    <span class="text-base sm:text-lg font-bold tracking-tight block text-emerald-900 truncate">Pramila Joshi</span>
+                    <span class="text-[11px] sm:text-xs text-emerald-600 font-medium block truncate">Holistic Fitness & Wellness Coach</span>
                 </div>
             </div>
-            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-emerald-800">
+            <nav class="hidden md:flex items-center space-x-6 lg:space-x-8 text-sm font-medium text-emerald-800">
                 <a href="#services" class="hover:text-emerald-600 transition">Offers</a>
                 <a href="#about" class="hover:text-emerald-600 transition">Meet Coach</a>
                 <a href="#transformations" class="hover:text-emerald-600 transition">Success Stories</a>
                 <a href="#apply" onclick="selectPlanAndScroll('1-Week Trial (₹500)', 500)" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl shadow-md shadow-emerald-600/20 transition transform hover:-translate-y-0.5">Book ₹500 Trial</a>
             </nav>
-            <div class="md:hidden">
-                <a href="#apply" onclick="selectPlanAndScroll('1-Week Trial (₹500)', 500)" class="bg-emerald-600 text-white text-xs px-4 py-2 rounded-lg font-semibold shadow">Book ₹500 Trial</a>
+            <div class="md:hidden flex-shrink-0">
+                <a href="#apply" onclick="selectPlanAndScroll('1-Week Trial (₹500)', 500)" class="bg-emerald-600 text-white text-xs px-3.5 py-2.5 rounded-xl font-bold shadow inline-block">Book ₹500 Trial</a>
             </div>
         </div>
     </header>
@@ -327,11 +327,20 @@
                                 <input type="text" id="fullName" required placeholder="e.g. Priya Sharma" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
                                 <p id="error-fullName" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
                             </div>
+                            <!-- Email Address -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Email Address <span class="text-red-500">*</span></label>
+                                <input type="email" id="email" required placeholder="e.g. priya.sharma@gmail.com" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
+                                <p id="error-email" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <!-- Phone / WhatsApp with Country Code -->
                             <div>
                                 <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">WhatsApp / Phone Number <span class="text-red-500">*</span></label>
-                                <div class="flex rounded-xl border border-emerald-200 focus-within:ring-2 focus-within:ring-emerald-500 bg-sage-50/50 overflow-hidden">
-                                    <select id="countryCode" onchange="updatePhoneConstraints()" aria-label="Country Code" class="px-2.5 py-3 bg-emerald-50 border-r border-emerald-200 text-xs sm:text-sm font-semibold text-emerald-900 focus:outline-none">
+                                <div class="flex flex-col xs:flex-row sm:flex-row rounded-xl border border-emerald-200 focus-within:ring-2 focus-within:ring-emerald-500 bg-sage-50/50 overflow-hidden">
+                                    <select id="countryCode" onchange="updatePhoneConstraints()" aria-label="Country Code" class="px-3 py-3 bg-emerald-50 border-b sm:border-b-0 sm:border-r border-emerald-200 text-xs sm:text-sm font-semibold text-emerald-900 focus:outline-none">
                                         <option value="+91" data-min="10" data-max="10" selected>🇮🇳 +91</option>
                                         <option value="+1" data-min="10" data-max="10">🇺🇸 +1</option>
                                         <option value="+44" data-min="10" data-max="11">🇬🇧 +44</option>
@@ -345,15 +354,15 @@
                                 <p id="phoneHint" class="text-[11px] text-emerald-700 mt-1">Enter exact 10-digit Indian mobile number.</p>
                                 <p id="error-phone" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
                             </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
                             <!-- Age -->
                             <div>
                                 <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Age <span class="text-red-500">*</span></label>
                                 <input type="number" id="age" min="15" max="90" required placeholder="e.g. 32" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
                                 <p id="error-age" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
                             </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <!-- Occupation -->
                             <div>
                                 <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Occupation <span class="text-red-500">*</span></label>
@@ -696,7 +705,7 @@
 
         function validateIntakeForm() {
             let isValid = true;
-            const fieldIds = ['fullName', 'phone', 'age', 'occupation', 'maritalStatus', 'numKids', 'otherServices', 'problem'];
+            const fieldIds = ['fullName', 'email', 'phone', 'age', 'occupation', 'maritalStatus', 'numKids', 'otherServices', 'problem'];
             fieldIds.forEach(id => setFieldError(id, ''));
             document.getElementById('formGeneralError')?.classList.add('hidden');
 
@@ -710,7 +719,18 @@
                 isValid = false;
             }
 
-            // 2. Country-specific Phone validation
+            // 2. Email validation
+            const emailVal = document.getElementById('email')?.value.trim() || "";
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+            if (!emailVal) {
+                setFieldError('email', 'Please enter your email address.');
+                isValid = false;
+            } else if (!emailRegex.test(emailVal)) {
+                setFieldError('email', 'Please enter a valid email address (e.g. name@example.com).');
+                isValid = false;
+            }
+
+            // 3. Country-specific Phone validation
             const countrySelect = document.getElementById('countryCode');
             const selectedCountry = countrySelect.options[countrySelect.selectedIndex];
             const countryCode = countrySelect.value;
@@ -844,8 +864,10 @@
                     const formData = {
                         selectedPlan: planName,
                         amountPaid: amount,
+                        amountFormatted: `₹${amount.toLocaleString('en-IN')}`,
                         currency: "INR",
                         fullName: document.getElementById('fullName')?.value.trim() || "",
+                        email: document.getElementById('email')?.value.trim().toLowerCase() || "",
                         countryCode: countryCode,
                         phone: formattedPhone,
                         age: document.getElementById('age')?.value.trim() || "",
@@ -939,7 +961,7 @@
             pendingLeadData = null;
             window.updateSelectedAmount();
             window.updatePhoneConstraints();
-            ['fullName', 'phone', 'age', 'occupation', 'maritalStatus', 'numKids', 'otherServices', 'problem'].forEach(id => setFieldError(id, ''));
+            ['fullName', 'email', 'phone', 'age', 'occupation', 'maritalStatus', 'numKids', 'otherServices', 'problem'].forEach(id => setFieldError(id, ''));
             document.getElementById('formGeneralError')?.classList.add('hidden');
             document.getElementById('formSuccess')?.classList.add('hidden');
             document.getElementById('formFields')?.classList.remove('hidden');
