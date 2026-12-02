@@ -204,7 +204,7 @@
                         <ul class="space-y-3 text-xs text-emerald-900 font-medium mb-8">
                             <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Yoga, Meditation & Chakra Healing</span></li>
                             <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Fitness Training & Personal Counseling</span></li>
-                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Direct WhatsApp Support: 9821004542</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Direct WhatsApp Support: +91 97828 98174</span></li>
                         </ul>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
@@ -289,6 +289,7 @@
                 </div>
 
                 <form id="intakeForm" novalidate class="relative z-10 space-y-6 bg-white text-emerald-950 p-6 sm:p-10 rounded-2xl shadow-xl">
+                    <!-- Success Confirmation View -->
                     <div id="formSuccess" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-900 p-6 rounded-xl text-center space-y-3">
                         <div class="w-14 h-14 bg-emerald-600 text-white rounded-full flex items-center justify-center text-2xl mx-auto shadow-md">
                             <i class="fa-solid fa-check"></i>
@@ -304,8 +305,9 @@
                         </div>
                     </div>
 
+                    <!-- Complete Intake Form Fields -->
                     <div id="formFields" class="space-y-6">
-                        <!-- Plan Selection & Dynamic Amount -->
+                        <!-- 1. Plan Selection & Dynamic Amount -->
                         <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-2xl">
                             <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Choose Your Program / Plan <span class="text-red-500">*</span></label>
                             <select id="selectedPlan" onchange="updateSelectedAmount()" required class="w-full px-4 py-3 rounded-xl border border-emerald-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm font-semibold bg-white text-emerald-950">
@@ -320,14 +322,13 @@
                             </div>
                         </div>
 
+                        <!-- 2. Full Name & Email Address -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                            <!-- Name -->
                             <div>
                                 <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Full Name <span class="text-red-500">*</span></label>
                                 <input type="text" id="fullName" required placeholder="e.g. Priya Sharma" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
                                 <p id="error-fullName" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
                             </div>
-                            <!-- Email Address -->
                             <div>
                                 <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Email Address <span class="text-red-500">*</span></label>
                                 <input type="email" id="email" required placeholder="e.g. priya.sharma@gmail.com" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
@@ -335,11 +336,11 @@
                             </div>
                         </div>
 
+                        <!-- 3. WhatsApp / Phone Number & Age -->
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <!-- Phone / WhatsApp with Country Code -->
                             <div>
                                 <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">WhatsApp / Phone Number <span class="text-red-500">*</span></label>
-                                <div class="flex flex-col xs:flex-row sm:flex-row rounded-xl border border-emerald-200 focus-within:ring-2 focus-within:ring-emerald-500 bg-sage-50/50 overflow-hidden">
+                                <div class="flex flex-col sm:flex-row rounded-xl border border-emerald-200 focus-within:ring-2 focus-within:ring-emerald-500 bg-sage-50/50 overflow-hidden">
                                     <select id="countryCode" onchange="updatePhoneConstraints()" aria-label="Country Code" class="px-3 py-3 bg-emerald-50 border-b sm:border-b-0 sm:border-r border-emerald-200 text-xs sm:text-sm font-semibold text-emerald-900 focus:outline-none">
                                         <option value="+91" data-min="10" data-max="10" selected>🇮🇳 +91</option>
                                         <option value="+1" data-min="10" data-max="10">🇺🇸 +1</option>
@@ -354,7 +355,6 @@
                                 <p id="phoneHint" class="text-[11px] text-emerald-700 mt-1">Enter exact 10-digit Indian mobile number.</p>
                                 <p id="error-phone" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
                             </div>
-                            <!-- Age -->
                             <div>
                                 <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Age <span class="text-red-500">*</span></label>
                                 <input type="number" id="age" min="15" max="90" required placeholder="e.g. 32" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
@@ -362,12 +362,12 @@
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            <!-- Occupation Dropdown -->
+                        <!-- 4. Occupation Dropdown & Gender Dropdown -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
                                 <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Occupation <span class="text-emerald-600 font-normal normal-case">(Optional)</span></label>
                                 <select id="occupation" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
-                                    <option value="" selected>Select occupation</option>
+                                    <option value="" selected>Select occupation (optional)</option>
                                     <option value="Working">Working</option>
                                     <option value="Housewife">Housewife</option>
                                     <option value="Business Owner">Business Owner</option>
@@ -375,7 +375,6 @@
                                 </select>
                                 <p id="error-occupation" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
                             </div>
-                            <!-- Gender -->
                             <div>
                                 <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Gender <span class="text-red-500">*</span></label>
                                 <select id="gender" required class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
@@ -387,100 +386,155 @@
                                 </select>
                                 <p id="error-gender" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
                             </div>
-                            <!-- Searchable City Input with Datalist -->
+                        </div>
+
+                        <!-- 5. Searchable City (Indian Cities + Custom Entry), Marital Status, No. of Kids & Youngest Kid Age -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                             <div>
                                 <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">City <span class="text-red-500">*</span></label>
-                                <input type="text" id="city" list="cityOptions" required placeholder="Type initials (e.g. Mum, Del, Pun)" autocomplete="off" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
+                                <input type="text" id="city" list="cityOptions" required placeholder="Type initials (e.g. Mum)" autocomplete="off" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
                                 <datalist id="cityOptions">
-                                    <option value="Mumbai">
-                                    <option value="Delhi">
-                                    <option value="New Delhi">
-                                    <option value="Bengaluru">
-                                    <option value="Pune">
-                                    <option value="Hyderabad">
-                                    <option value="Chennai">
-                                    <option value="Kolkata">
-                                    <option value="Ahmedabad">
-                                    <option value="Jaipur">
-                                    <option value="Surat">
-                                    <option value="Lucknow">
-                                    <option value="Kanpur">
-                                    <option value="Nagpur">
-                                    <option value="Indore">
-                                    <option value="Thane">
-                                    <option value="Navi Mumbai">
-                                    <option value="Bhopal">
-                                    <option value="Visakhapatnam">
-                                    <option value="Patna">
-                                    <option value="Vadodara">
-                                    <option value="Ghaziabad">
-                                    <option value="Ludhiana">
-                                    <option value="Agra">
-                                    <option value="Nashik">
-                                    <option value="Faridabad">
-                                    <option value="Meerut">
-                                    <option value="Rajkot">
-                                    <option value="Varanasi">
-                                    <option value="Srinagar">
-                                    <option value="Aurangabad">
-                                    <option value="Dhanbad">
-                                    <option value="Amritsar">
-                                    <option value="Prayagraj">
-                                    <option value="Ranchi">
-                                    <option value="Howrah">
-                                    <option value="Coimbatore">
-                                    <option value="Jabalpur">
-                                    <option value="Gwalior">
-                                    <option value="Vijayawada">
-                                    <option value="Jodhpur">
-                                    <option value="Madurai">
-                                    <option value="Raipur">
-                                    <option value="Kota">
-                                    <option value="Chandigarh">
-                                    <option value="Guwahati">
-                                    <option value="Solapur">
-                                    <option value="Hubballi-Dharwad">
-                                    <option value="Mysuru">
-                                    <option value="Tiruchirappalli">
-                                    <option value="Bareilly">
-                                    <option value="Aligarh">
-                                    <option value="Tiruppur">
-                                    <option value="Gurugram">
-                                    <option value="Noida">
-                                    <option value="Greater Noida">
-                                    <option value="Moradabad">
-                                    <option value="Jalandhar">
-                                    <option value="Bhubaneswar">
-                                    <option value="Salem">
-                                    <option value="Warangal">
-                                    <option value="Thiruvananthapuram">
-                                    <option value="Kochi">
-                                    <option value="Kozhikode">
-                                    <option value="Dehradun">
-                                    <option value="Udaipur">
-                                    <option value="Ajmer">
-                                    <option value="Kolhapur">
-                                    <option value="Mangaluru">
-                                    <option value="Belagavi">
-                                    <option value="Jammu">
-                                    <option value="Shimla">
-                                    <option value="Panaji">
-                                    <option value="Dubai">
-                                    <option value="Abu Dhabi">
-                                    <option value="Sharjah">
-                                    <option value="Singapore">
-                                    <option value="London">
-                                    <option value="New York">
-                                    <option value="Toronto">
-                                    <option value="Sydney">
-                                    <option value="Melbourne">
+                                    <option value="Agartala"></option>
+                                    <option value="Agra"></option>
+                                    <option value="Ahmedabad"></option>
+                                    <option value="Aizawl"></option>
+                                    <option value="Ajmer"></option>
+                                    <option value="Akola"></option>
+                                    <option value="Aligarh"></option>
+                                    <option value="Alwar"></option>
+                                    <option value="Ambala"></option>
+                                    <option value="Amravati"></option>
+                                    <option value="Amritsar"></option>
+                                    <option value="Anand"></option>
+                                    <option value="Asansol"></option>
+                                    <option value="Aurangabad (Chhatrapati Sambhajinagar)"></option>
+                                    <option value="Bareilly"></option>
+                                    <option value="Bathinda"></option>
+                                    <option value="Belagavi (Belgaum)"></option>
+                                    <option value="Bengaluru (Bangalore)"></option>
+                                    <option value="Bhagalpur"></option>
+                                    <option value="Bharatpur"></option>
+                                    <option value="Bharuch"></option>
+                                    <option value="Bhavnagar"></option>
+                                    <option value="Bhilai"></option>
+                                    <option value="Bhilwara"></option>
+                                    <option value="Bhiwandi"></option>
+                                    <option value="Bhopal"></option>
+                                    <option value="Bhubaneswar"></option>
+                                    <option value="Bikaner"></option>
+                                    <option value="Bilaspur"></option>
+                                    <option value="Bokaro"></option>
+                                    <option value="Chandigarh"></option>
+                                    <option value="Chennai"></option>
+                                    <option value="Coimbatore"></option>
+                                    <option value="Cuttack"></option>
+                                    <option value="Darbhanga"></option>
+                                    <option value="Dehradun"></option>
+                                    <option value="Delhi"></option>
+                                    <option value="Dhanbad"></option>
+                                    <option value="Dharwad"></option>
+                                    <option value="Durgapur"></option>
+                                    <option value="Erode"></option>
+                                    <option value="Faridabad"></option>
+                                    <option value="Gandhinagar"></option>
+                                    <option value="Gaya"></option>
+                                    <option value="Ghaziabad"></option>
+                                    <option value="Goa (Panaji)"></option>
+                                    <option value="Gorakhpur"></option>
+                                    <option value="Greater Noida"></option>
+                                    <option value="Guntur"></option>
+                                    <option value="Gurugram (Gurgaon)"></option>
+                                    <option value="Guwahati"></option>
+                                    <option value="Gwalior"></option>
+                                    <option value="Haldwani"></option>
+                                    <option value="Haridwar"></option>
+                                    <option value="Hisar"></option>
+                                    <option value="Howrah"></option>
+                                    <option value="Hubballi"></option>
+                                    <option value="Hyderabad"></option>
+                                    <option value="Imphal"></option>
+                                    <option value="Indore"></option>
+                                    <option value="Itanagar"></option>
+                                    <option value="Jabalpur"></option>
+                                    <option value="Jaipur"></option>
+                                    <option value="Jalandhar"></option>
+                                    <option value="Jalgaon"></option>
+                                    <option value="Jammu"></option>
+                                    <option value="Jamnagar"></option>
+                                    <option value="Jamshedpur"></option>
+                                    <option value="Jhansi"></option>
+                                    <option value="Jodhpur"></option>
+                                    <option value="Junagadh"></option>
+                                    <option value="Kalyan-Dombivli"></option>
+                                    <option value="Kanpur"></option>
+                                    <option value="Karnal"></option>
+                                    <option value="Kochi"></option>
+                                    <option value="Kohima"></option>
+                                    <option value="Kolhapur"></option>
+                                    <option value="Kolkata"></option>
+                                    <option value="Kota"></option>
+                                    <option value="Kozhikode"></option>
+                                    <option value="Kurukshetra"></option>
+                                    <option value="Latur"></option>
+                                    <option value="Lucknow"></option>
+                                    <option value="Ludhiana"></option>
+                                    <option value="Madurai"></option>
+                                    <option value="Mangaluru"></option>
+                                    <option value="Mathura"></option>
+                                    <option value="Meerut"></option>
+                                    <option value="Moradabad"></option>
+                                    <option value="Mumbai"></option>
+                                    <option value="Muzaffarpur"></option>
+                                    <option value="Mysuru (Mysore)"></option>
+                                    <option value="Nagpur"></option>
+                                    <option value="Nanded"></option>
+                                    <option value="Nashik"></option>
+                                    <option value="Navi Mumbai"></option>
+                                    <option value="Nellore"></option>
+                                    <option value="New Delhi"></option>
+                                    <option value="Noida"></option>
+                                    <option value="Panchkula"></option>
+                                    <option value="Panipat"></option>
+                                    <option value="Patiala"></option>
+                                    <option value="Patna"></option>
+                                    <option value="Pimpri-Chinchwad"></option>
+                                    <option value="Prayagraj (Allahabad)"></option>
+                                    <option value="Puducherry"></option>
+                                    <option value="Pune"></option>
+                                    <option value="Raipur"></option>
+                                    <option value="Rajahmundry"></option>
+                                    <option value="Rajkot"></option>
+                                    <option value="Ranchi"></option>
+                                    <option value="Rohtak"></option>
+                                    <option value="Rourkela"></option>
+                                    <option value="Saharanpur"></option>
+                                    <option value="Salem"></option>
+                                    <option value="Sangli"></option>
+                                    <option value="Satara"></option>
+                                    <option value="Shillong"></option>
+                                    <option value="Shimla"></option>
+                                    <option value="Siliguri"></option>
+                                    <option value="Solapur"></option>
+                                    <option value="Sonipat"></option>
+                                    <option value="Srinagar"></option>
+                                    <option value="Surat"></option>
+                                    <option value="Thane"></option>
+                                    <option value="Thiruvananthapuram"></option>
+                                    <option value="Thrissur"></option>
+                                    <option value="Tiruchirappalli"></option>
+                                    <option value="Tirupati"></option>
+                                    <option value="Udaipur"></option>
+                                    <option value="Ujjain"></option>
+                                    <option value="Vadodara"></option>
+                                    <option value="Varanasi"></option>
+                                    <option value="Vasai-Virar"></option>
+                                    <option value="Vellore"></option>
+                                    <option value="Vijayawada"></option>
+                                    <option value="Visakhapatnam"></option>
+                                    <option value="Warangal"></option>
                                 </datalist>
                                 <p id="error-city" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
                             </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                            <!-- Marital Status -->
                             <div>
                                 <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Marital Status <span class="text-red-500">*</span></label>
                                 <select id="maritalStatus" required class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
@@ -493,11 +547,10 @@
                                 </select>
                                 <p id="error-maritalStatus" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
                             </div>
-                            <!-- No. of Kids -->
                             <div>
                                 <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">No. Of Kids <span class="text-red-500">*</span></label>
                                 <select id="numKids" onchange="toggleKidsAgeField()" required class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
-                                    <option value="" disabled selected>Select number of kids</option>
+                                    <option value="" disabled selected>Select kids</option>
                                     <option value="0">0</option>
                                     <option value="1">1</option>
                                     <option value="2">2</option>
@@ -506,46 +559,45 @@
                                 </select>
                                 <p id="error-numKids" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
                             </div>
-                            <!-- Youngest Kid Age -->
                             <div>
                                 <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Youngest Kid Age</label>
-                                <input type="text" id="kidsAge" placeholder="e.g. 5 years" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
+                                <input type="number" id="kidsAge" min="0" max="60" placeholder="e.g. 5 (years)" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50 disabled:bg-gray-100 disabled:text-gray-400">
                                 <p id="error-kidsAge" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
                             </div>
                         </div>
 
-                        <!-- What is the biggest struggle right now? (Checkboxes) -->
+                        <!-- 6. What is your biggest struggle right now? (Checkboxes) -->
                         <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2.5">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">
                                 What is the biggest struggle right now? <span class="text-red-500">*</span>
                                 <span class="text-emerald-600 font-normal normal-case">(Select 1 or more)</span>
                             </label>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                                <label class="flex items-center space-x-3 p-3.5 rounded-xl border border-emerald-200 bg-sage-50/50 hover:bg-emerald-50 cursor-pointer transition">
-                                    <input type="checkbox" name="struggleOption" value="Belly fat" class="w-4 h-4 text-emerald-600 rounded border-emerald-300 focus:ring-emerald-500">
+                            <div id="strugglesGroup" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 bg-sage-50/50 p-4 rounded-xl border border-emerald-200">
+                                <label class="flex items-center space-x-2.5 p-2.5 rounded-lg bg-white border border-emerald-100 hover:border-emerald-400 cursor-pointer transition">
+                                    <input type="checkbox" name="struggle" value="Belly fat" class="w-4 h-4 text-emerald-600 rounded border-emerald-300 focus:ring-emerald-500">
                                     <span class="text-sm font-medium text-emerald-950">Belly fat</span>
                                 </label>
-                                <label class="flex items-center space-x-3 p-3.5 rounded-xl border border-emerald-200 bg-sage-50/50 hover:bg-emerald-50 cursor-pointer transition">
-                                    <input type="checkbox" name="struggleOption" value="Back pain" class="w-4 h-4 text-emerald-600 rounded border-emerald-300 focus:ring-emerald-500">
+                                <label class="flex items-center space-x-2.5 p-2.5 rounded-lg bg-white border border-emerald-100 hover:border-emerald-400 cursor-pointer transition">
+                                    <input type="checkbox" name="struggle" value="Back pain" class="w-4 h-4 text-emerald-600 rounded border-emerald-300 focus:ring-emerald-500">
                                     <span class="text-sm font-medium text-emerald-950">Back pain</span>
                                 </label>
-                                <label class="flex items-center space-x-3 p-3.5 rounded-xl border border-emerald-200 bg-sage-50/50 hover:bg-emerald-50 cursor-pointer transition">
-                                    <input type="checkbox" name="struggleOption" value="Low energy" class="w-4 h-4 text-emerald-600 rounded border-emerald-300 focus:ring-emerald-500">
+                                <label class="flex items-center space-x-2.5 p-2.5 rounded-lg bg-white border border-emerald-100 hover:border-emerald-400 cursor-pointer transition">
+                                    <input type="checkbox" name="struggle" value="Low energy" class="w-4 h-4 text-emerald-600 rounded border-emerald-300 focus:ring-emerald-500">
                                     <span class="text-sm font-medium text-emerald-950">Low energy</span>
                                 </label>
-                                <label class="flex items-center space-x-3 p-3.5 rounded-xl border border-emerald-200 bg-sage-50/50 hover:bg-emerald-50 cursor-pointer transition">
-                                    <input type="checkbox" name="struggleOption" value="Stress and anxiety" class="w-4 h-4 text-emerald-600 rounded border-emerald-300 focus:ring-emerald-500">
+                                <label class="flex items-center space-x-2.5 p-2.5 rounded-lg bg-white border border-emerald-100 hover:border-emerald-400 cursor-pointer transition">
+                                    <input type="checkbox" name="struggle" value="Stress and anxiety" class="w-4 h-4 text-emerald-600 rounded border-emerald-300 focus:ring-emerald-500">
                                     <span class="text-sm font-medium text-emerald-950">Stress and anxiety</span>
                                 </label>
-                                <label class="flex items-center space-x-3 p-3.5 rounded-xl border border-emerald-200 bg-sage-50/50 hover:bg-emerald-50 cursor-pointer transition">
-                                    <input type="checkbox" id="struggleOtherCheckbox" name="struggleOption" value="Other" onchange="toggleOtherStruggleInput()" class="w-4 h-4 text-emerald-600 rounded border-emerald-300 focus:ring-emerald-500">
+                                <label class="flex items-center space-x-2.5 p-2.5 rounded-lg bg-white border border-emerald-100 hover:border-emerald-400 cursor-pointer transition">
+                                    <input type="checkbox" id="struggleOtherCheckbox" name="struggle" value="Other" onchange="toggleOtherStruggleInput()" class="w-4 h-4 text-emerald-600 rounded border-emerald-300 focus:ring-emerald-500">
                                     <span class="text-sm font-medium text-emerald-950">Other</span>
                                 </label>
                             </div>
                             <div id="otherStruggleContainer" class="hidden mt-3">
-                                <input type="text" id="otherStruggleDetail" placeholder="Please specify your other struggle or goal..." class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
+                                <input type="text" id="otherStruggleText" placeholder="Please specify your other struggle..." class="w-full px-4 py-2.5 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-white">
                             </div>
-                            <p id="error-problem" class="hidden text-xs text-red-600 mt-1.5 font-medium"></p>
+                            <p id="error-problem" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
                         </div>
 
                         <div id="formGeneralError" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-semibold p-3 rounded-xl">
@@ -691,7 +743,7 @@
                     <div class="w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center text-white font-bold text-sm">PJ</div>
                     <span class="text-white font-bold text-base">Pramila Joshi Fitness</span>
                 </div>
-                <p class="text-xs text-emerald-400">Holistic fitness coaching for sustainable health and strength. WhatsApp: 9821004542</p>
+                <p class="text-xs text-emerald-400">Holistic fitness coaching for sustainable health and strength. WhatsApp: +91 97828 98174</p>
             </div>
             <div class="text-xs text-emerald-400">
                 &copy; 2026 Pramila Joshi. All rights reserved. Results vary by individual consistency; please consult a healthcare professional for medical conditions.
@@ -699,19 +751,16 @@
         </div>
     </footer>
 
-    <!-- Script to handle form validation, UPI modal & Firebase Firestore storage -->
+    <!-- Script to handle form validation, UPI modal, WhatsApp handoff & Firebase Firestore storage -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // =====================================================================
-        // 👉 MERCHANT UPI ID CONFIGURATION
-        // =====================================================================
         const COACH_UPI_ID = "9821004542@ptyes";
         const COACH_PAYEE_NAME = "Pramila Joshi";
+        const COACH_WHATSAPP_NUMBER = "919782898174";
 
-        // Your Firebase Configuration
         const firebaseConfig = {
             apiKey: "AIzaSyCYE26mXsoadY9ox_FvbIION9CVKislaQc",
             authDomain: "fit-with-pramila-cd79f.firebaseapp.com",
@@ -722,7 +771,6 @@
             measurementId: "G-L50N1XZT3G"
         };
 
-        // Initialize Firebase
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
@@ -759,7 +807,6 @@
             }
         };
 
-        // Phone formatting & country code length constraints
         window.sanitizePhoneInput = function(input) {
             input.value = input.value.replace(/\D/g, '');
         };
@@ -797,24 +844,26 @@
             const kidsAgeInput = document.getElementById('kidsAge');
             if (!kidsAgeInput) return;
             if (numKids === "0") {
-                kidsAgeInput.value = "N/A";
+                kidsAgeInput.value = "";
+                kidsAgeInput.placeholder = "N/A";
                 kidsAgeInput.disabled = true;
+                setFieldError('kidsAge', '');
             } else {
-                if (kidsAgeInput.value === "N/A") kidsAgeInput.value = "";
+                kidsAgeInput.placeholder = "e.g. 5 (years)";
                 kidsAgeInput.disabled = false;
             }
         };
 
         window.toggleOtherStruggleInput = function() {
-            const otherCheckbox = document.getElementById('struggleOtherCheckbox');
+            const otherChecked = document.getElementById('struggleOtherCheckbox')?.checked;
             const container = document.getElementById('otherStruggleContainer');
-            const detailInput = document.getElementById('otherStruggleDetail');
-            if (!otherCheckbox || !container) return;
-            if (otherCheckbox.checked) {
+            if (!container) return;
+            if (otherChecked) {
                 container.classList.remove('hidden');
             } else {
                 container.classList.add('hidden');
-                if (detailInput) detailInput.value = "";
+                const txt = document.getElementById('otherStruggleText');
+                if (txt) txt.value = "";
             }
         };
 
@@ -839,24 +888,15 @@
             }
         }
 
-        // Helper: checks that a text field contains at least 2 real letters (rejects "22", "1234", "---")
         function hasMeaningfulLetters(str, minLetters = 2) {
             const letters = (str.match(/[a-zA-Z\u0900-\u097F]/g) || []).length;
             return letters >= minLetters;
         }
 
         function getSelectedStruggles() {
-            const checkboxes = document.querySelectorAll('input[name="struggleOption"]:checked');
-            const selected = [];
-            checkboxes.forEach((cb) => {
-                if (cb.value === "Other") {
-                    const detail = document.getElementById('otherStruggleDetail')?.value.trim();
-                    selected.push(detail ? `Other (${detail})` : "Other");
-                } else {
-                    selected.push(cb.value);
-                }
-            });
-            return selected;
+            const checked = Array.from(document.querySelectorAll('input[name="struggle"]:checked')).map(cb => cb.value);
+            const otherText = document.getElementById('otherStruggleText')?.value.trim() || "";
+            return checked.map(val => (val === "Other" && otherText) ? `Other (${otherText})` : val);
         }
 
         function validateIntakeForm() {
@@ -865,7 +905,7 @@
             fieldIds.forEach(id => setFieldError(id, ''));
             document.getElementById('formGeneralError')?.classList.add('hidden');
 
-            // 1. Full Name validation (letters & spaces only, at least 2 letters, no pure numbers)
+            // 1. Full Name validation
             const fullName = document.getElementById('fullName')?.value.trim() || "";
             if (!fullName) {
                 setFieldError('fullName', 'Please enter your full name.');
@@ -918,11 +958,11 @@
                 isValid = false;
             }
 
-            // 5. Occupation dropdown (optional, must match allowed values if selected)
-            const occupation = document.getElementById('occupation')?.value || "";
+            // 5. Occupation dropdown validation (optional)
             const allowedOccupations = ["", "Working", "Housewife", "Business Owner", "Others"];
+            const occupation = document.getElementById('occupation')?.value || "";
             if (!allowedOccupations.includes(occupation)) {
-                setFieldError('occupation', 'Please select a valid occupation.');
+                setFieldError('occupation', 'Please choose a valid occupation option.');
                 isValid = false;
             }
 
@@ -933,12 +973,12 @@
                 isValid = false;
             }
 
-            // 7. City validation (required, must contain letters and no pure numbers)
-            const city = document.getElementById('city')?.value.trim() || "";
-            if (!city) {
+            // 7. City validation (Indian cities autocomplete or custom city name in letters)
+            const cityVal = document.getElementById('city')?.value.trim() || "";
+            if (!cityVal) {
                 setFieldError('city', 'Please enter or select your city.');
                 isValid = false;
-            } else if (!hasMeaningfulLetters(city, 2) || /\d/.test(city)) {
+            } else if (!hasMeaningfulLetters(cityVal, 2) || /\d/.test(cityVal)) {
                 setFieldError('city', 'Please enter a valid city name using letters only.');
                 isValid = false;
             }
@@ -955,29 +995,25 @@
             if (!numKids) {
                 setFieldError('numKids', 'Please select number of kids (choose 0 if none).');
                 isValid = false;
-            }
-
-            const kidsAgeVal = document.getElementById('kidsAge')?.value.trim() || "";
-            if (numKids && numKids !== "0" && kidsAgeVal && kidsAgeVal !== "N/A") {
-                const ageMatch = kidsAgeVal.match(/\d+/);
-                if (!ageMatch || Number(ageMatch[0]) < 0 || Number(ageMatch[0]) > 60) {
-                    setFieldError('kidsAge', 'Please enter a valid age between 0 and 60.');
+            } else if (numKids !== "0") {
+                const kidsAgeRaw = document.getElementById('kidsAge')?.value.trim() || "";
+                const kidsAgeNum = Number(kidsAgeRaw);
+                if (kidsAgeRaw === "" || isNaN(kidsAgeNum) || kidsAgeNum < 0 || kidsAgeNum > 60) {
+                    setFieldError('kidsAge', 'Please enter your youngest kid’s age (0–60 years).');
                     isValid = false;
                 }
             }
 
-            // 10. Biggest Struggle Checkboxes (at least 1 required)
-            const struggles = getSelectedStruggles();
-            if (struggles.length === 0) {
-                setFieldError('problem', 'Please select at least one struggle from the checkboxes above.');
+            // 10. Biggest Struggle Checkboxes
+            const checkedStruggles = Array.from(document.querySelectorAll('input[name="struggle"]:checked')).map(cb => cb.value);
+            const otherChecked = document.getElementById('struggleOtherCheckbox')?.checked;
+            const otherText = document.getElementById('otherStruggleText')?.value.trim() || "";
+            if (checkedStruggles.length === 0) {
+                setFieldError('problem', 'Please select at least one struggle you are facing right now.');
                 isValid = false;
-            } else {
-                const otherChecked = document.getElementById('struggleOtherCheckbox')?.checked;
-                const otherDetail = document.getElementById('otherStruggleDetail')?.value.trim() || "";
-                if (otherChecked && otherDetail && !hasMeaningfulLetters(otherDetail, 2)) {
-                    setFieldError('problem', 'Please describe your other struggle in words (not just numbers).');
-                    isValid = false;
-                }
+            } else if (otherChecked && !hasMeaningfulLetters(otherText, 2)) {
+                setFieldError('problem', 'Please specify your "Other" struggle in words.');
+                isValid = false;
             }
 
             if (!isValid) {
@@ -1038,6 +1074,7 @@
                     const rawPhone = (document.getElementById('phone')?.value || "").replace(/\D/g, '');
                     const formattedPhone = countryCode === "OTHER" ? `+${rawPhone}` : `${countryCode} ${rawPhone}`;
                     const strugglesList = getSelectedStruggles();
+                    const numKidsVal = document.getElementById('numKids')?.value || "";
 
                     const formData = {
                         selectedPlan: planName,
@@ -1053,9 +1090,9 @@
                         gender: document.getElementById('gender')?.value || "",
                         city: document.getElementById('city')?.value.trim() || "",
                         maritalStatus: document.getElementById('maritalStatus')?.value || "",
-                        numKids: document.getElementById('numKids')?.value || "",
-                        youngestKidAge: document.getElementById('kidsAge')?.value.trim() || "",
-                        kidsAge: document.getElementById('kidsAge')?.value.trim() || "",
+                        numKids: numKidsVal,
+                        youngestKidAge: numKidsVal === "0" ? "N/A" : (document.getElementById('kidsAge')?.value.trim() || ""),
+                        kidsAge: numKidsVal === "0" ? "N/A" : (document.getElementById('kidsAge')?.value.trim() || ""),
                         biggestStruggles: strugglesList,
                         problem: strugglesList.join(", ")
                     };
@@ -1092,8 +1129,8 @@
 
                         await addDoc(collection(db, "wellness_leads"), finalPayload);
 
-                        const waMessage = `Hi Pramila! I have just paid ₹${finalPayload.amountPaid.toLocaleString('en-IN')} via UPI for *${finalPayload.selectedPlan}*.\n\n*Name:* ${finalPayload.fullName}\n*City:* ${finalPayload.city}\n*Phone:* ${finalPayload.phone}\n*Biggest Struggle:* ${finalPayload.problem}\n*UPI Ref:* ${utr}\n\nAttaching my payment screenshot below 👇`;
-                        const waUrl = `https://wa.me/919782898174?text=${encodeURIComponent(waMessage)}`;
+                        const waMessage = `Hi Pramila! I have just paid ₹${finalPayload.amountPaid.toLocaleString('en-IN')} via UPI for *${finalPayload.selectedPlan}*.\n\n*Name:* ${finalPayload.fullName}\n*Phone:* ${finalPayload.phone}\n*City:* ${finalPayload.city}\n*UPI Ref:* ${utr}\n\nAttaching my payment screenshot below 👇`;
+                        const waUrl = `https://wa.me/${COACH_WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
 
                         window.closeUpiModal();
                         const summaryEl = document.getElementById('successSummaryText');
@@ -1108,7 +1145,6 @@
                         document.getElementById('formSuccess')?.classList.remove('hidden');
                         document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth' });
 
-                        // Automatically open WhatsApp with pre-filled payment receipt message
                         window.open(waUrl, '_blank', 'noopener,noreferrer');
                     } catch (err) {
                         console.error("Error saving payment & lead to Firebase:", err);
@@ -1138,7 +1174,10 @@
             const intakeForm = document.getElementById('intakeForm');
             if (intakeForm) intakeForm.reset();
             const kidsAgeInput = document.getElementById('kidsAge');
-            if (kidsAgeInput) kidsAgeInput.disabled = false;
+            if (kidsAgeInput) {
+                kidsAgeInput.disabled = false;
+                kidsAgeInput.placeholder = "e.g. 5 (years)";
+            }
             document.getElementById('otherStruggleContainer')?.classList.add('hidden');
             pendingLeadData = null;
             window.updateSelectedAmount();
