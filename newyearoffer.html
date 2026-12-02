@@ -296,7 +296,7 @@
                         <h3 class="text-xl font-bold">Booking & Payment Recorded!</h3>
                         <p id="successSummaryText" class="text-sm text-emerald-700">Thank you! Your details have been saved. Please send your UPI payment screenshot on WhatsApp below so Pramila Joshi's team can confirm your slot immediately.</p>
                         <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-                            <a id="successWhatsappBtn" href="https://wa.me/919821004542" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white text-xs px-6 py-3 rounded-xl font-bold shadow-md flex items-center justify-center space-x-2 transition">
+                            <a id="successWhatsappBtn" href="https://wa.me/919782898174" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white text-xs px-6 py-3 rounded-xl font-bold shadow-md flex items-center justify-center space-x-2 transition">
                                 <i class="fa-brands fa-whatsapp text-base"></i>
                                 <span>Send Payment Screenshot on WhatsApp</span>
                             </a>
@@ -362,13 +362,124 @@
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <!-- Occupation -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <!-- Occupation Dropdown -->
                             <div>
-                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Occupation <span class="text-red-500">*</span></label>
-                                <input type="text" id="occupation" required placeholder="e.g. Homemaker / Engineer" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Occupation <span class="text-emerald-600 font-normal normal-case">(Optional)</span></label>
+                                <select id="occupation" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
+                                    <option value="" selected>Select occupation</option>
+                                    <option value="Working">Working</option>
+                                    <option value="Housewife">Housewife</option>
+                                    <option value="Business Owner">Business Owner</option>
+                                    <option value="Others">Others</option>
+                                </select>
                                 <p id="error-occupation" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
                             </div>
+                            <!-- Gender -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Gender <span class="text-red-500">*</span></label>
+                                <select id="gender" required class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
+                                    <option value="" disabled selected>Select gender</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Non-Binary / Other">Non-Binary / Other</option>
+                                    <option value="Prefer not to say">Prefer not to say</option>
+                                </select>
+                                <p id="error-gender" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
+                            </div>
+                            <!-- Searchable City Input with Datalist -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">City <span class="text-red-500">*</span></label>
+                                <input type="text" id="city" list="cityOptions" required placeholder="Type initials (e.g. Mum, Del, Pun)" autocomplete="off" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
+                                <datalist id="cityOptions">
+                                    <option value="Mumbai">
+                                    <option value="Delhi">
+                                    <option value="New Delhi">
+                                    <option value="Bengaluru">
+                                    <option value="Pune">
+                                    <option value="Hyderabad">
+                                    <option value="Chennai">
+                                    <option value="Kolkata">
+                                    <option value="Ahmedabad">
+                                    <option value="Jaipur">
+                                    <option value="Surat">
+                                    <option value="Lucknow">
+                                    <option value="Kanpur">
+                                    <option value="Nagpur">
+                                    <option value="Indore">
+                                    <option value="Thane">
+                                    <option value="Navi Mumbai">
+                                    <option value="Bhopal">
+                                    <option value="Visakhapatnam">
+                                    <option value="Patna">
+                                    <option value="Vadodara">
+                                    <option value="Ghaziabad">
+                                    <option value="Ludhiana">
+                                    <option value="Agra">
+                                    <option value="Nashik">
+                                    <option value="Faridabad">
+                                    <option value="Meerut">
+                                    <option value="Rajkot">
+                                    <option value="Varanasi">
+                                    <option value="Srinagar">
+                                    <option value="Aurangabad">
+                                    <option value="Dhanbad">
+                                    <option value="Amritsar">
+                                    <option value="Prayagraj">
+                                    <option value="Ranchi">
+                                    <option value="Howrah">
+                                    <option value="Coimbatore">
+                                    <option value="Jabalpur">
+                                    <option value="Gwalior">
+                                    <option value="Vijayawada">
+                                    <option value="Jodhpur">
+                                    <option value="Madurai">
+                                    <option value="Raipur">
+                                    <option value="Kota">
+                                    <option value="Chandigarh">
+                                    <option value="Guwahati">
+                                    <option value="Solapur">
+                                    <option value="Hubballi-Dharwad">
+                                    <option value="Mysuru">
+                                    <option value="Tiruchirappalli">
+                                    <option value="Bareilly">
+                                    <option value="Aligarh">
+                                    <option value="Tiruppur">
+                                    <option value="Gurugram">
+                                    <option value="Noida">
+                                    <option value="Greater Noida">
+                                    <option value="Moradabad">
+                                    <option value="Jalandhar">
+                                    <option value="Bhubaneswar">
+                                    <option value="Salem">
+                                    <option value="Warangal">
+                                    <option value="Thiruvananthapuram">
+                                    <option value="Kochi">
+                                    <option value="Kozhikode">
+                                    <option value="Dehradun">
+                                    <option value="Udaipur">
+                                    <option value="Ajmer">
+                                    <option value="Kolhapur">
+                                    <option value="Mangaluru">
+                                    <option value="Belagavi">
+                                    <option value="Jammu">
+                                    <option value="Shimla">
+                                    <option value="Panaji">
+                                    <option value="Dubai">
+                                    <option value="Abu Dhabi">
+                                    <option value="Sharjah">
+                                    <option value="Singapore">
+                                    <option value="London">
+                                    <option value="New York">
+                                    <option value="Toronto">
+                                    <option value="Sydney">
+                                    <option value="Melbourne">
+                                </datalist>
+                                <p id="error-city" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
                             <!-- Marital Status -->
                             <div>
                                 <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Marital Status <span class="text-red-500">*</span></label>
@@ -382,9 +493,6 @@
                                 </select>
                                 <p id="error-maritalStatus" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
                             </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                             <!-- No. of Kids -->
                             <div>
                                 <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">No. Of Kids <span class="text-red-500">*</span></label>
@@ -398,25 +506,46 @@
                                 </select>
                                 <p id="error-numKids" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
                             </div>
-                            <!-- Kids Age -->
+                            <!-- Youngest Kid Age -->
                             <div>
-                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Kids Age (Mention all kids ages)</label>
-                                <input type="text" id="kidsAge" placeholder="e.g. 5 years, 8 years" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Youngest Kid Age</label>
+                                <input type="text" id="kidsAge" placeholder="e.g. 5 years" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
+                                <p id="error-kidsAge" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
                             </div>
                         </div>
 
-                        <!-- What other services tried -->
+                        <!-- What is the biggest struggle right now? (Checkboxes) -->
                         <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">What other services you have already tried in other places?</label>
-                            <input type="text" id="otherServices" placeholder="e.g. Gym membership, Keto diet, Yoga classes, None" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
-                            <p id="error-otherServices" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
-                        </div>
-
-                        <!-- Mention your problem -->
-                        <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Mention Your Main Problem / Goal <span class="text-red-500">*</span></label>
-                            <textarea id="problem" rows="3" required placeholder="Tell us about your weight goals, PCOD/PCOS, stress, low energy, or what you want to achieve..." class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50"></textarea>
-                            <p id="error-problem" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2.5">
+                                What is the biggest struggle right now? <span class="text-red-500">*</span>
+                                <span class="text-emerald-600 font-normal normal-case">(Select 1 or more)</span>
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                                <label class="flex items-center space-x-3 p-3.5 rounded-xl border border-emerald-200 bg-sage-50/50 hover:bg-emerald-50 cursor-pointer transition">
+                                    <input type="checkbox" name="struggleOption" value="Belly fat" class="w-4 h-4 text-emerald-600 rounded border-emerald-300 focus:ring-emerald-500">
+                                    <span class="text-sm font-medium text-emerald-950">Belly fat</span>
+                                </label>
+                                <label class="flex items-center space-x-3 p-3.5 rounded-xl border border-emerald-200 bg-sage-50/50 hover:bg-emerald-50 cursor-pointer transition">
+                                    <input type="checkbox" name="struggleOption" value="Back pain" class="w-4 h-4 text-emerald-600 rounded border-emerald-300 focus:ring-emerald-500">
+                                    <span class="text-sm font-medium text-emerald-950">Back pain</span>
+                                </label>
+                                <label class="flex items-center space-x-3 p-3.5 rounded-xl border border-emerald-200 bg-sage-50/50 hover:bg-emerald-50 cursor-pointer transition">
+                                    <input type="checkbox" name="struggleOption" value="Low energy" class="w-4 h-4 text-emerald-600 rounded border-emerald-300 focus:ring-emerald-500">
+                                    <span class="text-sm font-medium text-emerald-950">Low energy</span>
+                                </label>
+                                <label class="flex items-center space-x-3 p-3.5 rounded-xl border border-emerald-200 bg-sage-50/50 hover:bg-emerald-50 cursor-pointer transition">
+                                    <input type="checkbox" name="struggleOption" value="Stress and anxiety" class="w-4 h-4 text-emerald-600 rounded border-emerald-300 focus:ring-emerald-500">
+                                    <span class="text-sm font-medium text-emerald-950">Stress and anxiety</span>
+                                </label>
+                                <label class="flex items-center space-x-3 p-3.5 rounded-xl border border-emerald-200 bg-sage-50/50 hover:bg-emerald-50 cursor-pointer transition">
+                                    <input type="checkbox" id="struggleOtherCheckbox" name="struggleOption" value="Other" onchange="toggleOtherStruggleInput()" class="w-4 h-4 text-emerald-600 rounded border-emerald-300 focus:ring-emerald-500">
+                                    <span class="text-sm font-medium text-emerald-950">Other</span>
+                                </label>
+                            </div>
+                            <div id="otherStruggleContainer" class="hidden mt-3">
+                                <input type="text" id="otherStruggleDetail" placeholder="Please specify your other struggle or goal..." class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm bg-sage-50/50">
+                            </div>
+                            <p id="error-problem" class="hidden text-xs text-red-600 mt-1.5 font-medium"></p>
                         </div>
 
                         <div id="formGeneralError" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-semibold p-3 rounded-xl">
@@ -676,6 +805,19 @@
             }
         };
 
+        window.toggleOtherStruggleInput = function() {
+            const otherCheckbox = document.getElementById('struggleOtherCheckbox');
+            const container = document.getElementById('otherStruggleContainer');
+            const detailInput = document.getElementById('otherStruggleDetail');
+            if (!otherCheckbox || !container) return;
+            if (otherCheckbox.checked) {
+                container.classList.remove('hidden');
+            } else {
+                container.classList.add('hidden');
+                if (detailInput) detailInput.value = "";
+            }
+        };
+
         function setFieldError(fieldId, message) {
             const errEl = document.getElementById(`error-${fieldId}`);
             const inputEl = document.getElementById(fieldId);
@@ -703,9 +845,23 @@
             return letters >= minLetters;
         }
 
+        function getSelectedStruggles() {
+            const checkboxes = document.querySelectorAll('input[name="struggleOption"]:checked');
+            const selected = [];
+            checkboxes.forEach((cb) => {
+                if (cb.value === "Other") {
+                    const detail = document.getElementById('otherStruggleDetail')?.value.trim();
+                    selected.push(detail ? `Other (${detail})` : "Other");
+                } else {
+                    selected.push(cb.value);
+                }
+            });
+            return selected;
+        }
+
         function validateIntakeForm() {
             let isValid = true;
-            const fieldIds = ['fullName', 'email', 'phone', 'age', 'occupation', 'maritalStatus', 'numKids', 'otherServices', 'problem'];
+            const fieldIds = ['fullName', 'email', 'phone', 'age', 'occupation', 'gender', 'city', 'maritalStatus', 'numKids', 'kidsAge', 'problem'];
             fieldIds.forEach(id => setFieldError(id, ''));
             document.getElementById('formGeneralError')?.classList.add('hidden');
 
@@ -755,52 +911,73 @@
                 isValid = false;
             }
 
-            // 3. Age validation
+            // 4. Age validation
             const ageVal = Number(document.getElementById('age')?.value);
             if (!ageVal || ageVal < 15 || ageVal > 90) {
                 setFieldError('age', 'Please enter a valid age between 15 and 90.');
                 isValid = false;
             }
 
-            // 4. Occupation validation (cannot be numbers like "22")
-            const occupation = document.getElementById('occupation')?.value.trim() || "";
-            if (!occupation) {
-                setFieldError('occupation', 'Please enter your occupation (e.g. Homemaker, Teacher, IT Professional).');
-                isValid = false;
-            } else if (!hasMeaningfulLetters(occupation, 2)) {
-                setFieldError('occupation', 'Occupation must contain valid words, not just numbers.');
+            // 5. Occupation dropdown (optional, must match allowed values if selected)
+            const occupation = document.getElementById('occupation')?.value || "";
+            const allowedOccupations = ["", "Working", "Housewife", "Business Owner", "Others"];
+            if (!allowedOccupations.includes(occupation)) {
+                setFieldError('occupation', 'Please select a valid occupation.');
                 isValid = false;
             }
 
-            // 5. Marital Status
+            // 6. Gender validation
+            const gender = document.getElementById('gender')?.value || "";
+            if (!gender) {
+                setFieldError('gender', 'Please select your gender.');
+                isValid = false;
+            }
+
+            // 7. City validation (required, must contain letters and no pure numbers)
+            const city = document.getElementById('city')?.value.trim() || "";
+            if (!city) {
+                setFieldError('city', 'Please enter or select your city.');
+                isValid = false;
+            } else if (!hasMeaningfulLetters(city, 2) || /\d/.test(city)) {
+                setFieldError('city', 'Please enter a valid city name using letters only.');
+                isValid = false;
+            }
+
+            // 8. Marital Status
             const maritalStatus = document.getElementById('maritalStatus')?.value || "";
             if (!maritalStatus) {
                 setFieldError('maritalStatus', 'Please select your marital status.');
                 isValid = false;
             }
 
-            // 6. Number of Kids
+            // 9. Number of Kids & Youngest Kid Age
             const numKids = document.getElementById('numKids')?.value || "";
             if (!numKids) {
                 setFieldError('numKids', 'Please select number of kids (choose 0 if none).');
                 isValid = false;
             }
 
-            // 7. Other Services Tried (optional, but if filled, cannot be just numbers)
-            const otherServices = document.getElementById('otherServices')?.value.trim() || "";
-            if (otherServices && !hasMeaningfulLetters(otherServices, 2)) {
-                setFieldError('otherServices', 'Please describe any previous fitness/diet programs in words (or type "None").');
-                isValid = false;
+            const kidsAgeVal = document.getElementById('kidsAge')?.value.trim() || "";
+            if (numKids && numKids !== "0" && kidsAgeVal && kidsAgeVal !== "N/A") {
+                const ageMatch = kidsAgeVal.match(/\d+/);
+                if (!ageMatch || Number(ageMatch[0]) < 0 || Number(ageMatch[0]) > 60) {
+                    setFieldError('kidsAge', 'Please enter a valid age between 0 and 60.');
+                    isValid = false;
+                }
             }
 
-            // 8. Main Problem / Goal (required, must contain meaningful words)
-            const problem = document.getElementById('problem')?.value.trim() || "";
-            if (!problem) {
-                setFieldError('problem', 'Please mention your main health or fitness goal.');
+            // 10. Biggest Struggle Checkboxes (at least 1 required)
+            const struggles = getSelectedStruggles();
+            if (struggles.length === 0) {
+                setFieldError('problem', 'Please select at least one struggle from the checkboxes above.');
                 isValid = false;
-            } else if (!hasMeaningfulLetters(problem, 4)) {
-                setFieldError('problem', 'Please describe your goal in words (cannot be just numbers).');
-                isValid = false;
+            } else {
+                const otherChecked = document.getElementById('struggleOtherCheckbox')?.checked;
+                const otherDetail = document.getElementById('otherStruggleDetail')?.value.trim() || "";
+                if (otherChecked && otherDetail && !hasMeaningfulLetters(otherDetail, 2)) {
+                    setFieldError('problem', 'Please describe your other struggle in words (not just numbers).');
+                    isValid = false;
+                }
             }
 
             if (!isValid) {
@@ -860,6 +1037,7 @@
                     const countryCode = document.getElementById('countryCode')?.value || "+91";
                     const rawPhone = (document.getElementById('phone')?.value || "").replace(/\D/g, '');
                     const formattedPhone = countryCode === "OTHER" ? `+${rawPhone}` : `${countryCode} ${rawPhone}`;
+                    const strugglesList = getSelectedStruggles();
 
                     const formData = {
                         selectedPlan: planName,
@@ -871,12 +1049,15 @@
                         countryCode: countryCode,
                         phone: formattedPhone,
                         age: document.getElementById('age')?.value.trim() || "",
-                        occupation: document.getElementById('occupation')?.value.trim() || "",
+                        occupation: document.getElementById('occupation')?.value || "",
+                        gender: document.getElementById('gender')?.value || "",
+                        city: document.getElementById('city')?.value.trim() || "",
                         maritalStatus: document.getElementById('maritalStatus')?.value || "",
                         numKids: document.getElementById('numKids')?.value || "",
+                        youngestKidAge: document.getElementById('kidsAge')?.value.trim() || "",
                         kidsAge: document.getElementById('kidsAge')?.value.trim() || "",
-                        otherServices: document.getElementById('otherServices')?.value.trim() || "",
-                        problem: document.getElementById('problem')?.value.trim() || ""
+                        biggestStruggles: strugglesList,
+                        problem: strugglesList.join(", ")
                     };
 
                     openUpiModal(formData);
@@ -911,8 +1092,8 @@
 
                         await addDoc(collection(db, "wellness_leads"), finalPayload);
 
-                        const waMessage = `Hi Pramila! I have just paid ₹${finalPayload.amountPaid.toLocaleString('en-IN')} via UPI for *${finalPayload.selectedPlan}*.\n\n*Name:* ${finalPayload.fullName}\n*Phone:* ${finalPayload.phone}\n*UPI Ref:* ${utr}\n\nAttaching my payment screenshot below 👇`;
-                        const waUrl = `https://wa.me/919821004542?text=${encodeURIComponent(waMessage)}`;
+                        const waMessage = `Hi Pramila! I have just paid ₹${finalPayload.amountPaid.toLocaleString('en-IN')} via UPI for *${finalPayload.selectedPlan}*.\n\n*Name:* ${finalPayload.fullName}\n*City:* ${finalPayload.city}\n*Phone:* ${finalPayload.phone}\n*Biggest Struggle:* ${finalPayload.problem}\n*UPI Ref:* ${utr}\n\nAttaching my payment screenshot below 👇`;
+                        const waUrl = `https://wa.me/919782898174?text=${encodeURIComponent(waMessage)}`;
 
                         window.closeUpiModal();
                         const summaryEl = document.getElementById('successSummaryText');
@@ -958,10 +1139,11 @@
             if (intakeForm) intakeForm.reset();
             const kidsAgeInput = document.getElementById('kidsAge');
             if (kidsAgeInput) kidsAgeInput.disabled = false;
+            document.getElementById('otherStruggleContainer')?.classList.add('hidden');
             pendingLeadData = null;
             window.updateSelectedAmount();
             window.updatePhoneConstraints();
-            ['fullName', 'email', 'phone', 'age', 'occupation', 'maritalStatus', 'numKids', 'otherServices', 'problem'].forEach(id => setFieldError(id, ''));
+            ['fullName', 'email', 'phone', 'age', 'occupation', 'gender', 'city', 'maritalStatus', 'numKids', 'kidsAge', 'problem'].forEach(id => setFieldError(id, ''));
             document.getElementById('formGeneralError')?.classList.add('hidden');
             document.getElementById('formSuccess')?.classList.add('hidden');
             document.getElementById('formFields')?.classList.remove('hidden');
