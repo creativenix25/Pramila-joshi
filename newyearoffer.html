@@ -1557,25 +1557,28 @@
                     const numKidsVal = document.getElementById('numKids')?.value || "";
 
                     const formData = {
-                        selectedPlan: planName,
-                        amountPaid: amount,
-                        amountFormatted: `₹${amount.toLocaleString('en-IN')}`,
-                        currency: "INR",
-                        fullName: document.getElementById('fullName')?.value.trim() || "",
-                        email: document.getElementById('email')?.value.trim().toLowerCase() || "",
-                        countryCode: countryCode,
-                        phone: formattedPhone,
-                        age: document.getElementById('age')?.value.trim() || "",
-                        occupation: document.getElementById('occupation')?.value || "",
-                        gender: document.getElementById('gender')?.value || "",
-                        city: document.getElementById('city')?.value.trim() || "",
-                        maritalStatus: document.getElementById('maritalStatus')?.value || "",
-                        numKids: numKidsVal,
-                        youngestKidAge: numKidsVal === "0" ? "N/A" : (document.getElementById('kidsAge')?.value.trim() || ""),
-                        kidsAge: numKidsVal === "0" ? "N/A" : (document.getElementById('kidsAge')?.value.trim() || ""),
-                        biggestStruggles: strugglesList,
-                        problem: strugglesList.join(", ")
-                    };
+    selectedPlan: planName,
+    amountPaid: amount,
+    amountFormatted: `₹${amount.toLocaleString('en-IN')}`,
+    currency: "INR",
+    fullName: document.getElementById('fullName')?.value.trim() || "",
+    email: document.getElementById('email')?.value.trim().toLowerCase() || "",
+    countryCode: countryCode,
+    phone: formattedPhone,
+    age: document.getElementById('age')?.value.trim() || "",
+    occupation: occupationVal,
+    gender: document.getElementById('gender')?.value || "",
+    city: document.getElementById('city')?.value.trim() || "",
+    maritalStatus: document.getElementById('maritalStatus')?.value || "",
+    numKids: numKidsVal,
+    youngestKidAge: youngestKidAgeVal,
+    kidsAge: youngestKidAgeVal,
+    kidsInfo: numKidsVal === "0" ? "0 kids" : `${numKidsVal} kid(s), youngest age: ${youngestKidAgeVal}`,
+    biggestStruggles: strugglesList,
+    otherStruggleDetail: otherStruggleDetail,
+    problem: strugglesList.join(", "),
+    sourcePage: "Pramila Joshi Fitness & Wellness Coaching (index.html)"
+};
 
                     openUpiModal(formData);
                 });
@@ -1598,15 +1601,16 @@
 
                     try {
                         const finalPayload = {
-                            ...pendingLeadData,
-                            upiTransactionId: utr,
-                            upiIdPaidTo: COACH_UPI_ID,
-                            paymentMethod: "UPI + WhatsApp Receipt",
-                            paymentStatus: "Submitted (Awaiting Screenshot Verification)",
-                            createdAtMs: Date.now(),
-                            createdAt: serverTimestamp()
-                        };
+    ...pendingLeadData,
+    upiTransactionId: utr,
+    upiIdPaidTo: COACH_UPI_ID,
+    paymentMethod: "UPI + WhatsApp Receipt",
+    paymentStatus: "Submitted (Awaiting Screenshot Verification)",
+    createdAtMs: Date.now(),
+    createdAt: serverTimestamp()
+};
 
+await addDoc(collection(db, "wellness_leads"), finalPayload);
                         await addDoc(collection(db, "wellness_leads"), finalPayload);
 
                         const waMessage = `Hi Pramila! I have just paid ₹${finalPayload.amountPaid.toLocaleString('en-IN')} via UPI for *${finalPayload.selectedPlan}*.\n\n*Name:* ${finalPayload.fullName}\n*Phone:* ${finalPayload.phone}\n*City:* ${finalPayload.city}\n*UPI Ref:* ${utr}\n\nAttaching my payment screenshot below 👇`;
