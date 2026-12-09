@@ -658,11 +658,14 @@
               Thank You, <span id="confirm-name">Friend</span>! I've Got Your Details.
             </h3>
             <p class="text-sm text-slate-600 max-w-xl mx-auto">
-              Your wellness booking is recorded for:
-            </p>
-            <div class="inline-block bg-white border border-cream-200 px-4 py-2 rounded-xl text-sm font-bold text-forest-900" id="confirm-plan">
-              Selected Plan
-            </div>
+            Your wellness booking is recorded for:
+          </p>
+          <div class="inline-block bg-emerald-50 border border-emerald-300 px-4 py-1.5 rounded-xl text-xs font-mono font-extrabold text-emerald-900">
+            Member ID: <span id="confirm-unique-id">—</span>
+          </div>
+          <div class="inline-block bg-white border border-cream-200 px-4 py-2 rounded-xl text-sm font-bold text-forest-900" id="confirm-plan">
+            Selected Plan
+          </div>
             <p class="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto">
               Please share your UPI payment screenshot on WhatsApp below so my team can confirm your Zoom slot (5 AM–9 PM) and 1-on-1 timing right away.
             </p>
@@ -874,8 +877,7 @@
             </span>
             <div class="relative mx-auto flex items-center justify-center">
               <img
-                src="./Peaceful Wellness Double Thumbs-Up.png
-"
+                src="./Serene White Yoga Namaste Pose.png"
                 onerror="this.onerror=null;this.src='https://placehold.co/500x620/DFF4E8/163D2D?text=Coach+PNG+Space%0A(Pramila+Joshi)';"
                 alt="Pramila Joshi — Serene Yoga Namaste Pose"
                 class="w-full max-w-[320px] h-auto object-contain drop-shadow-md mx-auto"
@@ -2207,8 +2209,31 @@
       }
     }
 
-    function showConfirmationCard(name, plan, waUrl) {
+    function generateUserUniqueId(fullName) {
+      const cleanedParts = String(fullName || '')
+        .trim()
+        .replace(/[^a-zA-Z\s]/g, '')
+        .split(/\s+/)
+        .filter(Boolean);
+
+      const firstNameRaw = cleanedParts[0] || '';
+      const lastNameRaw = cleanedParts.length > 1 ? cleanedParts[cleanedParts.length - 1] : '';
+
+      const firstThree = firstNameRaw.toUpperCase().padEnd(3, 'X').slice(0, 3);
+      const lastThree = lastNameRaw.toUpperCase().padEnd(3, 'X').slice(0, 3);
+
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const yyyy = String(now.getFullYear());
+
+      return `${firstThree}${lastThree}${dd}${mm}${yyyy}`;
+    }
+
+    function showConfirmationCard(name, plan, waUrl, uniqueId) {
       document.getElementById('confirm-name').textContent = name || 'Friend';
+      const idEl = document.getElementById('confirm-unique-id');
+      if (idEl) idEl.textContent = uniqueId || '—';
       document.getElementById('confirm-plan').textContent = plan;
       const waBtn = document.getElementById('success-whatsapp-btn');
       if (waBtn && waUrl) {
@@ -2231,6 +2256,7 @@
         const amountFormatted = amountNum > 0 ? `₹${amountNum.toLocaleString('en-IN')}` : '₹0 (Free Assessment)';
 
         const fullName = document.getElementById('full-name').value.trim();
+        const userUniqueId = generateUserUniqueId(fullName);
         const email = document.getElementById('email').value.trim().toLowerCase();
         const cc = document.getElementById('country-code').value;
         const phoneDigits = document.getElementById('phone').value.replace(/\D/g, '');
@@ -2253,6 +2279,7 @@
         const problemSummary = selectedStruggles.join(', ');
 
         pendingLeadData = {
+          userUniqueId,
           selectedPlan: planLabel,
           amountPaid: amountNum,
           amountFormatted,
@@ -2288,6 +2315,7 @@
           });
           const waFreeMsg = encodeURIComponent(
             `Hi Pramila! I just submitted my Free Wellness Assessment.\n\n` +
+            `*Member ID:* ${userUniqueId}\n` +
             `*Name:* ${fullName}\n` +
             `*Phone:* ${fullPhone}\n` +
             `*City:* ${city}\n` +
@@ -2295,7 +2323,7 @@
           );
           const waFreeUrl = `https://wa.me/${COACH_WHATSAPP_NUMBER}?text=${waFreeMsg}`;
           btnText.textContent = 'Submit Free Wellness Assessment';
-          showConfirmationCard(fullName, planLabel, waFreeUrl);
+          showConfirmationCard(fullName, planLabel, waFreeUrl, userUniqueId);
         } else {
           window.openUpiModal(planLabel, amountNum);
         }
@@ -2323,6 +2351,7 @@
 
         const waMessage = encodeURIComponent(
           `Hi Pramila! I have just paid *${pendingLeadData.amountFormatted}* via UPI for *${pendingLeadData.selectedPlan}*.\n\n` +
+          `*Member ID:* ${pendingLeadData.userUniqueId}\n` +
           `*Name:* ${pendingLeadData.fullName}\n` +
           `*Phone:* ${pendingLeadData.phone}\n` +
           `*City:* ${pendingLeadData.city}\n` +
@@ -2336,7 +2365,8 @@
         showConfirmationCard(
           pendingLeadData.fullName,
           `${pendingLeadData.selectedPlan} (${pendingLeadData.amountFormatted})`,
-          waUrl
+          waUrl,
+          pendingLeadData.userUniqueId
         );
 
         finalBtn.disabled = false;
