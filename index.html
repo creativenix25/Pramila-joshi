@@ -156,7 +156,16 @@
   </div>
 
   <!-- ABOVE-THE-FOLD HERO WITH FORM RIGHT AT THE TOP -->
-  <section id="top-booking-form" class="pt-6 pb-14 sm:pt-12 sm:pb-20 bg-gradient-to-b from-cream-100/80 via-cream-50 to-white border-b border-cream-200">
+  <section id="top-booking-form" class="pt-8 pb-16 sm:pt-12 sm:pb-20 bg-gradient-to-b from-cream-100/80 via-cream-50 to-white border-b border-cream-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+        <!-- LEFT COLUMN (5 COLS): CONVERSATIONAL HOOK + FULL PRAMILA PORTRAIT + QUICK TRUST -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="inline-flex items-center gap-2 bg-white border border-cream-200 px-3.5 py-1.5 rounded-full shadow-2xs">
+            <span class="w-2 h-2 rounded-full bg-forest-600 animate-pulse"></span>
+            <span class="text-xs font-bold text-forest-900">Exclusively for Women Aged 30–50</span>
+          </div>
 
           <h1 class="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-forest-950 leading-[1.18]">
             Your Body Isn't Broken… <span class="italic text-forest-700 font-normal">You've Just Been Putting Yourself Last for Too Long.</span>
@@ -170,8 +179,8 @@
           <div class="bg-white rounded-3xl p-3.5 sm:p-4 shadow-gentle border border-cream-200">
             <div class="relative rounded-2xl overflow-hidden bg-gradient-to-b from-forest-50 via-white to-forest-100/60 border border-cream-200/80">
               <img
-                src="./Serene White Yoga Namaste Pose.png"
-                onerror="this.onerror=null;this.src='./IMG-20261118-WA0010.jpg';"
+                src="./Serene White Yoga Namaste Pose_2.png"
+                onerror="this.onerror=null;this.src='./Serene White Yoga Namaste Pose.png';"
                 alt="Pramila Joshi — Fitness Life Coach & Relationship Coach"
                 class="w-full h-auto max-h-[540px] object-contain mx-auto block"
               />
@@ -245,7 +254,7 @@
                 name="selectedPlan"
                 onchange="updateSelectedAmount()"
                 required
-                class="w-full rounded-xl border border-forest-300 bg-white px-3.5 py-3 text-base sm:text-sm font-bold text-forest-950 focus:outline-none focus:ring-2 focus:ring-forest-700">
+                class="w-full rounded-xl border border-forest-300 bg-white px-3.5 py-2.5 text-base sm:text-sm font-bold text-forest-950 focus:outline-none focus:ring-2 focus:ring-forest-700">
                 <option value="₹499 — 1-Week Trial (30-min 1-on-1 Coaching + 5 Live Fitness Classes)" data-amount="499" selected>₹499 — 1-Week Trial (30-min 1-on-1 Coaching + 5 Live Fitness Classes)</option>
                 <option value="₹3,000 — 1-Month Premium Wellness Plan" data-amount="3000">₹3,000 — 1-Month Premium Wellness Plan</option>
                 <option value="₹5,999 — 3-Month Wellness Plan (60 Classes + 3 One-on-One Sessions)" data-amount="5999">₹5,999 — 3-Month Wellness Plan (60 Classes + 3 One-on-One Sessions)</option>
@@ -271,7 +280,7 @@
                   name="fullName"
                   required
                   placeholder="e.g. Priya Sharma"
-                  class="w-full rounded-xl border border-slate-200 bg-cream-50/40 px-3.5 py-3 text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700"
+                  class="w-full rounded-xl border border-slate-200 bg-cream-50/40 px-3.5 py-2.5 text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700"
                 />
                 <p id="err-name" class="hidden text-xs font-semibold text-red-600 mt-1"></p>
               </div>
@@ -286,131 +295,7 @@
                   name="email"
                   required
                   placeholder="e.g. priya.sharma@gmail.com"
-                  class="w-full rounded-xl border border-slate-200 bg-cream-50/40 px-3.5 py-3 text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700"
-                />
-                <p id="err-email" class="hidden text-xs font-semibold text-red-600 mt-1"></p>
-              </div>
-            </div>
-
-            <!-- Row 2: WhatsApp / Phone Number with Country Code & Age -->
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
-              <div class="md:col-span-8">
-                <label for="phone" class="block text-xs font-extrabold uppercase tracking-wider text-forest-900 mb-1">
-                  WhatsApp / Phone Number <span class="text-red-500">*</span>
-                </label>
-                <div class="flex flex-row rounded-xl border border-slate-200 focus-within:ring-2 focus-within:ring-forest-700 bg-cream-50/40 overflow-hidden">
-                  <select
-                    id="country-code"
-                    onchange="updatePhoneConstraints()"
-                    aria-label="Country Code"
-                    class="px-2.5 sm:px-3 py-3 bg-cream-100 border-r border-slate-200 text-sm font-semibold text-forest-900 focus:outline-none shrink-0">
-                    <option value="+91" data-min="10" data-max="10" selected>🇮🇳 +91</option>
-                    <option value="+1" data-min="10" data-max="10">🇺🇸 +1</option>
-                    <option value="+44" data-min="10" data-max="11">🇬🇧 +44</option>
-                    <option value="+971" data-min="9" data-max="9">🇦🇪 +971</option>
-                    <option value="+61" data-min="9" data-max="9">🇦🇺 +61</option>
-                    <option value="+65" data-min="8" data-max="8">🇸🇬 +65</option>
-                    <option value="OTHER" data-min="7" data-max="15">🌍 Other</option>
-                  </select>
-                  <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    inputmode="numeric"
-                    maxlength="10"
-                    required
-                    placeholder="10-digit mobile number"
-                    class="w-full min-w-0 px-3 py-3 text-base sm:text-sm bg-transparent focus:outline-none"
-                  />
-                </div>
-                <p id="phone-hint" class="text-[11px] text-forest-700 mt-1">Enter exact 10-digit Indian mobile number.</p>
-                <p id="err-phone" class="hidden text-xs font-semibold text-red-600 mt-1"></p>
-              </div>
-
-              <div class="md:col-span-4">
-                <label for="age" class="block text-xs font-extrabold uppercase tracking-wider text-forest-900 mb-1">
-                  Age <span class="text-red-500">*</span>
-                </label>
-                <input
-                  type="number"
-                  id="age"
-                  name="age"
-                  min="15"
-                  max="90"
-                  required
-                  placeholder="e.g. 38"
-                  class="w-full rounded-xl border border-slate-200 bg-cream-50/40 px-3.5 py-3 text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700"
-                />
-                <p id="err-age" class="hidden text-xs font-semibold text-red-600 mt-1"></p>
-              </div>
-            </div>
-
-            <!-- Row 3: Occupation Dropdown, Gender Dropdown & Searchable Indian City -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div>
-                <label for="occupation" class="block text-xs font-extrabold uppercase tracking-wider text-forest-900 mb-1">
-                  Occupation <span class="text-red-500">*</span>
-                </label>
-                <select
-                  id="occupation"
-                  name="occupation"
-                  required
-                  class="w-full rounded-xl border border-slate-200 bg-cream-50/40 px-3.5 py-3 text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700">
-                  <option value="" disabled selected>Select occupation</option>
-                  <option value="Working">Working</option>
-                  <option value="Housewife">Housewife</option>
-                  <option value="Business Owner">Business Owner</option>
-                  <option value="Others">Others</option>
-                </select>
-                <p id="err-occupation" class="hidden text-xs font-semibold text-red-600 mt-1"></p>
-              </div>
-
-              <div>
-                <label for="gender" class="block text-xs font-extrabold uppercase tracking-wider text-forest-900 mb-1">
-                  Gender <span class="text-red-500">*</span>
-                </label>
-                <select
-                  id="gender"
-                  name="gender"
-                  required
-                  class="w-full rounded-xl border border-slate-200 bg-cream-50/40 px-3.5 py-3 text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700">
-                  <option value="" disabled selected>Select gender</option>
-                  <option value="Female">Female</option>
-                  <option value="Male">Male</option>
-                  <option value="Non-Binary / Other">Non-Binary / Other</option>
-                  <option value="Prefer not to say">Prefer not to say</option>
-                </select>
-                <p id="err-gender" class="hidden text-xs font-semibold text-red-600 mt-1"></p>
-              </div>
-
-              <div>
-                <label for="city" class="block text-xs font-extrabold uppercase tracking-wider text-forest-900 mb-1">
-                  City (India) <span class="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="city"
-                  name="city"
-                  list="indian-city-options"
-                  required
-                  placeholder="Type e.g. Mum, Del, Pun..."
-                  autocomplete="off"
-                  class="w-full rounded-xl border border-slate-200 bg-cream-50/40 px-3.5 py-3 text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700"
-                />
-                <p id="err-name" class="hidden text-xs font-semibold text-red-600 mt-1"></p>
-              </div>
-
-              <div>
-                <label for="email" class="block text-xs font-extrabold uppercase tracking-wider text-forest-900 mb-1">
-                  Email Address <span class="text-red-500">*</span>
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  required
-                  placeholder="e.g. priya.sharma@gmail.com"
-                  class="w-full rounded-xl border border-slate-200 bg-cream-50/40 px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700"
+                  class="w-full rounded-xl border border-slate-200 bg-cream-50/40 px-3.5 py-2.5 text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700"
                 />
                 <p id="err-email" class="hidden text-xs font-semibold text-red-600 mt-1"></p>
               </div>
@@ -427,7 +312,7 @@
                     id="country-code"
                     onchange="updatePhoneConstraints()"
                     aria-label="Country Code"
-                    class="px-2.5 py-2.5 bg-cream-100 border-b sm:border-b-0 sm:border-r border-slate-200 text-xs sm:text-sm font-semibold text-forest-900 focus:outline-none">
+                    class="px-2.5 py-2.5 bg-cream-100 border-b sm:border-b-0 sm:border-r border-slate-200 text-sm font-semibold text-forest-900 focus:outline-none">
                     <option value="+91" data-min="10" data-max="10" selected>🇮🇳 +91</option>
                     <option value="+1" data-min="10" data-max="10">🇺🇸 +1</option>
                     <option value="+44" data-min="10" data-max="11">🇬🇧 +44</option>
@@ -444,7 +329,7 @@
                     maxlength="10"
                     required
                     placeholder="10-digit mobile number"
-                    class="w-full px-3 py-2.5 text-sm bg-transparent focus:outline-none"
+                    class="w-full px-3 py-2.5 text-base sm:text-sm bg-transparent focus:outline-none"
                   />
                 </div>
                 <p id="phone-hint" class="text-[11px] text-forest-700 mt-1">Enter exact 10-digit Indian mobile number.</p>
@@ -463,7 +348,7 @@
                   max="90"
                   required
                   placeholder="e.g. 38"
-                  class="w-full rounded-xl border border-slate-200 bg-cream-50/40 px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700"
+                  class="w-full rounded-xl border border-slate-200 bg-cream-50/40 px-3.5 py-2.5 text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700"
                 />
                 <p id="err-age" class="hidden text-xs font-semibold text-red-600 mt-1"></p>
               </div>
@@ -479,7 +364,7 @@
                   id="occupation"
                   name="occupation"
                   required
-                  class="w-full rounded-xl border border-slate-200 bg-cream-50/40 px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700">
+                  class="w-full rounded-xl border border-slate-200 bg-cream-50/40 px-3.5 py-2.5 text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700">
                   <option value="" disabled selected>Select occupation</option>
                   <option value="Working">Working</option>
                   <option value="Housewife">Housewife</option>
@@ -497,7 +382,7 @@
                   id="gender"
                   name="gender"
                   required
-                  class="w-full rounded-xl border border-slate-200 bg-cream-50/40 px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700">
+                  class="w-full rounded-xl border border-slate-200 bg-cream-50/40 px-3.5 py-2.5 text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700">
                   <option value="" disabled selected>Select gender</option>
                   <option value="Female">Female</option>
                   <option value="Male">Male</option>
@@ -519,7 +404,7 @@
                   required
                   placeholder="Type e.g. Mum, Del, Pun..."
                   autocomplete="off"
-                  class="w-full rounded-xl border border-slate-200 bg-cream-50/40 px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700"
+                  class="w-full rounded-xl border border-slate-200 bg-cream-50/40 px-3.5 py-2.5 text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700"
                 />
                 <datalist id="indian-city-options">
                   <option value="Mumbai">
@@ -995,16 +880,16 @@
 
         <!-- Right / Bottom: Dedicated Coach PNG Cutout Space (4 cols) -->
         <div class="lg:col-span-4">
-          <div class="relative bg-gradient-to-b from-forest-100/70 via-white to-cream-100 rounded-3xl p-5 sm:p-6 border-2 border-dashed border-forest-600/35 shadow-gentle text-center">
+          <div class="relative bg-gradient-to-b from-sky-100/70 via-white to-cream-100 rounded-3xl p-5 sm:p-6 border-2 border-dashed border-forest-600/35 shadow-gentle text-center">
             <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest text-forest-800 bg-white border border-forest-200 px-3 py-1 rounded-full mb-3 shadow-2xs">
               Your Mentor &amp; Guide
             </span>
-            <div class="relative mx-auto flex items-center justify-center">
+            <div class="relative mx-auto flex items-center justify-center rounded-2xl overflow-hidden">
               <img
                 src="./Peaceful Wellness Double Thumbs-Up.png"
-                onerror="this.onerror=null;this.src='https://placehold.co/500x620/DFF4E8/163D2D?text=Coach+PNG+Space%0A(Pramila+Joshi)';"
-                alt="Pramila Joshi — Serene Yoga Namaste Pose"
-                class="w-full max-w-[320px] h-auto object-contain drop-shadow-md mx-auto"
+                onerror="this.onerror=null;this.src='./Serene White Yoga Namaste Pose.png';"
+                alt="Pramila Joshi — Fitness Life Coach & Relationship Coach"
+                class="w-full max-w-[330px] h-auto object-contain rounded-2xl drop-shadow-md mx-auto"
               />
             </div>
             <div class="mt-4 bg-white/95 rounded-2xl p-3.5 border border-cream-200 shadow-2xs">
@@ -1615,7 +1500,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
         <div class="bg-cream-50 rounded-2xl overflow-hidden border border-cream-200 shadow-xs">
           <img
-            src="./food chart.png"
+            src="./IMG-20261118-WA0010.jpg"
             onerror="this.onerror=null;this.src='https://placehold.co/600x450/163D2D/DFF4E8?text=Photo+Space+1%0A(Coach+%26+Community)';"
             alt="Pramila Joshi Coaching"
             class="w-full h-56 object-cover object-[center_15%]"
@@ -1628,9 +1513,10 @@
 
         <div class="bg-cream-50 rounded-2xl overflow-hidden border border-cream-200 shadow-xs">
           <img
-             src="./classes 1.jpeg"
-            alt="Live Zoom Yoga Batch"
-            class="w-full h-56 object-cover"
+            src="./classes 1.jpeg"
+            onerror="this.onerror=null;this.src='https://placehold.co/600x450/DFF4E8/163D2D?text=Photo+Space+2%0A(Add+Zoom+Batch+Screenshot)';"
+            alt="Daily Live Zoom Batches — Pramila Joshi"
+            class="w-full h-56 object-cover object-center"
           />
           <div class="p-3.5">
             <p class="font-bold text-forest-950 text-xs sm:text-sm">Daily Live Zoom Batches</p>
@@ -1639,11 +1525,14 @@
         </div>
 
         <div class="bg-cream-50 rounded-2xl overflow-hidden border border-cream-200 shadow-xs">
-          <img
-            src="./food chart.png"
-            alt="Client Progress & Home Nutrition"
-            class="w-full h-56 object-cover"
-          />
+          <div class="w-full h-56 bg-[#F6F4EC] flex items-center justify-center p-2">
+            <img
+              src="./food chart.png"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x450/FEF3C7/B45309?text=Healthy+Food+Chart%0A(food+chart.png)';"
+              alt="Healthy Food Chart — Ghar-Ka-Khana & Balanced Diet"
+              class="w-full h-full object-contain rounded-lg"
+            />
+          </div>
           <div class="p-3.5">
             <p class="font-bold text-forest-950 text-xs sm:text-sm">Ghar-Ka-Khana &amp; Results</p>
             <p class="text-[11px] text-slate-600 mt-0.5">Sustainable fat loss &amp; hormone balance</p>
