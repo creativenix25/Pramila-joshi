@@ -121,7 +121,7 @@
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-slate-100 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
-                <th class="py-3.5 px-4">Date & Time</th>
+                <th class="py-3.5 px-4">User ID &amp; Date</th>
                 <th class="py-3.5 px-4">Client Details</th>
                 <th class="py-3.5 px-4">Selected Plan</th>
                 <th class="py-3.5 px-4">Amount Paid</th>
@@ -258,6 +258,7 @@
         if (!query) return true;
         const strugglesText = Array.isArray(lead.biggestStruggles) ? lead.biggestStruggles.join(' ') : '';
         const haystack = [
+          lead.userUniqueId,
           lead.fullName,
           lead.email,
           lead.phone,
@@ -288,16 +289,29 @@
           : 'bg-slate-100 text-slate-700 border-slate-200';
         const cleanPhone = String(lead.phone || '').replace(/\D/g, '');
         const waReplyText = encodeURIComponent(`Hi ${lead.fullName || ''}! Thank you for booking ${lead.selectedPlan || 'your session'} (${formattedAmt}) with Pramila Joshi.`);
+
         const kidsDisplay = lead.numKids === '0'
           ? '0 kids'
           : (lead.numKids ? `${lead.numKids} kid(s)${lead.youngestKidAge && lead.youngestKidAge !== 'N/A' ? ` • Youngest: ${lead.youngestKidAge} yrs` : ''}` : (lead.kidsInfo || '—'));
+
         const strugglesDisplay = Array.isArray(lead.biggestStruggles) && lead.biggestStruggles.length > 0
           ? lead.biggestStruggles.join(', ')
           : (lead.problem || '—');
 
+        const displayUniqueId = lead.userUniqueId || (() => {
+          const parts = String(lead.fullName || '').trim().replace(/[^a-zA-Z\s]/g, '').split(/\s+/).filter(Boolean);
+          const f3 = (parts[0] || '').toUpperCase().padEnd(3, 'X').slice(0, 3);
+          const l3 = (parts.length > 1 ? parts[parts.length - 1] : '').toUpperCase().padEnd(3, 'X').slice(0, 3);
+          const d = lead.createdAtMs ? new Date(lead.createdAtMs) : new Date();
+          return `${f3}${l3}${String(d.getDate()).padStart(2, '0')}${String(d.getMonth() + 1).padStart(2, '0')}${d.getFullYear()}`;
+        })();
+
         return `
           <tr class="hover:bg-slate-50/80 align-top">
-            <td class="py-4 px-4 text-xs text-slate-500 whitespace-nowrap">${escapeHtml(formatTimestamp(lead))}</td>
+            <td class="py-4 px-4 text-xs text-slate-500 whitespace-nowrap">
+              <div class="font-mono font-extrabold text-emerald-900 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md inline-block mb-1">${escapeHtml(displayUniqueId)}</div>
+              <div>${escapeHtml(formatTimestamp(lead))}</div>
+            </td>
             <td class="py-4 px-4">
               <div class="font-bold text-slate-900">${escapeHtml(lead.fullName || '—')}</div>
               <div class="text-xs font-semibold text-emerald-800">${escapeHtml(lead.phone || '—')}</div>
@@ -336,6 +350,7 @@
 
     window.exportLeadsCsv = function () {
       const headers = [
+        'User Unique ID',
         'Date',
         'Full Name',
         'Email',
@@ -354,16 +369,21 @@
         'Payment Status',
         'UPI Reference',
         'Biggest Struggles',
-        'Other Struggle Detail'
+        'Other Struggle Detail',
+        'Source Page'
       ];
 
       const csvRows = [headers.join(',')];
       allLeads.forEach((lead) => {
         const amt = Number(lead.amountPaid) || 0;
-        const strugglesJoined = Array.isArray(lead.biggestStruggles) && lead.biggestStruggles.length > 0
-          ? lead.biggestStruggles.join('; ')
-          : (lead.problem || '');
+        const strugglesStr = Array.isArray(lead.biggestStruggles) ? lead.biggestStruggles.join('; ') : (lead.problem || '');
+        const parts = String(lead.fullName || '').trim().replace(/[^a-zA-Z\s]/g, '').split(/\s+/).filter(Boolean);
+        const f3 = (parts[0] || '').toUpperCase().padEnd(3, 'X').slice(0, 3);
+        const l3 = (parts.length > 1 ? parts[parts.length - 1] : '').toUpperCase().padEnd(3, 'X').slice(0, 3);
+        const d = lead.createdAtMs ? new Date(lead.createdAtMs) : new Date();
+        const fallbackId = `${f3}${l3}${String(d.getDate()).padStart(2, '0')}${String(d.getMonth() + 1).padStart(2, '0')}${d.getFullYear()}`;
         const values = [
+          lead.userUniqueId || fallbackId,
           formatTimestamp(lead),
           lead.fullName || '',
           lead.email || '',
@@ -375,14 +395,15 @@
           lead.occupation || '',
           lead.maritalStatus || '',
           lead.numKids || '',
-          lead.youngestKidAge || lead.kidsAge || '',
+          lead.youngestKidAge || '',
           lead.selectedPlan || '',
           amt,
           lead.amountFormatted || `₹${amt}`,
           lead.paymentStatus || '',
           lead.upiTransactionId || '',
-          strugglesJoined,
-          lead.otherStruggleDetail || ''
+          strugglesStr,
+          lead.otherStruggleDetail || '',
+          lead.sourcePage || ''
         ].map((v) => `"${String(v).replace(/"/g, '""')}"`);
         csvRows.push(values.join(','));
       });
