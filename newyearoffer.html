@@ -40,9 +40,11 @@
     <style>
         body { font-family: 'Inter', sans-serif; }
     </style>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KK962BJ3"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
+    </script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KK962BJ3"></script>
+    <script>
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
     </script>
@@ -1349,6 +1351,29 @@
 
         let pendingLeadData = null;
 
+        function pushLeadOnce({ offerTier, leadValue = 0, leadId = '' }) {
+            // Prevent duplicate pushes for the same submission
+            if (window.__creativenixLeadPushed) return;
+            window.__creativenixLeadPushed = true;
+
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+                event: 'landing_lead_submitted',
+                offer_tier: offerTier,
+                lead_value: Number(leadValue) || 0,
+                currency: 'INR',
+                lead_id: leadId
+            });
+        }
+
+        async function saveLeadToFirebase(payload) {
+            return await addDoc(collection(db, "wellness_leads"), {
+                ...payload,
+                createdAtMs: Date.now(),
+                createdAt: serverTimestamp()
+            });
+        }
+
         // Ghar-Ka-Khana & Results 2-Second Auto-Rotating Carousel
         const gharSlides = [
             {
@@ -1798,7 +1823,9 @@
 
                     const formData = {
                         userUniqueId: userUniqueId,
+                        offerTier: planName,
                         selectedPlan: planName,
+                        amount: amount,
                         amountPaid: amount,
                         amountFormatted: `₹${amount.toLocaleString('en-IN')}`,
                         currency: "INR",
@@ -1830,6 +1857,8 @@
                 upiConfirmForm.dataset.bound = "true";
                 upiConfirmForm.addEventListener('submit', async function(e) {
                     e.preventDefault();
+                    if (!pendingLeadData) return;
+
                     const utrInput = document.getElementById('upiTransactionId')?.value.trim() || "";
                     const utr = utrInput || "Screenshot via WhatsApp";
                     const errorBox = document.getElementById('modalErrorMsg');
@@ -1846,13 +1875,20 @@
                             upiTransactionId: utr,
                             upiIdPaidTo: COACH_UPI_ID,
                             paymentMethod: "UPI + WhatsApp Receipt",
-                            paymentStatus: "Submitted (Awaiting Screenshot Verification)",
-                            createdAtMs: Date.now(),
-                            createdAt: serverTimestamp()
+                            paymentStatus: "Submitted (Awaiting Screenshot Verification)"
                         };
 
-                        await addDoc(collection(db, "wellness_leads"), finalPayload);
+                        // 1. Save to Firebase before firing conversion events
+                        const savedDocRef = await saveLeadToFirebase(finalPayload);
 
+                        // 2. Fire GTM dataLayer event only after validation + Firebase save succeed
+                        pushLeadOnce({
+                            offerTier: finalPayload.offerTier || finalPayload.selectedPlan || 'unknown_offer',
+                            leadValue: finalPayload.amount || finalPayload.amountPaid || 0,
+                            leadId: savedDocRef && savedDocRef.id ? savedDocRef.id : ''
+                        });
+
+                        // 3. Continue to WhatsApp handoff & confirmation state
                         const waMessage = `Hi Pramila! I have just paid ₹${finalPayload.amountPaid.toLocaleString('en-IN')} via UPI for *${finalPayload.selectedPlan}*.\n\n*Member ID:* ${finalPayload.userUniqueId}\n*Name:* ${finalPayload.fullName}\n*Phone:* ${finalPayload.phone}\n*City:* ${finalPayload.city}\n*UPI Ref:* ${utr}\n\nAttaching my payment screenshot below 👇`;
                         const waUrl = `https://wa.me/${COACH_WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
 
@@ -1872,6 +1908,7 @@
                         window.open(waUrl, '_blank', 'noopener,noreferrer');
                     } catch (err) {
                         console.error("Error saving payment & lead to Firebase:", err);
+                        window.__creativenixLeadPushed = false; // allow retry if save failed
                         errorBox.textContent = "Could not save booking right now. Please check your connection and try again.";
                         errorBox.classList.remove('hidden');
                     } finally {
@@ -1904,6 +1941,7 @@
             }
             document.getElementById('otherStruggleContainer')?.classList.add('hidden');
             pendingLeadData = null;
+            window.__creativenixLeadPushed = false;
             window.updateSelectedAmount();
             window.updatePhoneConstraints();
             ['fullName', 'email', 'phone', 'age', 'occupation', 'gender', 'city', 'maritalStatus', 'numKids', 'kidsAge', 'problem'].forEach(id => setFieldError(id, ''));
