@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Coach Leads & Payments Admin Dashboard | Pramila Joshi</title>
+  <title>Coach Leads &amp; Live Media Admin Dashboard | Pramila Joshi</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
@@ -12,7 +12,7 @@
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen overflow-x-hidden">
 
-  <!-- ADMIN PASSCODE GATE (KEEPS PUBLIC VISITORS OUT) -->
+  <!-- ADMIN PASSCODE GATE -->
   <div id="admin-lock-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-900">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-emerald-100 space-y-6">
       <div class="text-center space-y-2">
@@ -21,7 +21,7 @@
         </div>
         <h1 class="text-2xl font-extrabold text-emerald-950">Coach Admin Dashboard</h1>
         <p class="text-xs sm:text-sm text-slate-600">
-          Private access for Pramila Joshi to review leads, selected plans, and paid amounts.
+          Private access for Pramila Joshi to manage leads, payments, and live landing page videos.
         </p>
       </div>
 
@@ -35,9 +35,9 @@
             id="admin-passcode"
             required
             placeholder="Enter admin passcode"
-            class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
+            class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
           />
-          <p class="text-[11px] text-slate-500 mt-1.5">Default passcode: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold text-slate-700">pramila2026</code> (change inside HTML anytime)</p>
+          <p class="text-[11px] text-slate-500 mt-1.5">Default passcode: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold text-slate-700">pramila2026</code></p>
         </div>
 
         <p id="login-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 p-2.5 rounded-xl">
@@ -45,69 +45,91 @@
         </p>
 
         <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm shadow-lg transition cursor-pointer">
-          Unlock Leads & Payments
+          Unlock Dashboard
         </button>
       </form>
     </div>
   </div>
 
   <!-- MAIN ADMIN DASHBOARD -->
-  <div id="admin-dashboard" class="hidden">
+  <div id="admin-dashboard" class="hidden pb-12">
     <!-- Top Header -->
     <header class="bg-emerald-950 text-white sticky top-0 z-30 shadow-md">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3 min-w-0">
+      <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <div class="w-9 h-9 rounded-xl bg-emerald-700 flex items-center justify-center font-bold text-base shrink-0">PJ</div>
           <div class="min-w-0">
-            <span class="font-bold text-sm sm:text-base block leading-tight truncate">Coach Leads & Payments</span>
-            <span class="text-[11px] text-emerald-300 block truncate">Live Firebase Database (`wellness_leads`)</span>
+            <span class="font-bold text-sm sm:text-base block leading-tight truncate">Coach Admin Panel</span>
+            <span class="text-[11px] text-emerald-300 block truncate">Leads &amp; Live Video Sync</span>
           </div>
         </div>
 
-        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-          <button type="button" onclick="exportLeadsCsv()" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-emerald-950 font-extrabold text-xs transition cursor-pointer">
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="export-csv-btn" onclick="exportLeadsCsv()" class="px-3 sm:px-3.5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 active:scale-95 text-emerald-950 font-extrabold text-xs transition cursor-pointer whitespace-nowrap">
             Export CSV
           </button>
-          <button type="button" onclick="lockDashboard()" class="px-3 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-emerald-200 font-semibold text-xs border border-emerald-700 transition cursor-pointer">
+          <button type="button" onclick="lockDashboard()" class="px-3 py-2.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 active:scale-95 text-emerald-200 font-semibold text-xs border border-emerald-700 transition cursor-pointer">
             Lock
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs: Leads vs Live Videos Manager -->
+      <div class="bg-emerald-900/70 border-t border-emerald-800">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 flex items-center gap-2 py-2 overflow-x-auto">
+          <button
+            type="button"
+            id="nav-tab-leads"
+            onclick="switchAdminTab('leads')"
+            class="px-4 py-2 rounded-xl text-xs font-extrabold bg-white text-emerald-950 shadow-xs transition cursor-pointer whitespace-nowrap">
+            📋 Leads &amp; Payments
+          </button>
+          <button
+            type="button"
+            id="nav-tab-videos"
+            onclick="switchAdminTab('videos')"
+            class="px-4 py-2 rounded-xl text-xs font-bold text-emerald-100 hover:bg-emerald-800 transition cursor-pointer whitespace-nowrap">
+            🎬 Manage Live Videos (Journey &amp; Testimonials)
           </button>
         </div>
       </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      <!-- KPI Summary Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Leads</span>
-          <p id="stat-total-leads" class="text-3xl font-extrabold text-slate-900 mt-1">0</p>
+    <!-- TAB 1: LEADS & PAYMENTS VIEW -->
+    <main id="tab-content-leads" class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-5 sm:pt-8 space-y-5 sm:space-y-6">
+      <!-- Responsive KPI Summary Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs">
+          <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 block">Total Leads</span>
+          <p id="stat-total-leads" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0</p>
         </div>
-        <div class="bg-white rounded-2xl p-5 border border-emerald-200 shadow-xs">
-          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Paid Bookings</span>
-          <p id="stat-paid-count" class="text-3xl font-extrabold text-emerald-800 mt-1">0</p>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-emerald-200 shadow-xs">
+          <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-700 block">Paid Bookings</span>
+          <p id="stat-paid-count" class="text-2xl sm:text-3xl font-extrabold text-emerald-800 mt-1">0</p>
         </div>
-        <div class="bg-white rounded-2xl p-5 border border-amber-200 shadow-xs">
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Total Amount Submitted</span>
-          <p id="stat-total-amount" class="text-3xl font-extrabold text-amber-600 mt-1">₹0</p>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200 shadow-xs">
+          <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-amber-700 block">Total Amount</span>
+          <p id="stat-total-amount" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">₹0</p>
         </div>
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Free Assessments</span>
-          <p id="stat-free-count" class="text-3xl font-extrabold text-slate-800 mt-1">0</p>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs">
+          <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 block">Free Assessments</span>
+          <p id="stat-free-count" class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">0</p>
         </div>
       </div>
 
       <!-- Search & Filter Bar -->
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200 shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         <input
           type="text"
           id="search-input"
           oninput="renderFilteredLeads()"
-          placeholder="Search by name, email, phone, plan, or UTR..."
-          class="w-full sm:w-96 rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
+          placeholder="Search by User ID, name, phone, city, plan, or UTR..."
+          class="w-full md:w-96 rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
         />
 
-        <div class="flex items-center gap-2">
-          <select id="payment-filter" onchange="renderFilteredLeads()" class="w-full sm:w-auto rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-700">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <span id="filtered-count-badge" class="text-xs font-semibold text-slate-500 px-1 text-center sm:text-left">Showing 0 leads</span>
+          <select id="payment-filter" onchange="renderFilteredLeads()" class="w-full sm:w-auto rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm font-semibold text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700">
             <option value="ALL">All Submissions</option>
             <option value="PAID">Paid Only (&gt; ₹0)</option>
             <option value="FREE">Free Assessments (₹0)</option>
@@ -115,8 +137,15 @@
         </div>
       </div>
 
-      <!-- Leads & Amount Paid Table -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <!-- MOBILE & TABLET CARD VIEW -->
+      <div id="leads-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:hidden">
+        <div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-500 border border-slate-200">
+          Loading leads from Firebase...
+        </div>
+      </div>
+
+      <!-- DESKTOP TABLE VIEW -->
+      <div class="hidden lg:block bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
@@ -126,7 +155,7 @@
                 <th class="py-3.5 px-4">Selected Plan</th>
                 <th class="py-3.5 px-4">Amount Paid</th>
                 <th class="py-3.5 px-4">Payment / UTR</th>
-                <th class="py-3.5 px-4">Goal & Background</th>
+                <th class="py-3.5 px-4">Goal &amp; Background</th>
                 <th class="py-3.5 px-4">Quick Action</th>
               </tr>
             </thead>
@@ -139,13 +168,164 @@
         </div>
       </div>
     </main>
+
+    <!-- TAB 2: LIVE VIDEOS & TESTIMONIALS MANAGER -->
+    <main id="tab-content-videos" class="hidden max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-5 sm:pt-8 space-y-6">
+      <!-- Add / Edit Video Form Card -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+          <div>
+            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-900 px-3 py-0.5 rounded-full">
+              Instant Live Page Sync
+            </span>
+            <h2 id="video-form-heading" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">
+              Add New Video to Live Landing Page
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Paste any YouTube video, YouTube Shorts, or Instagram Reel link—changes appear immediately on your live landing page.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="seedDefaultVideosToFirestore()"
+            class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs border border-slate-300 transition cursor-pointer self-start sm:self-auto">
+            Load Starter Videos into Editor
+          </button>
+        </div>
+
+        <form id="video-manager-form" class="space-y-4">
+          <input type="hidden" id="edit-video-doc-id" value="" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="video-section" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                Target Section <span class="text-red-500">*</span>
+              </label>
+              <select id="video-section" onchange="toggleTestimonialFields()" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm font-semibold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700">
+                <option value="journey">Pramila's Journey Carousel</option>
+                <option value="testimonial">Client Video Testimonials</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="video-url" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                YouTube or Instagram Video URL <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="url"
+                id="video-url"
+                required
+                placeholder="e.g. https://www.instagram.com/p/DaZ9Snux61W/ or https://www.youtube.com/shorts/jZfW1Lo27Nw"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="video-title" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                Card Title / Member Name <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="video-title"
+                required
+                placeholder="e.g. Holistic Wellness & Mindset"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              />
+            </div>
+
+            <div>
+              <label for="video-subtitle" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                Subtitle / Result Tag <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="video-subtitle"
+                required
+                placeholder="e.g. Fat Loss & Daily Energy • Instagram"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              />
+            </div>
+
+            <div>
+              <label for="video-order" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                Display Order (1 = First)
+              </label>
+              <input
+                type="number"
+                id="video-order"
+                min="1"
+                max="100"
+                value="1"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
+              />
+            </div>
+          </div>
+
+          <div id="testimonial-summary-wrap" class="hidden">
+            <label for="video-summary" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+              Testimonial Summary Quote (Shown below video)
+            </label>
+            <textarea
+              id="video-summary"
+              rows="2"
+              placeholder="Write a short summary of the client's transformation story..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"></textarea>
+          </div>
+
+          <div id="video-feedback-msg" class="hidden text-xs font-semibold p-3 rounded-xl"></div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button
+              type="submit"
+              id="save-video-btn"
+              class="px-5 py-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer">
+              Save &amp; Publish to Live Page
+            </button>
+            <button
+              type="button"
+              id="cancel-edit-video-btn"
+              onclick="resetVideoForm()"
+              class="hidden px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition cursor-pointer">
+              Cancel Edit
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Existing Live Videos Lists -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Pramila's Journey Videos List -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 class="font-extrabold text-base text-emerald-950">Pramila's Journey Videos</h3>
+            <span id="journey-videos-count" class="text-xs font-bold bg-emerald-100 text-emerald-900 px-2.5 py-0.5 rounded-full">0 videos</span>
+          </div>
+          <div id="admin-journey-videos-list" class="space-y-3">
+            <p class="text-xs text-slate-500">Loading videos...</p>
+          </div>
+        </div>
+
+        <!-- Client Testimonial Videos List -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 class="font-extrabold text-base text-emerald-950">Client Testimonial Videos</h3>
+            <span id="testimonial-videos-count" class="text-xs font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">0 videos</span>
+          </div>
+          <div id="admin-testimonial-videos-list" class="space-y-3">
+            <p class="text-xs text-slate-500">Loading videos...</p>
+          </div>
+        </div>
+      </div>
+    </main>
   </div>
 
   <!-- FIREBASE REALTIME LISTENER -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, collection, onSnapshot, addDoc, updateDoc, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const ADMIN_PASSCODE = "pramila2026";
 
@@ -164,7 +344,9 @@
     const db = getFirestore(app);
 
     let allLeads = [];
+    let allVideos = [];
     let unsubscribeSnapshot = null;
+    let unsubscribeVideosSnapshot = null;
 
     function escapeHtml(str) {
       return String(str ?? '')
@@ -174,14 +356,19 @@
         .replace(/"/g, '&quot;');
     }
 
-    function formatTimestamp(lead) {
+    function getLeadDateObj(lead) {
       let dateObj = null;
       if (lead.createdAt && typeof lead.createdAt.toDate === 'function') {
         dateObj = lead.createdAt.toDate();
       } else if (lead.createdAtMs) {
         dateObj = new Date(lead.createdAtMs);
       }
-      if (!dateObj || isNaN(dateObj.getTime())) return 'Recent';
+      return dateObj && !isNaN(dateObj.getTime()) ? dateObj : null;
+    }
+
+    function formatTimestamp(lead) {
+      const dateObj = getLeadDateObj(lead);
+      if (!dateObj) return 'Recent';
       return dateObj.toLocaleString('en-IN', {
         day: '2-digit',
         month: 'short',
@@ -189,6 +376,68 @@
         hour: '2-digit',
         minute: '2-digit'
       });
+    }
+
+    function computeUserUniqueId(lead) {
+      if (lead.userUniqueId) return lead.userUniqueId;
+      const cleanedParts = String(lead.fullName || '')
+        .trim()
+        .replace(/[^a-zA-Z\s]/g, '')
+        .split(/\s+/)
+        .filter(Boolean);
+      const firstNameRaw = cleanedParts[0] || '';
+      const lastNameRaw = cleanedParts.length > 1 ? cleanedParts[cleanedParts.length - 1] : '';
+      const firstThree = firstNameRaw.toUpperCase().padEnd(3, 'X').slice(0, 3);
+      const lastThree = lastNameRaw.toUpperCase().padEnd(3, 'X').slice(0, 3);
+      const d = getLeadDateObj(lead) || new Date();
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const yyyy = String(d.getFullYear());
+      return `${firstThree}${lastThree}${dd}${mm}${yyyy}`;
+    }
+
+    function parseVideoUrl(rawUrl) {
+      const url = String(rawUrl || '').trim();
+      const ytShortsMatch = url.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]+)/i);
+      if (ytShortsMatch) {
+        const videoId = ytShortsMatch[1];
+        return {
+          platform: 'youtube_short',
+          videoId,
+          cleanUrl: `https://www.youtube.com/shorts/${videoId}`,
+          embedUrl: `https://www.youtube.com/embed/${videoId}`,
+          thumbnailUrl: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
+        };
+      }
+      const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]+)/i);
+      if (ytMatch) {
+        const videoId = ytMatch[1];
+        return {
+          platform: 'youtube',
+          videoId,
+          cleanUrl: `https://www.youtube.com/watch?v=${videoId}`,
+          embedUrl: `https://www.youtube.com/embed/${videoId}`,
+          thumbnailUrl: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
+        };
+      }
+      const igMatch = url.match(/instagram\.com\/(?:p|reel|tv)\/([a-zA-Z0-9_-]+)/i);
+      if (igMatch) {
+        const postId = igMatch[1];
+        return {
+          platform: 'instagram',
+          videoId: postId,
+          cleanUrl: `https://www.instagram.com/reel/${postId}/`,
+          embedUrl: `https://www.instagram.com/reel/${postId}/embed`,
+          thumbnailUrl: ''
+        };
+      }
+      return {
+        platform: 'link',
+        videoId: '',
+        cleanUrl: url,
+        embedUrl: url,
+        thumbnailUrl: ''
+      };
     }
 
     function startListeningToLeads() {
@@ -210,9 +459,56 @@
             (err) => {
               console.error('Firestore read error:', err);
               const tbody = document.getElementById('leads-table-body');
+              const cardsEl = document.getElementById('leads-cards-container');
+              const errHtml = 'Unable to read Firestore leads. Ensure Firestore rules allow reading <code>wellness_leads</code>.';
               if (tbody) {
-                tbody.innerHTML = '<tr><td colspan="7" class="py-8 px-4 text-center text-red-600 font-semibold">Unable to read Firestore leads. Ensure Firestore rules allow reading <code>wellness_leads</code>.</td></tr>';
+                tbody.innerHTML = `<tr><td colspan="7" class="py-8 px-4 text-center text-red-600 font-semibold">${errHtml}</td></tr>`;
               }
+              if (cardsEl) {
+                cardsEl.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-6 text-center text-red-600 font-semibold border border-red-200">${errHtml}</div>`;
+              }
+            }
+          );
+
+          if (unsubscribeVideosSnapshot) unsubscribeVideosSnapshot();
+          unsubscribeVideosSnapshot = onSnapshot(
+            collection(db, 'site_media_videos'),
+            (snapshot) => {
+              const vids = [];
+              snapshot.forEach((docSnap) => {
+                vids.push({ id: docSnap.id, ...docSnap.data() });
+              });
+              vids.sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
+              allVideos = vids;
+              renderAdminVideosList();
+            },
+            (err) => {
+              console.warn('Firestore videos permission notice:', err.message);
+              const jEl = document.getElementById('admin-journey-videos-list');
+              const tEl = document.getElementById('admin-testimonial-videos-list');
+              const rulesSnippet = [
+                "rules_version = '2';",
+                "service cloud.firestore {",
+                "  match /databases/{database}/documents {",
+                "    match /wellness_leads/{leadId} {",
+                "      allow create, read: if true;",
+                "      allow update, delete: if false;",
+                "    }",
+                "    match /site_media_videos/{videoId} {",
+                "      allow read, write: if true;",
+                "    }",
+                "  }",
+                "}"
+              ].join("\n");
+              const helpHtml = `
+                <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 space-y-2 text-xs">
+                  <p class="font-extrabold">⚠️ Enable <code>site_media_videos</code> in Firebase Rules (1-Time Setup)</p>
+                  <p>Open <strong>Firebase Console → Firestore Database → Rules</strong>, paste the rules below, and click <strong>Publish</strong>:</p>
+                  <pre class="bg-slate-900 text-emerald-300 p-2.5 rounded-xl overflow-x-auto text-[11px] font-mono">${escapeHtml(rulesSnippet)}</pre>
+                </div>
+              `;
+              if (jEl) jEl.innerHTML = helpHtml;
+              if (tEl) tEl.innerHTML = '<p class="text-xs text-slate-500 py-2">Once you publish the Firestore rule on the left, your Testimonial videos editor will unlock automatically.</p>';
             }
           );
         })
@@ -245,7 +541,9 @@
 
     window.renderFilteredLeads = function () {
       const tbody = document.getElementById('leads-table-body');
-      if (!tbody) return;
+      const cardsContainer = document.getElementById('leads-cards-container');
+      const countBadge = document.getElementById('filtered-count-badge');
+      if (!tbody && !cardsContainer) return;
 
       const query = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
       const filterType = document.getElementById('payment-filter')?.value || 'ALL';
@@ -257,8 +555,9 @@
 
         if (!query) return true;
         const strugglesText = Array.isArray(lead.biggestStruggles) ? lead.biggestStruggles.join(' ') : '';
+        const uid = computeUserUniqueId(lead);
         const haystack = [
-          lead.userUniqueId,
+          uid,
           lead.fullName,
           lead.email,
           lead.phone,
@@ -276,76 +575,148 @@
         return haystack.includes(query);
       });
 
+      if (countBadge) {
+        countBadge.textContent = `Showing ${filtered.length} lead${filtered.length === 1 ? '' : 's'}`;
+      }
+
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" class="py-10 text-center text-slate-500">No matching leads found.</td></tr>';
+        if (tbody) {
+          tbody.innerHTML = '<tr><td colspan="7" class="py-10 text-center text-slate-500">No matching leads found.</td></tr>';
+        }
+        if (cardsContainer) {
+          cardsContainer.innerHTML = '<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-500 border border-slate-200">No matching leads found.</div>';
+        }
         return;
       }
 
-      tbody.innerHTML = filtered.map((lead) => {
-        const amt = Number(lead.amountPaid) || 0;
-        const formattedAmt = lead.amountFormatted || (amt > 0 ? `₹${amt.toLocaleString('en-IN')}` : '₹0 (Free Assessment)');
-        const badgeClass = amt > 0
-          ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
-          : 'bg-slate-100 text-slate-700 border-slate-200';
-        const cleanPhone = String(lead.phone || '').replace(/\D/g, '');
-        const waReplyText = encodeURIComponent(`Hi ${lead.fullName || ''}! Thank you for booking ${lead.selectedPlan || 'your session'} (${formattedAmt}) with Pramila Joshi.`);
+      if (cardsContainer) {
+        cardsContainer.innerHTML = filtered.map((lead) => {
+          const uid = computeUserUniqueId(lead);
+          const amt = Number(lead.amountPaid) || 0;
+          const formattedAmt = lead.amountFormatted || (amt > 0 ? `₹${amt.toLocaleString('en-IN')}` : '₹0 (Free)');
+          const badgeClass = amt > 0
+            ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
+            : 'bg-slate-100 text-slate-700 border-slate-200';
+          const cleanPhone = String(lead.phone || '').replace(/\D/g, '');
+          const waReplyText = encodeURIComponent(`Hi ${lead.fullName || ''} (ID: ${uid})! Thank you for booking ${lead.selectedPlan || 'your session'} (${formattedAmt}) with Pramila Joshi.`);
 
-        const kidsDisplay = lead.numKids === '0'
-          ? '0 kids'
-          : (lead.numKids ? `${lead.numKids} kid(s)${lead.youngestKidAge && lead.youngestKidAge !== 'N/A' ? ` • Youngest: ${lead.youngestKidAge} yrs` : ''}` : (lead.kidsInfo || '—'));
+          const kidsDisplay = lead.numKids === '0'
+            ? '0 kids'
+            : (lead.numKids ? `${lead.numKids} kid(s)${lead.youngestKidAge && lead.youngestKidAge !== 'N/A' ? ` • Youngest: ${lead.youngestKidAge} yrs` : ''}` : (lead.kidsInfo || '—'));
 
-        const strugglesDisplay = Array.isArray(lead.biggestStruggles) && lead.biggestStruggles.length > 0
-          ? lead.biggestStruggles.join(', ')
-          : (lead.problem || '—');
+          const strugglesDisplay = Array.isArray(lead.biggestStruggles) && lead.biggestStruggles.length > 0
+            ? lead.biggestStruggles.join(', ')
+            : (lead.problem || '—');
 
-        const displayUniqueId = lead.userUniqueId || (() => {
-          const parts = String(lead.fullName || '').trim().replace(/[^a-zA-Z\s]/g, '').split(/\s+/).filter(Boolean);
-          const f3 = (parts[0] || '').toUpperCase().padEnd(3, 'X').slice(0, 3);
-          const l3 = (parts.length > 1 ? parts[parts.length - 1] : '').toUpperCase().padEnd(3, 'X').slice(0, 3);
-          const d = lead.createdAtMs ? new Date(lead.createdAtMs) : new Date();
-          return `${f3}${l3}${String(d.getDate()).padStart(2, '0')}${String(d.getMonth() + 1).padStart(2, '0')}${d.getFullYear()}`;
-        })();
+          return `
+            <article class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs flex flex-col justify-between space-y-3.5">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-100">
+                  <div>
+                    <span class="inline-block font-mono text-[11px] font-extrabold bg-emerald-950 text-amber-300 px-2.5 py-0.5 rounded-md tracking-wider">${escapeHtml(uid)}</span>
+                    <span class="block text-[11px] text-slate-500 mt-1">${escapeHtml(formatTimestamp(lead))}</span>
+                  </div>
+                  <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold border shrink-0 ${badgeClass}">
+                    ${escapeHtml(formattedAmt)}
+                  </span>
+                </div>
 
-        return `
-          <tr class="hover:bg-slate-50/80 align-top">
-            <td class="py-4 px-4 text-xs text-slate-500 whitespace-nowrap">
-              <div class="font-mono font-extrabold text-emerald-900 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md inline-block mb-1">${escapeHtml(displayUniqueId)}</div>
-              <div>${escapeHtml(formatTimestamp(lead))}</div>
-            </td>
-            <td class="py-4 px-4">
-              <div class="font-bold text-slate-900">${escapeHtml(lead.fullName || '—')}</div>
-              <div class="text-xs font-semibold text-emerald-800">${escapeHtml(lead.phone || '—')}</div>
-              ${lead.email ? `<div class="text-xs text-slate-600 break-all">${escapeHtml(lead.email)}</div>` : ''}
-              <div class="text-[11px] text-slate-600 mt-0.5">
-                Age: <strong>${escapeHtml(lead.age || '—')}</strong> • Gender: <strong>${escapeHtml(lead.gender || '—')}</strong>
+                <div>
+                  <h3 class="font-extrabold text-base text-slate-900">${escapeHtml(lead.fullName || '—')}</h3>
+                  <p class="text-xs font-bold text-emerald-800 mt-0.5">${escapeHtml(lead.phone || '—')}</p>
+                  ${lead.email ? `<p class="text-xs text-slate-600 break-all mt-0.5">${escapeHtml(lead.email)}</p>` : ''}
+                  <div class="flex flex-wrap gap-1.5 mt-2 text-[11px]">
+                    <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md font-semibold">Age: ${escapeHtml(lead.age || '—')}</span>
+                    <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md font-semibold">${escapeHtml(lead.gender || '—')}</span>
+                    <span class="bg-emerald-50 text-emerald-900 px-2 py-0.5 rounded-md font-semibold">${escapeHtml(lead.city || '—')}</span>
+                    <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md font-semibold">${escapeHtml(lead.maritalStatus || '—')}</span>
+                  </div>
+                </div>
+
+                <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 space-y-1 text-xs">
+                  <div class="font-bold text-slate-900">${escapeHtml(lead.selectedPlan || '—')}</div>
+                  <div class="text-[11px] text-slate-600">
+                    <span class="font-semibold">Ref/UTR:</span> <span class="font-mono font-bold text-slate-800">${escapeHtml(lead.upiTransactionId || '—')}</span>
+                    ${lead.paymentStatus ? ` • ${escapeHtml(lead.paymentStatus)}` : ''}
+                  </div>
+                </div>
+
+                <div class="text-xs text-slate-700 space-y-1">
+                  <div><strong class="text-slate-900">Occupation:</strong> ${escapeHtml(lead.occupation || '—')} • <strong class="text-slate-900">Kids:</strong> ${escapeHtml(kidsDisplay)}</div>
+                  <div><strong class="text-slate-900">Struggle(s):</strong> ${escapeHtml(strugglesDisplay)}</div>
+                </div>
               </div>
-              <div class="text-[11px] text-emerald-900 font-semibold mt-0.5">
-                City: ${escapeHtml(lead.city || '—')} • ${escapeHtml(lead.maritalStatus || '—')}
-              </div>
-            </td>
-            <td class="py-4 px-4 max-w-xs">
-              <span class="text-xs font-bold text-slate-800">${escapeHtml(lead.selectedPlan || '—')}</span>
-            </td>
-            <td class="py-4 px-4 whitespace-nowrap">
-              <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold border ${badgeClass}">
-                ${escapeHtml(formattedAmt)}
-              </span>
-            </td>
-            <td class="py-4 px-4 text-xs">
-              <div class="font-mono font-bold text-slate-800">${escapeHtml(lead.upiTransactionId || '—')}</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(lead.paymentStatus || '')}</div>
-            </td>
-            <td class="py-4 px-4 max-w-sm text-xs text-slate-700 space-y-1">
-              <div><strong class="text-slate-900">Occupation:</strong> ${escapeHtml(lead.occupation || '—')}</div>
-              <div><strong class="text-slate-900">Kids:</strong> ${escapeHtml(kidsDisplay)}</div>
-              <div><strong class="text-slate-900">Biggest Struggle(s):</strong> ${escapeHtml(strugglesDisplay)}</div>
-            </td>
-            <td class="py-4 px-4 whitespace-nowrap">
-              ${cleanPhone ? `<a href="https://wa.me/${cleanPhone}?text=${waReplyText}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-xs shadow-xs transition">WhatsApp</a>` : '—'}
-            </td>
-          </tr>
-        `;
-      }).join('');
+
+              ${cleanPhone ? `
+                <a href="https://wa.me/${cleanPhone}?text=${waReplyText}" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-green-600 hover:bg-green-700 active:scale-[0.99] text-white font-bold text-xs text-center shadow-xs transition block">
+                  Message on WhatsApp →
+                </a>
+              ` : ''}
+            </article>
+          `;
+        }).join('');
+      }
+
+      if (tbody) {
+        tbody.innerHTML = filtered.map((lead) => {
+          const uid = computeUserUniqueId(lead);
+          const amt = Number(lead.amountPaid) || 0;
+          const formattedAmt = lead.amountFormatted || (amt > 0 ? `₹${amt.toLocaleString('en-IN')}` : '₹0 (Free Assessment)');
+          const badgeClass = amt > 0
+            ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
+            : 'bg-slate-100 text-slate-700 border-slate-200';
+          const cleanPhone = String(lead.phone || '').replace(/\D/g, '');
+          const waReplyText = encodeURIComponent(`Hi ${lead.fullName || ''} (ID: ${uid})! Thank you for booking ${lead.selectedPlan || 'your session'} (${formattedAmt}) with Pramila Joshi.`);
+
+          const kidsDisplay = lead.numKids === '0'
+            ? '0 kids'
+            : (lead.numKids ? `${lead.numKids} kid(s)${lead.youngestKidAge && lead.youngestKidAge !== 'N/A' ? ` • Youngest: ${lead.youngestKidAge} yrs` : ''}` : (lead.kidsInfo || '—'));
+
+          const strugglesDisplay = Array.isArray(lead.biggestStruggles) && lead.biggestStruggles.length > 0
+            ? lead.biggestStruggles.join(', ')
+            : (lead.problem || '—');
+
+          return `
+            <tr class="hover:bg-slate-50/80 align-top">
+              <td class="py-4 px-4 text-xs whitespace-nowrap">
+                <span class="inline-block font-mono text-[11px] font-extrabold bg-emerald-950 text-amber-300 px-2.5 py-0.5 rounded-md tracking-wider mb-1">${escapeHtml(uid)}</span>
+                <div class="text-slate-500">${escapeHtml(formatTimestamp(lead))}</div>
+              </td>
+              <td class="py-4 px-4">
+                <div class="font-bold text-slate-900">${escapeHtml(lead.fullName || '—')}</div>
+                <div class="text-xs font-semibold text-emerald-800">${escapeHtml(lead.phone || '—')}</div>
+                ${lead.email ? `<div class="text-xs text-slate-600 break-all">${escapeHtml(lead.email)}</div>` : ''}
+                <div class="text-[11px] text-slate-600 mt-0.5">
+                  Age: <strong>${escapeHtml(lead.age || '—')}</strong> • Gender: <strong>${escapeHtml(lead.gender || '—')}</strong>
+                </div>
+                <div class="text-[11px] text-emerald-900 font-semibold mt-0.5">
+                  City: ${escapeHtml(lead.city || '—')} • ${escapeHtml(lead.maritalStatus || '—')}
+                </div>
+              </td>
+              <td class="py-4 px-4 max-w-xs">
+                <span class="text-xs font-bold text-slate-800">${escapeHtml(lead.selectedPlan || '—')}</span>
+              </td>
+              <td class="py-4 px-4 whitespace-nowrap">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold border ${badgeClass}">
+                  ${escapeHtml(formattedAmt)}
+                </span>
+              </td>
+              <td class="py-4 px-4 text-xs">
+                <div class="font-mono font-bold text-slate-800">${escapeHtml(lead.upiTransactionId || '—')}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(lead.paymentStatus || '')}</div>
+              </td>
+              <td class="py-4 px-4 max-w-sm text-xs text-slate-700 space-y-1">
+                <div><strong class="text-slate-900">Occupation:</strong> ${escapeHtml(lead.occupation || '—')}</div>
+                <div><strong class="text-slate-900">Kids:</strong> ${escapeHtml(kidsDisplay)}</div>
+                <div><strong class="text-slate-900">Biggest Struggle(s):</strong> ${escapeHtml(strugglesDisplay)}</div>
+              </td>
+              <td class="py-4 px-4 whitespace-nowrap">
+                ${cleanPhone ? `<a href="https://wa.me/${cleanPhone}?text=${waReplyText}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-xs shadow-xs transition">WhatsApp</a>` : '—'}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
     };
 
     window.exportLeadsCsv = function () {
@@ -369,21 +740,16 @@
         'Payment Status',
         'UPI Reference',
         'Biggest Struggles',
-        'Other Struggle Detail',
-        'Source Page'
+        'Other Struggle Detail'
       ];
 
       const csvRows = [headers.join(',')];
       allLeads.forEach((lead) => {
+        const uid = computeUserUniqueId(lead);
         const amt = Number(lead.amountPaid) || 0;
-        const strugglesStr = Array.isArray(lead.biggestStruggles) ? lead.biggestStruggles.join('; ') : (lead.problem || '');
-        const parts = String(lead.fullName || '').trim().replace(/[^a-zA-Z\s]/g, '').split(/\s+/).filter(Boolean);
-        const f3 = (parts[0] || '').toUpperCase().padEnd(3, 'X').slice(0, 3);
-        const l3 = (parts.length > 1 ? parts[parts.length - 1] : '').toUpperCase().padEnd(3, 'X').slice(0, 3);
-        const d = lead.createdAtMs ? new Date(lead.createdAtMs) : new Date();
-        const fallbackId = `${f3}${l3}${String(d.getDate()).padStart(2, '0')}${String(d.getMonth() + 1).padStart(2, '0')}${d.getFullYear()}`;
+        const strugglesCsv = Array.isArray(lead.biggestStruggles) ? lead.biggestStruggles.join('; ') : (lead.problem || '');
         const values = [
-          lead.userUniqueId || fallbackId,
+          uid,
           formatTimestamp(lead),
           lead.fullName || '',
           lead.email || '',
@@ -401,9 +767,8 @@
           lead.amountFormatted || `₹${amt}`,
           lead.paymentStatus || '',
           lead.upiTransactionId || '',
-          strugglesStr,
-          lead.otherStruggleDetail || '',
-          lead.sourcePage || ''
+          strugglesCsv,
+          lead.otherStruggleDetail || ''
         ].map((v) => `"${String(v).replace(/"/g, '""')}"`);
         csvRows.push(values.join(','));
       });
@@ -416,6 +781,225 @@
       a.click();
       URL.revokeObjectURL(url);
     };
+
+    window.switchAdminTab = function (tabName) {
+      const leadsView = document.getElementById('tab-content-leads');
+      const videosView = document.getElementById('tab-content-videos');
+      const tabLeadsBtn = document.getElementById('nav-tab-leads');
+      const tabVideosBtn = document.getElementById('nav-tab-videos');
+      const exportBtn = document.getElementById('export-csv-btn');
+
+      if (tabName === 'videos') {
+        leadsView?.classList.add('hidden');
+        videosView?.classList.remove('hidden');
+        exportBtn?.classList.add('hidden');
+        if (tabVideosBtn) {
+          tabVideosBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-white text-emerald-950 shadow-xs transition cursor-pointer whitespace-nowrap';
+        }
+        if (tabLeadsBtn) {
+          tabLeadsBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold text-emerald-100 hover:bg-emerald-800 transition cursor-pointer whitespace-nowrap';
+        }
+      } else {
+        videosView?.classList.add('hidden');
+        leadsView?.classList.remove('hidden');
+        exportBtn?.classList.remove('hidden');
+        if (tabLeadsBtn) {
+          tabLeadsBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-white text-emerald-950 shadow-xs transition cursor-pointer whitespace-nowrap';
+        }
+        if (tabVideosBtn) {
+          tabVideosBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold text-emerald-100 hover:bg-emerald-800 transition cursor-pointer whitespace-nowrap';
+        }
+      }
+    };
+
+    window.toggleTestimonialFields = function () {
+      const sectionVal = document.getElementById('video-section')?.value;
+      const summaryWrap = document.getElementById('testimonial-summary-wrap');
+      if (!summaryWrap) return;
+      if (sectionVal === 'testimonial') {
+        summaryWrap.classList.remove('hidden');
+      } else {
+        summaryWrap.classList.add('hidden');
+      }
+    };
+
+    function showVideoFeedback(msg, isError = false) {
+      const el = document.getElementById('video-feedback-msg');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = isError
+        ? 'text-xs font-semibold p-3 rounded-xl bg-red-50 border border-red-200 text-red-700'
+        : 'text-xs font-semibold p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800';
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 4000);
+    }
+
+    function renderAdminVideosList() {
+      const journeyListEl = document.getElementById('admin-journey-videos-list');
+      const testListEl = document.getElementById('admin-testimonial-videos-list');
+      const journeyCountEl = document.getElementById('journey-videos-count');
+      const testCountEl = document.getElementById('testimonial-videos-count');
+
+      const journeyVideos = allVideos.filter(v => v.section === 'journey');
+      const testVideos = allVideos.filter(v => v.section === 'testimonial');
+
+      if (journeyCountEl) journeyCountEl.textContent = `${journeyVideos.length} video${journeyVideos.length === 1 ? '' : 's'}`;
+      if (testCountEl) testCountEl.textContent = `${testVideos.length} video${testVideos.length === 1 ? '' : 's'}`;
+
+      const renderCard = (v) => `
+        <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="min-w-0 space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-emerald-900 text-white">#${escapeHtml(v.order || 1)}</span>
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-200 text-slate-700">${escapeHtml(v.platform || 'video')}</span>
+              <h4 class="font-bold text-sm text-slate-900 truncate">${escapeHtml(v.title || '')}</h4>
+            </div>
+            <p class="text-xs text-slate-600 truncate">${escapeHtml(v.subtitle || '')}</p>
+            <a href="${escapeHtml(v.cleanUrl || v.url || '#')}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-emerald-700 font-semibold hover:underline break-all block">
+              ${escapeHtml(v.cleanUrl || v.url || '')}
+            </a>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="editLiveVideo('${escapeHtml(v.id)}')" class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-900 font-bold text-xs border border-slate-300 cursor-pointer">
+              Edit
+            </button>
+            <button type="button" onclick="deleteLiveVideo('${escapeHtml(v.id)}')" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs border border-red-200 cursor-pointer">
+              Delete
+            </button>
+          </div>
+        </div>
+      `;
+
+      if (journeyListEl) {
+        journeyListEl.innerHTML = journeyVideos.length
+          ? journeyVideos.map(renderCard).join('')
+          : '<p class="text-xs text-slate-500 py-4 text-center">No custom Journey videos published yet (landing page is showing built-in starter videos). Click "Load Starter Videos into Editor" above to customize them.</p>';
+      }
+
+      if (testListEl) {
+        testListEl.innerHTML = testVideos.length
+          ? testVideos.map(renderCard).join('')
+          : '<p class="text-xs text-slate-500 py-4 text-center">No custom Testimonial videos published yet (landing page is showing built-in starter testimonials).</p>';
+      }
+    }
+
+    window.editLiveVideo = function (docId) {
+      const target = allVideos.find(v => v.id === docId);
+      if (!target) return;
+      document.getElementById('edit-video-doc-id').value = target.id;
+      document.getElementById('video-section').value = target.section || 'journey';
+      window.toggleTestimonialFields();
+      document.getElementById('video-url').value = target.cleanUrl || target.url || '';
+      document.getElementById('video-title').value = target.title || '';
+      document.getElementById('video-subtitle').value = target.subtitle || '';
+      document.getElementById('video-order').value = target.order || 1;
+      document.getElementById('video-summary').value = target.summary || '';
+      document.getElementById('video-form-heading').textContent = 'Edit Live Video';
+      document.getElementById('save-video-btn').textContent = 'Update Live Video';
+      document.getElementById('cancel-edit-video-btn').classList.remove('hidden');
+      document.getElementById('tab-content-videos').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    window.resetVideoForm = function () {
+      document.getElementById('video-manager-form')?.reset();
+      document.getElementById('edit-video-doc-id').value = '';
+      document.getElementById('video-form-heading').textContent = 'Add New Video to Live Landing Page';
+      document.getElementById('save-video-btn').textContent = 'Save & Publish to Live Page';
+      document.getElementById('cancel-edit-video-btn').classList.add('hidden');
+      window.toggleTestimonialFields();
+    };
+
+    window.deleteLiveVideo = async function (docId) {
+      try {
+        await deleteDoc(doc(db, 'site_media_videos', docId));
+        showVideoFeedback('Video removed from live landing page.');
+      } catch (err) {
+        console.error('Delete video error:', err);
+        showVideoFeedback('Could not delete video. Check Firestore rules for site_media_videos.', true);
+      }
+    };
+
+    window.seedDefaultVideosToFirestore = async function () {
+      const starterVideos = [
+        { section: 'journey', order: 1, url: 'https://www.instagram.com/reel/DU_NHkqAS7T/', title: 'Holistic Wellness & Mindset', subtitle: 'Daily coaching moment with Pramila', summary: '' },
+        { section: 'journey', order: 2, url: 'https://www.instagram.com/reel/DW51cFCkZ55/', title: 'Daily Yoga & Core Flow', subtitle: 'Live Zoom practice highlight', summary: '' },
+        { section: 'journey', order: 3, url: 'https://www.instagram.com/reel/DTsFi_PkWfo/', title: "Women's Strength & Balance", subtitle: 'Sustainable fitness for women 30–50', summary: '' },
+        { section: 'journey', order: 4, url: 'https://www.instagram.com/reel/DR_pa2NkUmn/', title: 'Hormone & PCOD Support', subtitle: 'Gentle movement & lifestyle habits', summary: '' },
+        { section: 'testimonial', order: 1, url: 'https://www.instagram.com/reel/DTf-jZwgRvB/', title: 'Verified Member Reel', subtitle: 'Transformation & Confidence • Instagram', summary: '"Video Summary: Joining Pramila ma\'am\'s live Zoom sessions helped me overcome hesitation, lose stubborn weight, and feel confident again."' },
+        { section: 'testimonial', order: 2, url: 'https://www.instagram.com/p/Df7HeM6x_Wo/', title: 'Verified Member Story', subtitle: 'Fat Loss & Daily Energy • Instagram', summary: '"Video Summary: Joining Pramila ma\'am\'s live Zoom sessions helped me lose stubborn weight, build daily stamina, and feel energetic throughout the day."' },
+        { section: 'testimonial', order: 3, url: 'https://www.instagram.com/p/DJ6C-CtRVvd/', title: 'Verified Member Story', subtitle: 'Hormone Balance & Flexibility • Instagram', summary: '"Video Summary: Even with a busy family schedule, flexible 5 AM–9 PM Zoom batches and WhatsApp support made consistency effortless."' },
+        { section: 'testimonial', order: 4, url: 'https://www.instagram.com/p/DYrT3GuRV-o/', title: 'Verified Member Story', subtitle: 'Inch Loss & Stress Relief • Instagram', summary: '"Video Summary: After trying multiple diets without lasting results, Pramila ma\'am\'s 1-on-1 coaching helped me shed inches and sleep peacefully."' }
+      ];
+
+      try {
+        for (const item of starterVideos) {
+          const parsed = parseVideoUrl(item.url);
+          await addDoc(collection(db, 'site_media_videos'), {
+            ...item,
+            ...parsed,
+            updatedAtMs: Date.now(),
+            updatedAt: serverTimestamp()
+          });
+        }
+        showVideoFeedback('Starter videos loaded! You can now edit, reorder, or delete any of them.');
+      } catch (err) {
+        console.error('Seed error:', err);
+        showVideoFeedback('Could not load starter videos. Ensure Firestore rules allow write access to site_media_videos.', true);
+      }
+    };
+
+    const videoForm = document.getElementById('video-manager-form');
+    if (videoForm) {
+      videoForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const saveBtn = document.getElementById('save-video-btn');
+        const originalText = saveBtn.textContent;
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Publishing...';
+
+        try {
+          const editId = document.getElementById('edit-video-doc-id').value.trim();
+          const section = document.getElementById('video-section').value;
+          const rawUrl = document.getElementById('video-url').value.trim();
+          const title = document.getElementById('video-title').value.trim();
+          const subtitle = document.getElementById('video-subtitle').value.trim();
+          const order = Number(document.getElementById('video-order').value) || 1;
+          const summary = document.getElementById('video-summary').value.trim();
+          const parsed = parseVideoUrl(rawUrl);
+
+          const payload = {
+            section,
+            url: rawUrl,
+            cleanUrl: parsed.cleanUrl,
+            embedUrl: parsed.embedUrl,
+            thumbnailUrl: parsed.thumbnailUrl,
+            platform: parsed.platform,
+            videoId: parsed.videoId,
+            title,
+            subtitle,
+            order,
+            summary,
+            updatedAtMs: Date.now(),
+            updatedAt: serverTimestamp()
+          };
+
+          if (editId) {
+            await updateDoc(doc(db, 'site_media_videos', editId), payload);
+            showVideoFeedback('Live video updated on your landing page!');
+          } else {
+            await addDoc(collection(db, 'site_media_videos'), payload);
+            showVideoFeedback('New video published live to your landing page!');
+          }
+          window.resetVideoForm();
+        } catch (err) {
+          console.error('Save video error:', err);
+          showVideoFeedback('Error publishing video. Please check Firestore security rules for site_media_videos.', true);
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.textContent = originalText;
+        }
+      });
+    }
 
     // Passcode Gate Handling
     const loginForm = document.getElementById('admin-login-form');
@@ -439,6 +1023,7 @@
     window.lockDashboard = function () {
       sessionStorage.removeItem('pj_admin_unlocked');
       if (unsubscribeSnapshot) unsubscribeSnapshot();
+      if (unsubscribeVideosSnapshot) unsubscribeVideosSnapshot();
       document.getElementById('admin-dashboard')?.classList.add('hidden');
       document.getElementById('admin-lock-screen')?.classList.remove('hidden');
       document.getElementById('admin-passcode').value = '';
