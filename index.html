@@ -6,13 +6,16 @@
   <title>Pramila Joshi | Instant Trial & Holistic Women's Wellness Enrollment</title>
   <meta name="description" content="Start your ₹499 1-week trial or holistic wellness journey with Pramila Joshi. Live Zoom yoga & fitness (5 AM–9 PM), WhatsApp coaching, and personalized nutrition for women aged 30–50." />
 
+  <script>
+    window.dataLayer = window.dataLayer || [];
+  </script>
   <!-- Google Tag Manager -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KK962BJ3"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
+  <!-- End Google Tag Manager -->
 
   <!-- Google Fonts: Lora, Plus Jakarta Sans & Caveat (Handwritten Accent) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -175,14 +178,14 @@
             No boring gyms, no starving diets, and no complicated rules. Join live Zoom workouts anytime between <strong>5:00 AM and 9:00 PM</strong> with daily <strong>WhatsApp coaching</strong> and simple home food.
           </p>
 
-          <!-- Full Pramila Portrait Card (Uncropped Full Image) -->
+          <!-- Full Pramila Portrait Card (Studio Wellness Portrait Cropped & Centered) -->
           <div class="bg-white rounded-3xl p-3.5 sm:p-4 shadow-gentle border border-cream-200">
             <div class="relative rounded-2xl overflow-hidden bg-gradient-to-b from-forest-50 via-white to-forest-100/60 border border-cream-200/80">
               <img
-                src="./Serene White Yoga Namaste Pose_2.png"
+                src="./Confident Yoga Studio Wellness Portrait.png"
                 onerror="this.onerror=null;this.src='./Serene White Yoga Namaste Pose.png';"
                 alt="Pramila Joshi — Fitness Life Coach & Relationship Coach"
-                class="w-full h-auto max-h-[540px] object-contain mx-auto block"
+                class="w-full h-80 sm:h-[400px] object-cover object-[center_12%] mx-auto block"
               />
               <div class="p-3 sm:p-3.5 bg-white/95 backdrop-blur-md border-t border-cream-200">
                 <p class="font-serif font-bold text-forest-950 text-sm sm:text-base">Pramila Joshi</p>
@@ -2516,16 +2519,31 @@
     const intakeForm = document.getElementById('wellness-intake-form');
     const upiConfirmForm = document.getElementById('upi-confirm-form');
 
+    function pushLeadOnce({ offerTier, leadValue = 0, leadId = '', userUniqueId = '', paymentMethod = '', city = '' }) {
+      // Prevent duplicate pushes for the same submission
+      if (window.__creativenixLeadPushed) return;
+      window.__creativenixLeadPushed = true;
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'landing_lead_submitted',
+        offer_tier: offerTier,
+        lead_value: Number(leadValue) || 0,
+        currency: 'INR',
+        lead_id: leadId,
+        user_unique_id: userUniqueId,
+        payment_method: paymentMethod,
+        city: city
+      });
+    }
+
     async function saveLeadToFirebase(payload) {
-      try {
-        await addDoc(collection(db, "wellness_leads"), {
-          ...payload,
-          createdAtMs: Date.now(),
-          createdAt: serverTimestamp()
-        });
-      } catch (err) {
-        console.error("Firestore save error:", err);
-      }
+      const docRef = await addDoc(collection(db, "wellness_leads"), {
+        ...payload,
+        createdAtMs: Date.now(),
+        createdAt: serverTimestamp()
+      });
+      return docRef;
     }
 
     function generateUserUniqueId(fullName) {
@@ -2534,26 +2552,22 @@
         .replace(/[^a-zA-Z\s]/g, '')
         .split(/\s+/)
         .filter(Boolean);
-
       const firstNameRaw = cleanedParts[0] || '';
       const lastNameRaw = cleanedParts.length > 1 ? cleanedParts[cleanedParts.length - 1] : '';
-
       const firstThree = firstNameRaw.toUpperCase().padEnd(3, 'X').slice(0, 3);
       const lastThree = lastNameRaw.toUpperCase().padEnd(3, 'X').slice(0, 3);
-
       const now = new Date();
       const dd = String(now.getDate()).padStart(2, '0');
       const mm = String(now.getMonth() + 1).padStart(2, '0');
       const yyyy = String(now.getFullYear());
-
       return `${firstThree}${lastThree}${dd}${mm}${yyyy}`;
     }
 
-    function showConfirmationCard(name, plan, waUrl, uniqueId) {
+    function showConfirmationCard(name, plan, waUrl, userUniqueId = '') {
       document.getElementById('confirm-name').textContent = name || 'Friend';
-      const idEl = document.getElementById('confirm-unique-id');
-      if (idEl) idEl.textContent = uniqueId || '—';
       document.getElementById('confirm-plan').textContent = plan;
+      const uidEl = document.getElementById('confirm-unique-id');
+      if (uidEl) uidEl.textContent = userUniqueId || '—';
       const waBtn = document.getElementById('success-whatsapp-btn');
       if (waBtn && waUrl) {
         waBtn.href = waUrl;
@@ -2567,6 +2581,8 @@
       intakeForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!window.validateIntakeForm()) return;
+
+        window.__creativenixLeadPushed = false;
 
         const planSelect = document.getElementById('selected-plan');
         const selectedOption = planSelect.options[planSelect.selectedIndex];
@@ -2588,13 +2604,16 @@
         const numKids = document.getElementById('num-kids').value;
         const youngestKidAge = numKids === '0' ? 'N/A' : document.getElementById('youngest-kid-age').value.trim();
 
-        const otherDetailRaw = document.getElementById('other-struggle-text').value.trim();
         const selectedStruggles = Array.from(document.querySelectorAll('input[name="struggle"]:checked')).map(cb => {
           if (cb.value === 'Other') {
-            return otherDetailRaw ? `Other (${otherDetailRaw})` : 'Other';
+            const detail = document.getElementById('other-struggle-text').value.trim();
+            return detail ? `Other (${detail})` : 'Other';
           }
           return cb.value;
         });
+        const otherStruggleDetail = selectedStruggles.includes('Other') || selectedStruggles.some(s => s.startsWith('Other ('))
+          ? (document.getElementById('other-struggle-text')?.value.trim() || '')
+          : '';
         const problemSummary = selectedStruggles.join(', ');
 
         pendingLeadData = {
@@ -2614,35 +2633,54 @@
           maritalStatus,
           numKids,
           youngestKidAge,
-          kidsAge: youngestKidAge,
           kidsInfo: numKids === '0' ? '0 kids' : `${numKids} kid(s), youngest age: ${youngestKidAge}`,
           biggestStruggles: selectedStruggles,
-          otherStruggleDetail: otherDetailRaw,
+          otherStruggleDetail,
           problem: problemSummary,
           upiIdPaidTo: amountNum > 0 ? '9821004542@ptyes' : 'N/A',
-          sourcePage: 'Pramila Joshi | Instant Trial & Wellness Enrollment Variant'
+          sourcePage: 'Above-the-Fold Instant Enrollment Variant'
         };
 
         if (amountNum === 0) {
+          const submitBtn = document.getElementById('submit-intake-btn');
           const btnText = document.getElementById('submit-btn-text');
+          if (submitBtn) submitBtn.disabled = true;
           btnText.textContent = 'Saving Your Assessment...';
-          await saveLeadToFirebase({
-            ...pendingLeadData,
-            paymentMethod: 'Free Assessment',
-            paymentStatus: 'Free Assessment Requested',
-            upiTransactionId: 'N/A'
-          });
-          const waFreeMsg = encodeURIComponent(
-            `Hi Pramila! I just submitted my Free Wellness Assessment.\n\n` +
-            `*Member ID:* ${userUniqueId}\n` +
-            `*Name:* ${fullName}\n` +
-            `*Phone:* ${fullPhone}\n` +
-            `*City:* ${city}\n` +
-            `*Struggles:* ${problemSummary}`
-          );
-          const waFreeUrl = `https://wa.me/${COACH_WHATSAPP_NUMBER}?text=${waFreeMsg}`;
-          btnText.textContent = 'Submit Free Wellness Assessment';
-          showConfirmationCard(fullName, planLabel, waFreeUrl, userUniqueId);
+          try {
+            const freePayload = {
+              ...pendingLeadData,
+              paymentMethod: 'Free Assessment',
+              paymentStatus: 'Free Assessment Requested',
+              upiTransactionId: 'N/A'
+            };
+            const savedDocRef = await saveLeadToFirebase(freePayload);
+
+            pushLeadOnce({
+              offerTier: freePayload.selectedPlan,
+              leadValue: 0,
+              leadId: savedDocRef && savedDocRef.id ? savedDocRef.id : '',
+              userUniqueId: freePayload.userUniqueId,
+              paymentMethod: 'Free Assessment',
+              city: freePayload.city
+            });
+
+            const waFreeMsg = encodeURIComponent(
+              `Hi Pramila! I just submitted my Free Wellness Assessment.\n\n` +
+              `*Member ID:* ${userUniqueId}\n` +
+              `*Name:* ${fullName}\n` +
+              `*Phone:* ${fullPhone}\n` +
+              `*City:* ${city}\n` +
+              `*Struggles:* ${problemSummary}`
+            );
+            const waFreeUrl = `https://wa.me/${COACH_WHATSAPP_NUMBER}?text=${waFreeMsg}`;
+            showConfirmationCard(fullName, planLabel, waFreeUrl, userUniqueId);
+          } catch (err) {
+            console.error('Free assessment save failed:', err);
+            window.__creativenixLeadPushed = false;
+          } finally {
+            if (submitBtn) submitBtn.disabled = false;
+            btnText.textContent = 'Submit Free Wellness Assessment';
+          }
         } else {
           window.openUpiModal(planLabel, amountNum);
         }
@@ -2661,37 +2699,52 @@
         const utrInput = document.getElementById('upi-utr').value.trim();
         const paymentRef = utrInput || 'Screenshot via WhatsApp';
 
-        await saveLeadToFirebase({
-          ...pendingLeadData,
-          paymentMethod: 'UPI + WhatsApp Receipt',
-          paymentStatus: utrInput ? 'Paid (UTR Submitted + WhatsApp)' : 'Submitted (Awaiting Screenshot Verification)',
-          upiTransactionId: paymentRef
-        });
+        try {
+          const paidPayload = {
+            ...pendingLeadData,
+            paymentMethod: 'UPI + WhatsApp Receipt',
+            paymentStatus: utrInput ? 'Paid (UTR Submitted + WhatsApp)' : 'Submitted (Awaiting Screenshot Verification)',
+            upiTransactionId: paymentRef
+          };
+          const savedDocRef = await saveLeadToFirebase(paidPayload);
 
-        const waMessage = encodeURIComponent(
-          `Hi Pramila! I have just paid *${pendingLeadData.amountFormatted}* via UPI for *${pendingLeadData.selectedPlan}*.\n\n` +
-          `*Member ID:* ${pendingLeadData.userUniqueId}\n` +
-          `*Name:* ${pendingLeadData.fullName}\n` +
-          `*Phone:* ${pendingLeadData.phone}\n` +
-          `*City:* ${pendingLeadData.city}\n` +
-          `*Struggles:* ${pendingLeadData.problem}\n` +
-          `*UPI Ref:* ${paymentRef}\n\n` +
-          `Attaching my payment screenshot below 👇`
-        );
-        const waUrl = `https://wa.me/${COACH_WHATSAPP_NUMBER}?text=${waMessage}`;
+          pushLeadOnce({
+            offerTier: paidPayload.selectedPlan,
+            leadValue: paidPayload.amountPaid,
+            leadId: savedDocRef && savedDocRef.id ? savedDocRef.id : '',
+            userUniqueId: paidPayload.userUniqueId,
+            paymentMethod: 'UPI + WhatsApp Receipt',
+            city: paidPayload.city
+          });
 
-        window.closeUpiModal();
-        showConfirmationCard(
-          pendingLeadData.fullName,
-          `${pendingLeadData.selectedPlan} (${pendingLeadData.amountFormatted})`,
-          waUrl,
-          pendingLeadData.userUniqueId
-        );
+          const waMessage = encodeURIComponent(
+            `Hi Pramila! I have just paid *${pendingLeadData.amountFormatted}* via UPI for *${pendingLeadData.selectedPlan}*.\n\n` +
+            `*Member ID:* ${pendingLeadData.userUniqueId}\n` +
+            `*Name:* ${pendingLeadData.fullName}\n` +
+            `*Phone:* ${pendingLeadData.phone}\n` +
+            `*City:* ${pendingLeadData.city}\n` +
+            `*Struggles:* ${pendingLeadData.problem}\n` +
+            `*UPI Ref:* ${paymentRef}\n\n` +
+            `Attaching my payment screenshot below 👇`
+          );
+          const waUrl = `https://wa.me/${COACH_WHATSAPP_NUMBER}?text=${waMessage}`;
 
-        finalBtn.disabled = false;
-        finalBtn.textContent = 'I Have Paid — Send Screenshot on WhatsApp →';
+          window.closeUpiModal();
+          showConfirmationCard(
+            pendingLeadData.fullName,
+            `${pendingLeadData.selectedPlan} (${pendingLeadData.amountFormatted})`,
+            waUrl,
+            pendingLeadData.userUniqueId
+          );
 
-        window.open(waUrl, '_blank', 'noopener,noreferrer');
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+        } catch (err) {
+          console.error('Paid lead save failed:', err);
+          window.__creativenixLeadPushed = false;
+        } finally {
+          finalBtn.disabled = false;
+          finalBtn.textContent = 'I Have Paid — Send Screenshot on WhatsApp →';
+        }
       });
     }
   </script>
