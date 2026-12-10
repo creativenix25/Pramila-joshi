@@ -70,10 +70,10 @@
                     </div>
                 </div>
                 <nav class="hidden md:flex items-center space-x-6 lg:space-x-8 text-sm font-medium text-emerald-800">
-                    <a href="#services" class="hover:text-emerald-600 transition">Offers</a>
-                    <a href="#about" class="hover:text-emerald-600 transition">Meet Coach</a>
                     <a href="#pramila-journey" class="hover:text-emerald-600 transition">Pramila's Journey</a>
+                    <a href="#about" class="hover:text-emerald-600 transition">Meet Coach</a>
                     <a href="#transformations" class="hover:text-emerald-600 transition">Success Stories</a>
+                    <a href="#services" class="hover:text-emerald-600 transition">Offers</a>
                     <a href="#apply" onclick="selectPlanAndScroll('1-Week Trial (₹499)', 499)" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl shadow-md shadow-emerald-600/20 transition transform hover:-translate-y-0.5">Book ₹499 Trial</a>
                 </nav>
                 <div class="md:hidden flex-shrink-0">
@@ -83,7 +83,7 @@
         </header>
     </div>
 
-    <!-- Hero Section -->
+    <!-- 1. Hero Section -->
     <section class="relative overflow-hidden pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24 bg-gradient-to-b from-emerald-50/70 to-sage-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
@@ -160,92 +160,357 @@
         </div>
     </section>
 
-    <!-- Offers & Pricing Section -->
-    <section id="services" class="py-16 sm:py-20 bg-white">
+    <!-- 2. Pramila's Journey: 11 Instagram Reels Carousel + 3-Column Photo Gallery -->
+    <section id="pramila-journey" class="py-16 sm:py-20 bg-white border-t border-emerald-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3 sm:space-y-4">
-                <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Low-Barrier Starter Offers</span>
-                <h2 class="text-2xl sm:text-4xl font-extrabold text-emerald-950">Start Small, Feel the Difference</h2>
-                <p class="text-sm sm:text-base text-emerald-800/80">Begin with a <strong class="text-emerald-900">₹499 1-Week Trial</strong> or grab our <strong class="text-emerald-900">Pay Right Now ₹2,000</strong> monthly discount.</p>
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-10 sm:mb-12">
+                <div class="space-y-2.5 sm:space-y-3 text-center md:text-left">
+                    <span class="bg-amber-100 text-amber-900 text-xs font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider">Instagram Reels &amp; Community Moments</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-emerald-950">Pramila's Journey</h2>
+                    <p class="text-sm sm:text-base text-emerald-800/80 max-w-2xl">Explore Pramila Joshi's fitness flows, mindset coaching moments, and inspiring community reels across Instagram.</p>
+                </div>
+
+                <!-- Carousel Navigation Controls -->
+                <div class="flex items-center justify-center md:justify-end gap-3 shrink-0">
+                    <button type="button" onclick="scrollJourneyCarousel(-1)" aria-label="Previous Pramila's Journey videos" class="w-11 h-11 rounded-full bg-sage-50 hover:bg-emerald-600 text-emerald-900 hover:text-white border border-emerald-200 shadow-sm flex items-center justify-center transition cursor-pointer">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button type="button" onclick="scrollJourneyCarousel(1)" aria-label="Next Pramila's Journey videos" class="w-11 h-11 rounded-full bg-sage-50 hover:bg-emerald-600 text-emerald-900 hover:text-white border border-emerald-200 shadow-sm flex items-center justify-center transition cursor-pointer">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
-                <!-- Plan 1: 1-Week Trial -->
-                <div onclick="highlightPriceCard(this)" class="price-card group bg-sage-50 rounded-3xl p-6 sm:p-8 shadow-lg border-2 border-emerald-200 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:border-emerald-600 hover:bg-white hover:ring-4 hover:ring-emerald-500/15 cursor-pointer relative">
-                    <div class="absolute -top-3 right-6 bg-emerald-600 group-hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1 rounded-full shadow transition-colors">Best For Beginners</div>
+
+            <!-- Horizontal Snap Carousel Track (11 Instagram Reels) -->
+            <div id="journeyCarousel" class="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+
+                <!-- 1. https://www.instagram.com/reel/DU_NHkqAS7T/ -->
+                <div class="journey-slide snap-start shrink-0 w-[88%] sm:w-[47%] lg:w-[31.5%] bg-sage-50 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
                     <div>
-                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 group-hover:bg-emerald-600 group-hover:text-white text-emerald-700 flex items-center justify-center text-xl mb-6 transition-colors duration-300">
-                            <i class="fa-solid fa-seedling"></i>
+                        <div class="relative aspect-[9/13] sm:aspect-[9/14] bg-emerald-950 overflow-hidden">
+                            <iframe src="https://www.instagram.com/reel/DU_NHkqAS7T/embed" title="Pramila Journey Reel 1" class="w-full h-full border-0" loading="lazy"></iframe>
+                            <span class="absolute top-3 left-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow flex items-center gap-1.5">
+                                <i class="fa-brands fa-instagram"></i><span>Instagram Reel</span>
+                            </span>
                         </div>
-                        <h3 class="text-xl font-bold text-emerald-950 mb-1">1-Week Coaching Trial</h3>
-                        <p class="text-3xl font-extrabold text-emerald-600 mb-2">₹499 <span class="text-xs font-semibold text-emerald-700 block sm:inline">(Adjusted when you upgrade)</span></p>
-                        <p class="text-emerald-800/80 text-sm mb-6">Experience 1-on-1 personal guidance and live group yoga before committing to a full plan.</p>
-                        <ul class="space-y-3 text-xs text-emerald-900 font-medium mb-8">
-                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>One 30-Min 1-on-1 Personal Class</span></li>
-                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>5 Days/Week Live Yoga Classes</span></li>
-                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>₹499 Adjusted If Your Plan Exceeds</span></li>
-                        </ul>
+                        <div class="p-4 sm:p-5 bg-white">
+                            <h3 class="font-bold text-emerald-950 text-base">Holistic Movement &amp; Strength</h3>
+                            <p class="text-xs text-emerald-800/80 mt-1">Guided daily routines empowering women aged 30–50 to feel strong and energized.</p>
+                        </div>
                     </div>
-                    <a href="#apply" onclick="event.stopPropagation(); highlightPriceCard(this.closest('.price-card')); selectPlanAndScroll('1-Week Trial (₹499)', 499)" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl text-center text-sm transition shadow">
-                        Select ₹499 Trial
-                    </a>
+                    <div class="px-4 sm:px-5 py-3.5 bg-sage-50 border-t border-emerald-100 flex items-center justify-between">
+                        <span class="text-[11px] font-semibold text-emerald-700">Journey Clip #1</span>
+                        <a href="https://www.instagram.com/reel/DU_NHkqAS7T/?evlk=MXVvZ2pud2dlb2Zqcg%3D%3D" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-600 hover:text-pink-700">
+                            <span>Open on Instagram</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
                 </div>
 
-                <!-- Plan 2: Pay Right Now Offer -->
-                <div id="pay-right-now-card" onclick="highlightPriceCard(this)" class="price-card group bg-gradient-to-b from-amber-50 to-white rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-amber-400 flex flex-col justify-between relative transform lg:-translate-y-2 transition-all duration-300 hover:-translate-y-3 hover:shadow-amber-500/25 hover:border-amber-500 hover:ring-4 hover:ring-amber-400/25 cursor-pointer">
-                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-amber-400 group-hover:bg-amber-500 text-emerald-950 text-xs font-extrabold px-4 py-1 rounded-full shadow uppercase tracking-wider whitespace-nowrap transition-colors">
-                        ⚡ Pay Right Now Offer
-                    </div>
+                <!-- 2. https://www.instagram.com/reel/DW51cFCkZ55/ -->
+                <div class="journey-slide snap-start shrink-0 w-[88%] sm:w-[47%] lg:w-[31.5%] bg-sage-50 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
                     <div>
-                        <div class="w-12 h-12 rounded-2xl bg-amber-100 group-hover:bg-amber-400 group-hover:text-emerald-950 text-amber-700 flex items-center justify-center text-xl mb-6 transition-colors duration-300">
-                            <i class="fa-solid fa-bolt"></i>
+                        <div class="relative aspect-[9/13] sm:aspect-[9/14] bg-emerald-950 overflow-hidden">
+                            <iframe src="https://www.instagram.com/reel/DW51cFCkZ55/embed" title="Pramila Journey Reel 2" class="w-full h-full border-0" loading="lazy"></iframe>
+                            <span class="absolute top-3 left-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow flex items-center gap-1.5">
+                                <i class="fa-brands fa-instagram"></i><span>Instagram Reel</span>
+                            </span>
                         </div>
-                        <h3 class="text-xl font-extrabold text-emerald-950 mb-1">1-Month Wellness Plan</h3>
-                        <div class="bg-amber-100/80 group-hover:bg-amber-100 border border-amber-300 rounded-2xl p-3 my-3 transition-colors">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-900 block">Pay Right Now Price</span>
-                            <p class="text-3xl font-extrabold text-emerald-900">₹2,000 <span class="text-sm line-through text-gray-500 font-medium">₹3,000/mo</span></p>
+                        <div class="p-4 sm:p-5 bg-white">
+                            <h3 class="font-bold text-emerald-950 text-base">Consistency &amp; Daily Habits</h3>
+                            <p class="text-xs text-emerald-800/80 mt-1">Simple, sustainable fitness practices designed for busy moms and working women.</p>
                         </div>
-                        <p class="text-emerald-800/90 text-sm mb-6">Pay right now and save ₹1,000 instantly on your first full month of guided transformation.</p>
-                        <ul class="space-y-3 text-xs text-emerald-900 font-semibold mb-8">
-                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>20 Live Yoga & Fitness Classes (Mon–Fri)</span></li>
-                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Personalized Nutrition & Habit Guidance</span></li>
-                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Weight, Stress & PCOD/PCOS Support</span></li>
-                        </ul>
                     </div>
-                    <a href="#apply" onclick="event.stopPropagation(); highlightPriceCard(this.closest('.price-card')); selectPlanAndScroll('1-Month Pay Right Now Offer (₹2,000)', 2000)" class="w-full bg-amber-400 hover:bg-amber-500 text-emerald-950 font-extrabold py-4 rounded-xl text-center text-sm transition shadow-lg">
-                        Pay ₹2,000 Right Now
-                    </a>
+                    <div class="px-4 sm:px-5 py-3.5 bg-sage-50 border-t border-emerald-100 flex items-center justify-between">
+                        <span class="text-[11px] font-semibold text-emerald-700">Journey Clip #2</span>
+                        <a href="https://www.instagram.com/reel/DW51cFCkZ55/?cnvx=MWIydmF2ODBsMm9jeA%3D%3D" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-600 hover:text-pink-700">
+                            <span>Open on Instagram</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
                 </div>
 
-                <!-- Plan 3: December Special Offer -->
-                <div onclick="highlightPriceCard(this)" class="price-card group md:col-span-2 lg:col-span-1 bg-sage-50 rounded-3xl p-6 sm:p-8 shadow-lg border-2 border-emerald-200 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:border-emerald-600 hover:bg-white hover:ring-4 hover:ring-emerald-500/15 cursor-pointer relative">
-                    <div class="absolute -top-3 right-6 bg-emerald-900 group-hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1 rounded-full shadow transition-colors">Valid Till December</div>
+                <!-- 3. https://www.instagram.com/reel/DTsFi_PkWfo/ -->
+                <div class="journey-slide snap-start shrink-0 w-[88%] sm:w-[47%] lg:w-[31.5%] bg-sage-50 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
                     <div>
-                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 group-hover:bg-emerald-600 group-hover:text-white text-emerald-700 flex items-center justify-center text-xl mb-6 transition-colors duration-300">
-                            <i class="fa-solid fa-crown"></i>
+                        <div class="relative aspect-[9/13] sm:aspect-[9/14] bg-emerald-950 overflow-hidden">
+                            <iframe src="https://www.instagram.com/reel/DTsFi_PkWfo/embed" title="Pramila Journey Reel 3" class="w-full h-full border-0" loading="lazy"></iframe>
+                            <span class="absolute top-3 left-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow flex items-center gap-1.5">
+                                <i class="fa-brands fa-instagram"></i><span>Instagram Reel</span>
+                            </span>
                         </div>
-                        <h3 class="text-xl font-bold text-emerald-950 mb-1">Holistic Healing Special</h3>
-                        <p class="text-xl font-extrabold text-emerald-600 mb-2">₹8,000 (6M) / ₹12,000 (1Y)</p>
-                        <p class="text-emerald-800/80 text-sm mb-6">Limited to 7 serious students! One-time payment offer valid till December (Regular ₹3,000/mo).</p>
-                        <ul class="space-y-3 text-xs text-emerald-900 font-medium mb-8">
-                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Yoga, Meditation & Chakra Healing</span></li>
-                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Fitness Training & Personal Counseling</span></li>
-                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Direct WhatsApp Support: +91 97828 98174</span></li>
-                        </ul>
+                        <div class="p-4 sm:p-5 bg-white">
+                            <h3 class="font-bold text-emerald-950 text-base">Mindful Breathwork &amp; Stress Relief</h3>
+                            <p class="text-xs text-emerald-800/80 mt-1">Releasing daily tension, anxiety, and fatigue through guided yoga and breathwork.</p>
+                        </div>
                     </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <a href="#apply" onclick="event.stopPropagation(); highlightPriceCard(this.closest('.price-card')); selectPlanAndScroll('6-Month Special Offer (₹8,000)', 8000)" class="bg-white hover:bg-emerald-600 hover:text-white text-emerald-900 font-bold py-3 rounded-xl text-center text-xs transition border border-emerald-300">
-                            6M — ₹8,000
+                    <div class="px-4 sm:px-5 py-3.5 bg-sage-50 border-t border-emerald-100 flex items-center justify-between">
+                        <span class="text-[11px] font-semibold text-emerald-700">Journey Clip #3</span>
+                        <a href="https://www.instagram.com/reel/DTsFi_PkWfo/?knvt=MTVpcmh0bDJrcnZydw%3D%3D" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-600 hover:text-pink-700">
+                            <span>Open on Instagram</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                         </a>
-                        <a href="#apply" onclick="event.stopPropagation(); highlightPriceCard(this.closest('.price-card')); selectPlanAndScroll('1-Year Special Offer (₹12,000)', 12000)" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl text-center text-xs transition shadow">
-                            1Y — ₹12,000
+                    </div>
+                </div>
+
+                <!-- 4. https://www.instagram.com/reel/DR_pa2NkUmn/ -->
+                <div class="journey-slide snap-start shrink-0 w-[88%] sm:w-[47%] lg:w-[31.5%] bg-sage-50 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
+                    <div>
+                        <div class="relative aspect-[9/13] sm:aspect-[9/14] bg-emerald-950 overflow-hidden">
+                            <iframe src="https://www.instagram.com/reel/DR_pa2NkUmn/embed" title="Pramila Journey Reel 4" class="w-full h-full border-0" loading="lazy"></iframe>
+                            <span class="absolute top-3 left-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow flex items-center gap-1.5">
+                                <i class="fa-brands fa-instagram"></i><span>Instagram Reel</span>
+                            </span>
+                        </div>
+                        <div class="p-4 sm:p-5 bg-white">
+                            <h3 class="font-bold text-emerald-950 text-base">Hormonal &amp; PCOD/PCOS Balance</h3>
+                            <p class="text-xs text-emerald-800/80 mt-1">Supporting women's hormonal health naturally with targeted flows and home nutrition.</p>
+                        </div>
+                    </div>
+                    <div class="px-4 sm:px-5 py-3.5 bg-sage-50 border-t border-emerald-100 flex items-center justify-between">
+                        <span class="text-[11px] font-semibold text-emerald-700">Journey Clip #4</span>
+                        <a href="https://www.instagram.com/reel/DR_pa2NkUmn/?fqnt=a2pxOTFrZGx0dmFs" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-600 hover:text-pink-700">
+                            <span>Open on Instagram</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                         </a>
+                    </div>
+                </div>
+
+                <!-- 5. https://www.instagram.com/reel/DNpdA4Ix33Z/ -->
+                <div class="journey-slide snap-start shrink-0 w-[88%] sm:w-[47%] lg:w-[31.5%] bg-sage-50 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
+                    <div>
+                        <div class="relative aspect-[9/13] sm:aspect-[9/14] bg-emerald-950 overflow-hidden">
+                            <iframe src="https://www.instagram.com/reel/DNpdA4Ix33Z/embed" title="Pramila Journey Reel 5" class="w-full h-full border-0" loading="lazy"></iframe>
+                            <span class="absolute top-3 left-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow flex items-center gap-1.5">
+                                <i class="fa-brands fa-instagram"></i><span>Instagram Reel</span>
+                            </span>
+                        </div>
+                        <div class="p-4 sm:p-5 bg-white">
+                            <h3 class="font-bold text-emerald-950 text-base">Core Strength &amp; Posture Care</h3>
+                            <p class="text-xs text-emerald-800/80 mt-1">Gentle, effective exercises that relieve back stiffness and build lasting core stability.</p>
+                        </div>
+                    </div>
+                    <div class="px-4 sm:px-5 py-3.5 bg-sage-50 border-t border-emerald-100 flex items-center justify-between">
+                        <span class="text-[11px] font-semibold text-emerald-700">Journey Clip #5</span>
+                        <a href="https://www.instagram.com/reel/DNpdA4Ix33Z/?dmpr=MXBwYzFod25yMHpnbg%3D%3D" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-600 hover:text-pink-700">
+                            <span>Open on Instagram</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 6. https://www.instagram.com/reel/DNfsQVwR8sl/ -->
+                <div class="journey-slide snap-start shrink-0 w-[88%] sm:w-[47%] lg:w-[31.5%] bg-sage-50 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
+                    <div>
+                        <div class="relative aspect-[9/13] sm:aspect-[9/14] bg-emerald-950 overflow-hidden">
+                            <iframe src="https://www.instagram.com/reel/DNfsQVwR8sl/embed" title="Pramila Journey Reel 6" class="w-full h-full border-0" loading="lazy"></iframe>
+                            <span class="absolute top-3 left-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow flex items-center gap-1.5">
+                                <i class="fa-brands fa-instagram"></i><span>Instagram Reel</span>
+                            </span>
+                        </div>
+                        <div class="p-4 sm:p-5 bg-white">
+                            <h3 class="font-bold text-emerald-950 text-base">Live Zoom Community Energy</h3>
+                            <p class="text-xs text-emerald-800/80 mt-1">Women showing up together across flexible batches from 5:00 AM to 9:00 PM.</p>
+                        </div>
+                    </div>
+                    <div class="px-4 sm:px-5 py-3.5 bg-sage-50 border-t border-emerald-100 flex items-center justify-between">
+                        <span class="text-[11px] font-semibold text-emerald-700">Journey Clip #6</span>
+                        <a href="https://www.instagram.com/reel/DNfsQVwR8sl/?knvt=MTBmeXN4Zm9reXd4NA%3D%3D" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-600 hover:text-pink-700">
+                            <span>Open on Instagram</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 7. https://www.instagram.com/reel/DNVaLXnxmdT/ -->
+                <div class="journey-slide snap-start shrink-0 w-[88%] sm:w-[47%] lg:w-[31.5%] bg-sage-50 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
+                    <div>
+                        <div class="relative aspect-[9/13] sm:aspect-[9/14] bg-emerald-950 overflow-hidden">
+                            <iframe src="https://www.instagram.com/reel/DNVaLXnxmdT/embed" title="Pramila Journey Reel 7" class="w-full h-full border-0" loading="lazy"></iframe>
+                            <span class="absolute top-3 left-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow flex items-center gap-1.5">
+                                <i class="fa-brands fa-instagram"></i><span>Instagram Reel</span>
+                            </span>
+                        </div>
+                        <div class="p-4 sm:p-5 bg-white">
+                            <h3 class="font-bold text-emerald-950 text-base">Sustainable Fat Loss Without Crash Diets</h3>
+                            <p class="text-xs text-emerald-800/80 mt-1">Practical eating habits using regular Indian ghar-ka-khana that you can maintain for life.</p>
+                        </div>
+                    </div>
+                    <div class="px-4 sm:px-5 py-3.5 bg-sage-50 border-t border-emerald-100 flex items-center justify-between">
+                        <span class="text-[11px] font-semibold text-emerald-700">Journey Clip #7</span>
+                        <a href="https://www.instagram.com/reel/DNVaLXnxmdT/?cnvx=MWg3NThvYmgzZjcwZw%3D%3D" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-600 hover:text-pink-700">
+                            <span>Open on Instagram</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 8. https://www.instagram.com/reel/DNP3EgoxT-4/ -->
+                <div class="journey-slide snap-start shrink-0 w-[88%] sm:w-[47%] lg:w-[31.5%] bg-sage-50 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
+                    <div>
+                        <div class="relative aspect-[9/13] sm:aspect-[9/14] bg-emerald-950 overflow-hidden">
+                            <iframe src="https://www.instagram.com/reel/DNP3EgoxT-4/embed" title="Pramila Journey Reel 8" class="w-full h-full border-0" loading="lazy"></iframe>
+                            <span class="absolute top-3 left-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow flex items-center gap-1.5">
+                                <i class="fa-brands fa-instagram"></i><span>Instagram Reel</span>
+                            </span>
+                        </div>
+                        <div class="p-4 sm:p-5 bg-white">
+                            <h3 class="font-bold text-emerald-950 text-base">Prioritizing Yourself Every Day</h3>
+                            <p class="text-xs text-emerald-800/80 mt-1">Carving out 45 guilt-free minutes for your body, peace, and emotional wellbeing.</p>
+                        </div>
+                    </div>
+                    <div class="px-4 sm:px-5 py-3.5 bg-sage-50 border-t border-emerald-100 flex items-center justify-between">
+                        <span class="text-[11px] font-semibold text-emerald-700">Journey Clip #8</span>
+                        <a href="https://www.instagram.com/reel/DNP3EgoxT-4/?bqrl=MW1zMnJtMTZwazIyNQ%3D%3D" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-600 hover:text-pink-700">
+                            <span>Open on Instagram</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 9. https://www.instagram.com/reel/DLPc8sURwah/ -->
+                <div class="journey-slide snap-start shrink-0 w-[88%] sm:w-[47%] lg:w-[31.5%] bg-sage-50 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
+                    <div>
+                        <div class="relative aspect-[9/13] sm:aspect-[9/14] bg-emerald-950 overflow-hidden">
+                            <iframe src="https://www.instagram.com/reel/DLPc8sURwah/embed" title="Pramila Journey Reel 9" class="w-full h-full border-0" loading="lazy"></iframe>
+                            <span class="absolute top-3 left-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow flex items-center gap-1.5">
+                                <i class="fa-brands fa-instagram"></i><span>Instagram Reel</span>
+                            </span>
+                        </div>
+                        <div class="p-4 sm:p-5 bg-white">
+                            <h3 class="font-bold text-emerald-950 text-base">Flexibility &amp; Joint Mobility</h3>
+                            <p class="text-xs text-emerald-800/80 mt-1">Safe, progressive yoga flows suitable even if you haven't exercised in years.</p>
+                        </div>
+                    </div>
+                    <div class="px-4 sm:px-5 py-3.5 bg-sage-50 border-t border-emerald-100 flex items-center justify-between">
+                        <span class="text-[11px] font-semibold text-emerald-700">Journey Clip #9</span>
+                        <a href="https://www.instagram.com/reel/DLPc8sURwah/?jplx=MWFwMTc0dGxhanhkeg%3D%3D" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-600 hover:text-pink-700">
+                            <span>Open on Instagram</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 10. https://www.instagram.com/reel/DKv8VfrRHIu/ -->
+                <div class="journey-slide snap-start shrink-0 w-[88%] sm:w-[47%] lg:w-[31.5%] bg-sage-50 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
+                    <div>
+                        <div class="relative aspect-[9/13] sm:aspect-[9/14] bg-emerald-950 overflow-hidden">
+                            <iframe src="https://www.instagram.com/reel/DKv8VfrRHIu/embed" title="Pramila Journey Reel 10" class="w-full h-full border-0" loading="lazy"></iframe>
+                            <span class="absolute top-3 left-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow flex items-center gap-1.5">
+                                <i class="fa-brands fa-instagram"></i><span>Instagram Reel</span>
+                            </span>
+                        </div>
+                        <div class="p-4 sm:p-5 bg-white">
+                            <h3 class="font-bold text-emerald-950 text-base">Emotional Strength &amp; Inner Calm</h3>
+                            <p class="text-xs text-emerald-800/80 mt-1">Healing body and mind together with personal guidance and accountability.</p>
+                        </div>
+                    </div>
+                    <div class="px-4 sm:px-5 py-3.5 bg-sage-50 border-t border-emerald-100 flex items-center justify-between">
+                        <span class="text-[11px] font-semibold text-emerald-700">Journey Clip #10</span>
+                        <a href="https://www.instagram.com/reel/DKv8VfrRHIu/?gwpx=MW5maWRxbWR4MjJiYw%3D%3D" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-600 hover:text-pink-700">
+                            <span>Open on Instagram</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 11. https://www.instagram.com/reel/DKRC81fxsXf/ -->
+                <div class="journey-slide snap-start shrink-0 w-[88%] sm:w-[47%] lg:w-[31.5%] bg-sage-50 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
+                    <div>
+                        <div class="relative aspect-[9/13] sm:aspect-[9/14] bg-emerald-950 overflow-hidden">
+                            <iframe src="https://www.instagram.com/reel/DKRC81fxsXf/embed" title="Pramila Journey Reel 11" class="w-full h-full border-0" loading="lazy"></iframe>
+                            <span class="absolute top-3 left-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow flex items-center gap-1.5">
+                                <i class="fa-brands fa-instagram"></i><span>Instagram Reel</span>
+                            </span>
+                        </div>
+                        <div class="p-4 sm:p-5 bg-white">
+                            <h3 class="font-bold text-emerald-950 text-base">Transform Your Confidence &amp; Lifestyle</h3>
+                            <p class="text-xs text-emerald-800/80 mt-1">Highlights from Pramila Joshi's holistic wellness community and live sessions.</p>
+                        </div>
+                    </div>
+                    <div class="px-4 sm:px-5 py-3.5 bg-sage-50 border-t border-emerald-100 flex items-center justify-between">
+                        <span class="text-[11px] font-semibold text-emerald-700">Journey Clip #11</span>
+                        <a href="https://www.instagram.com/reel/DKRC81fxsXf/?jplx=MXg0ZXQyNjlkMzA5Ng%3D%3D" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-600 hover:text-pink-700">
+                            <span>Open on Instagram</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Carousel Pagination Dots (11 Dots) -->
+            <div id="journeyDots" class="flex flex-wrap items-center justify-center gap-2 mt-6">
+                <button type="button" onclick="goToJourneySlide(0)" aria-label="Journey slide 1" class="journey-dot w-6 h-2.5 rounded-full bg-emerald-600 transition-all cursor-pointer"></button>
+                <button type="button" onclick="goToJourneySlide(1)" aria-label="Journey slide 2" class="journey-dot w-2.5 h-2.5 rounded-full bg-emerald-200 hover:bg-emerald-400 transition-all cursor-pointer"></button>
+                <button type="button" onclick="goToJourneySlide(2)" aria-label="Journey slide 3" class="journey-dot w-2.5 h-2.5 rounded-full bg-emerald-200 hover:bg-emerald-400 transition-all cursor-pointer"></button>
+                <button type="button" onclick="goToJourneySlide(3)" aria-label="Journey slide 4" class="journey-dot w-2.5 h-2.5 rounded-full bg-emerald-200 hover:bg-emerald-400 transition-all cursor-pointer"></button>
+                <button type="button" onclick="goToJourneySlide(4)" aria-label="Journey slide 5" class="journey-dot w-2.5 h-2.5 rounded-full bg-emerald-200 hover:bg-emerald-400 transition-all cursor-pointer"></button>
+                <button type="button" onclick="goToJourneySlide(5)" aria-label="Journey slide 6" class="journey-dot w-2.5 h-2.5 rounded-full bg-emerald-200 hover:bg-emerald-400 transition-all cursor-pointer"></button>
+                <button type="button" onclick="goToJourneySlide(6)" aria-label="Journey slide 7" class="journey-dot w-2.5 h-2.5 rounded-full bg-emerald-200 hover:bg-emerald-400 transition-all cursor-pointer"></button>
+                <button type="button" onclick="goToJourneySlide(7)" aria-label="Journey slide 8" class="journey-dot w-2.5 h-2.5 rounded-full bg-emerald-200 hover:bg-emerald-400 transition-all cursor-pointer"></button>
+                <button type="button" onclick="goToJourneySlide(8)" aria-label="Journey slide 9" class="journey-dot w-2.5 h-2.5 rounded-full bg-emerald-200 hover:bg-emerald-400 transition-all cursor-pointer"></button>
+                <button type="button" onclick="goToJourneySlide(9)" aria-label="Journey slide 10" class="journey-dot w-2.5 h-2.5 rounded-full bg-emerald-200 hover:bg-emerald-400 transition-all cursor-pointer"></button>
+                <button type="button" onclick="goToJourneySlide(10)" aria-label="Journey slide 11" class="journey-dot w-2.5 h-2.5 rounded-full bg-emerald-200 hover:bg-emerald-400 transition-all cursor-pointer"></button>
+            </div>
+
+            <!-- 3-Column Photo Gallery Cards Right After Pramila's Journey -->
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1: Personal 1-on-1 Coaching -->
+                <div class="bg-sage-50 rounded-3xl overflow-hidden border border-emerald-100 shadow-md flex flex-col justify-between hover:border-emerald-400 transition">
+                    <div class="aspect-video bg-emerald-950 overflow-hidden">
+                        <img
+                            src="./coach 2.png"
+                            alt="Personal 1-on-1 Coaching"
+                            class="w-full h-full object-cover"
+                            onerror="this.onerror=null; this.src='https://placehold.co/640x360/064e3b/d1fae5?text=Personal+1-on-1+Coaching';"
+                        />
+                    </div>
+                    <div class="p-5 bg-white">
+                        <h3 class="font-bold text-emerald-950 text-base">Personal 1-on-1 Coaching</h3>
+                        <p class="text-xs text-emerald-800/80 mt-1">Tailored guidance for women aged 30–50</p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Daily Live Zoom Batches -->
+                <div class="bg-sage-50 rounded-3xl overflow-hidden border border-emerald-100 shadow-md flex flex-col justify-between hover:border-emerald-400 transition">
+                    <div class="aspect-video bg-emerald-950 overflow-hidden">
+                        <img
+                            src="./classes 1.jpeg"
+                            alt="Daily Live Zoom Batches"
+                            class="w-full h-full object-cover"
+                            onerror="this.onerror=null; this.src='https://placehold.co/640x360/047857/ecfdf5?text=Daily+Live+Zoom+Batches';"
+                        />
+                    </div>
+                    <div class="p-5 bg-white">
+                        <h3 class="font-bold text-emerald-950 text-base">Daily Live Zoom Batches</h3>
+                        <p class="text-xs text-emerald-800/80 mt-1">Flexible slots from 5:00 AM to 9:00 PM</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Ghar-Ka-Khana & Results (Auto-Rotating 2-Second Carousel) -->
+                <div class="bg-sage-50 rounded-3xl overflow-hidden border border-emerald-100 shadow-md flex flex-col justify-between hover:border-emerald-400 transition">
+                    <div class="relative aspect-video bg-white overflow-hidden group">
+                        <img
+                            id="gharkakhanaCarouselImg"
+                            src="./food chart.png"
+                            alt="Ghar-Ka-Khana & Results"
+                            class="w-full h-full object-contain transition-opacity duration-300"
+                            onerror="this.onerror=null; this.src='https://placehold.co/640x360/ecfdf5/065f46?text=Ghar-Ka-Khana+%26+Results';"
+                        />
+                        <button type="button" onclick="stepGharCarousel(-1)" aria-label="Previous image" class="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-emerald-900/75 hover:bg-emerald-900 text-white text-xs flex items-center justify-center opacity-80 group-hover:opacity-100 transition cursor-pointer">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button type="button" onclick="stepGharCarousel(1)" aria-label="Next image" class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-emerald-900/75 hover:bg-emerald-900 text-white text-xs flex items-center justify-center opacity-80 group-hover:opacity-100 transition cursor-pointer">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                        <div id="gharkakhanaDots" class="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/40 px-2.5 py-1 rounded-full">
+                            <span class="ghar-dot w-2 h-2 rounded-full bg-amber-400"></span>
+                            <span class="ghar-dot w-1.5 h-1.5 rounded-full bg-white/70"></span>
+                            <span class="ghar-dot w-1.5 h-1.5 rounded-full bg-white/70"></span>
+                            <span class="ghar-dot w-1.5 h-1.5 rounded-full bg-white/70"></span>
+                            <span class="ghar-dot w-1.5 h-1.5 rounded-full bg-white/70"></span>
+                        </div>
+                    </div>
+                    <div class="p-5 bg-white">
+                        <h3 id="gharkakhanaTitle" class="font-bold text-emerald-950 text-base">Ghar-Ka-Khana &amp; Results</h3>
+                        <p id="gharkakhanaSubtitle" class="text-xs text-emerald-800/80 mt-1">Sustainable fat loss &amp; hormone balance</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Meet Coach Section (with Pramila Yoga Pose 1 & 2 + Clickable 4-Square Grid) -->
+    <!-- 3. Meet Coach Section (Empowering Women To Feel Strong, Calm & Confident) -->
     <section id="about" class="py-16 sm:py-20 bg-sage-50 border-t border-emerald-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center">
@@ -309,7 +574,7 @@
                     </div>
 
                     <div class="space-y-3 sm:space-y-4 pt-4 sm:pt-8">
-                        <!-- Holistic Care Card -> Jumps to Pramila Journey -->
+                        <!-- Holistic Care Card -> Jumps to Pramila's Journey -->
                         <a href="#pramila-journey" class="block bg-white hover:bg-emerald-50 p-4 sm:p-6 rounded-2xl border border-emerald-100 hover:border-emerald-400 text-emerald-900 shadow-sm transition transform hover:-translate-y-1">
                             <i class="fa-solid fa-heart-pulse text-emerald-600 text-xl sm:text-2xl mb-2"></i>
                             <h4 class="font-bold text-xs sm:text-sm">Holistic Care</h4>
@@ -334,237 +599,7 @@
         </div>
     </section>
 
-    <!-- Pramila's Journey: YouTube Shorts & Instagram Reels Carousel -->
-    <section id="pramila-journey" class="py-16 sm:py-20 bg-white border-t border-emerald-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-10 sm:mb-12">
-                <div class="space-y-2.5 sm:space-y-3 text-center md:text-left">
-                    <span class="bg-amber-100 text-amber-900 text-xs font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider">YouTube &amp; Instagram Highlights</span>
-                    <h2 class="text-2xl sm:text-4xl font-extrabold text-emerald-950">Pramila's Journey</h2>
-                    <p class="text-sm sm:text-base text-emerald-800/80 max-w-2xl">Explore Pramila Joshi's fitness flows, mindset coaching moments, and inspiring community reels across YouTube and Instagram.</p>
-                </div>
-
-                <!-- Carousel Navigation Controls -->
-                <div class="flex items-center justify-center md:justify-end gap-3 shrink-0">
-                    <button type="button" onclick="scrollJourneyCarousel(-1)" aria-label="Previous Pramila's Journey videos" class="w-11 h-11 rounded-full bg-sage-50 hover:bg-emerald-600 text-emerald-900 hover:text-white border border-emerald-200 shadow-sm flex items-center justify-center transition cursor-pointer">
-                        <i class="fa-solid fa-chevron-left"></i>
-                    </button>
-                    <button type="button" onclick="scrollJourneyCarousel(1)" aria-label="Next Pramila's Journey videos" class="w-11 h-11 rounded-full bg-sage-50 hover:bg-emerald-600 text-emerald-900 hover:text-white border border-emerald-200 shadow-sm flex items-center justify-center transition cursor-pointer">
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Horizontal Snap Carousel Track (6 YouTube & Instagram Videos) -->
-            <div id="journeyCarousel" class="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-
-                <!-- 1. Instagram Reel: https://www.instagram.com/p/DaZ9Snux61W/ -->
-                <div class="journey-slide snap-start shrink-0 w-[88%] sm:w-[47%] lg:w-[31.5%] bg-sage-50 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
-                    <div>
-                        <div class="relative aspect-[9/13] sm:aspect-[9/14] bg-emerald-950 overflow-hidden">
-                            <iframe
-                                src="https://www.instagram.com/p/DaZ9Snux61W/embed"
-                                title="Pramila Journey Instagram Reel 1"
-                                class="w-full h-full border-0"
-                                loading="lazy">
-                            </iframe>
-                            <span class="absolute top-3 left-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow flex items-center gap-1.5">
-                                <i class="fa-brands fa-instagram"></i>
-                                <span>Instagram</span>
-                            </span>
-                        </div>
-                        <div class="p-4 sm:p-5 bg-white">
-                            <h3 class="font-bold text-emerald-950 text-base">Holistic Movement &amp; Daily Energy</h3>
-                            <p class="text-xs text-emerald-800/80 mt-1">Building strength, flexibility, and mindful awareness for women aged 30–50.</p>
-                        </div>
-                    </div>
-                    <div class="px-4 sm:px-5 py-3.5 bg-sage-50 border-t border-emerald-100 flex items-center justify-between">
-                        <span class="text-[11px] font-semibold text-emerald-700">Journey Clip #1</span>
-                        <a href="https://www.instagram.com/p/DaZ9Snux61W/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-600 hover:text-pink-700">
-                            <span>Open on Instagram</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 2. YouTube Short: https://www.youtube.com/shorts/jZfW1Lo27Nw -->
-                <div class="journey-slide snap-start shrink-0 w-[88%] sm:w-[47%] lg:w-[31.5%] bg-sage-50 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
-                    <div>
-                        <div class="relative aspect-[9/13] sm:aspect-[9/14] bg-emerald-950 overflow-hidden group">
-                            <img
-                                src="https://i.ytimg.com/vi/jZfW1Lo27Nw/hqdefault.jpg"
-                                alt="Consistency Over Perfection - YouTube Short"
-                                class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-300"
-                                onerror="this.onerror=null; this.src='https://placehold.co/450x700/064e3b/d1fae5?text=YouTube+Short';"
-                            />
-                            <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/90 via-emerald-950/30 to-transparent flex flex-col items-center justify-center p-5 text-center">
-                                <a href="https://www.youtube.com/shorts/jZfW1Lo27Nw" target="_blank" rel="noopener noreferrer" aria-label="Play YouTube Short: Consistency Over Perfection" class="w-16 h-16 rounded-full bg-red-600 hover:bg-red-700 text-white flex items-center justify-center shadow-2xl transform group-hover:scale-110 transition">
-                                    <i class="fa-solid fa-play text-xl ml-1"></i>
-                                </a>
-                                <span class="mt-3 text-white font-bold text-xs bg-black/50 px-3 py-1 rounded-full">Tap to Play on YouTube Shorts</span>
-                            </div>
-                            <span class="absolute top-3 left-3 bg-red-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow flex items-center gap-1.5">
-                                <i class="fa-brands fa-youtube"></i>
-                                <span>YouTube Short</span>
-                            </span>
-                        </div>
-                        <div class="p-4 sm:p-5 bg-white">
-                            <h3 class="font-bold text-emerald-950 text-base">Consistency Over Perfection</h3>
-                            <p class="text-xs text-emerald-800/80 mt-1">Simple, sustainable daily fitness habits you can practice right from home.</p>
-                        </div>
-                    </div>
-                    <div class="px-4 sm:px-5 py-3.5 bg-sage-50 border-t border-emerald-100 flex items-center justify-between">
-                        <span class="text-[11px] font-semibold text-emerald-700">Journey Clip #2</span>
-                        <a href="https://www.youtube.com/shorts/jZfW1Lo27Nw" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-red-600 hover:text-red-700">
-                            <span>Watch on YouTube</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 3. Instagram Reel: https://www.instagram.com/p/DN49aoAkbAo/ -->
-                <div class="journey-slide snap-start shrink-0 w-[88%] sm:w-[47%] lg:w-[31.5%] bg-sage-50 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
-                    <div>
-                        <div class="relative aspect-[9/13] sm:aspect-[9/14] bg-emerald-950 overflow-hidden">
-                            <iframe
-                                src="https://www.instagram.com/p/DN49aoAkbAo/embed"
-                                title="Pramila Journey Instagram Reel 2"
-                                class="w-full h-full border-0"
-                                loading="lazy">
-                            </iframe>
-                            <span class="absolute top-3 left-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow flex items-center gap-1.5">
-                                <i class="fa-brands fa-instagram"></i>
-                                <span>Instagram</span>
-                            </span>
-                        </div>
-                        <div class="p-4 sm:p-5 bg-white">
-                            <h3 class="font-bold text-emerald-950 text-base">Mind-Body Balance &amp; Inner Calm</h3>
-                            <p class="text-xs text-emerald-800/80 mt-1">How breathwork and guided yoga melt away daily stress and emotional fatigue.</p>
-                        </div>
-                    </div>
-                    <div class="px-4 sm:px-5 py-3.5 bg-sage-50 border-t border-emerald-100 flex items-center justify-between">
-                        <span class="text-[11px] font-semibold text-emerald-700">Journey Clip #3</span>
-                        <a href="https://www.instagram.com/p/DN49aoAkbAo/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-600 hover:text-pink-700">
-                            <span>Open on Instagram</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 4. YouTube Short: https://www.youtube.com/shorts/HUC5drG1VYw -->
-                <div class="journey-slide snap-start shrink-0 w-[88%] sm:w-[47%] lg:w-[31.5%] bg-sage-50 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
-                    <div>
-                        <div class="relative aspect-[9/13] sm:aspect-[9/14] bg-emerald-950 overflow-hidden group">
-                            <img
-                                src="https://i.ytimg.com/vi/HUC5drG1VYw/hqdefault.jpg"
-                                alt="Women's Wellness & Strength Tips - YouTube Short"
-                                class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-300"
-                                onerror="this.onerror=null; this.src='https://placehold.co/450x700/064e3b/d1fae5?text=YouTube+Short';"
-                            />
-                            <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/90 via-emerald-950/30 to-transparent flex flex-col items-center justify-center p-5 text-center">
-                                <a href="https://www.youtube.com/shorts/HUC5drG1VYw" target="_blank" rel="noopener noreferrer" aria-label="Play YouTube Short: Women's Wellness & Strength Tips" class="w-16 h-16 rounded-full bg-red-600 hover:bg-red-700 text-white flex items-center justify-center shadow-2xl transform group-hover:scale-110 transition">
-                                    <i class="fa-solid fa-play text-xl ml-1"></i>
-                                </a>
-                                <span class="mt-3 text-white font-bold text-xs bg-black/50 px-3 py-1 rounded-full">Tap to Play on YouTube Shorts</span>
-                            </div>
-                            <span class="absolute top-3 left-3 bg-red-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow flex items-center gap-1.5">
-                                <i class="fa-brands fa-youtube"></i>
-                                <span>YouTube Short</span>
-                            </span>
-                        </div>
-                        <div class="p-4 sm:p-5 bg-white">
-                            <h3 class="font-bold text-emerald-950 text-base">Women's Wellness &amp; Strength Tips</h3>
-                            <p class="text-xs text-emerald-800/80 mt-1">Actionable guidance for sustainable fat loss, posture, and hormonal harmony.</p>
-                        </div>
-                    </div>
-                    <div class="px-4 sm:px-5 py-3.5 bg-sage-50 border-t border-emerald-100 flex items-center justify-between">
-                        <span class="text-[11px] font-semibold text-emerald-700">Journey Clip #4</span>
-                        <a href="https://www.youtube.com/shorts/HUC5drG1VYw" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-red-600 hover:text-red-700">
-                            <span>Watch on YouTube</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 5. YouTube Short: https://www.youtube.com/shorts/YDyctV5jtdc -->
-                <div class="journey-slide snap-start shrink-0 w-[88%] sm:w-[47%] lg:w-[31.5%] bg-sage-50 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
-                    <div>
-                        <div class="relative aspect-[9/13] sm:aspect-[9/14] bg-emerald-950 overflow-hidden group">
-                            <img
-                                src="https://i.ytimg.com/vi/YDyctV5jtdc/hqdefault.jpg"
-                                alt="Prioritizing Yourself Every Day - YouTube Short"
-                                class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-300"
-                                onerror="this.onerror=null; this.src='https://placehold.co/450x700/064e3b/d1fae5?text=YouTube+Short';"
-                            />
-                            <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/90 via-emerald-950/30 to-transparent flex flex-col items-center justify-center p-5 text-center">
-                                <a href="https://www.youtube.com/shorts/YDyctV5jtdc" target="_blank" rel="noopener noreferrer" aria-label="Play YouTube Short: Prioritizing Yourself Every Day" class="w-16 h-16 rounded-full bg-red-600 hover:bg-red-700 text-white flex items-center justify-center shadow-2xl transform group-hover:scale-110 transition">
-                                    <i class="fa-solid fa-play text-xl ml-1"></i>
-                                </a>
-                                <span class="mt-3 text-white font-bold text-xs bg-black/50 px-3 py-1 rounded-full">Tap to Play on YouTube Shorts</span>
-                            </div>
-                            <span class="absolute top-3 left-3 bg-red-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow flex items-center gap-1.5">
-                                <i class="fa-brands fa-youtube"></i>
-                                <span>YouTube Short</span>
-                            </span>
-                        </div>
-                        <div class="p-4 sm:p-5 bg-white">
-                            <h3 class="font-bold text-emerald-950 text-base">Prioritizing Yourself Every Day</h3>
-                            <p class="text-xs text-emerald-800/80 mt-1">Encouragement for busy moms and working women ready to reclaim their health.</p>
-                        </div>
-                    </div>
-                    <div class="px-4 sm:px-5 py-3.5 bg-sage-50 border-t border-emerald-100 flex items-center justify-between">
-                        <span class="text-[11px] font-semibold text-emerald-700">Journey Clip #5</span>
-                        <a href="https://www.youtube.com/shorts/YDyctV5jtdc" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-red-600 hover:text-red-700">
-                            <span>Watch on YouTube</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 6. Instagram Reel: https://www.instagram.com/p/DYCGp78xKLt/ -->
-                <div class="journey-slide snap-start shrink-0 w-[88%] sm:w-[47%] lg:w-[31.5%] bg-sage-50 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
-                    <div>
-                        <div class="relative aspect-[9/13] sm:aspect-[9/14] bg-emerald-950 overflow-hidden">
-                            <iframe
-                                src="https://www.instagram.com/p/DYCGp78xKLt/embed"
-                                title="Pramila Journey Instagram Reel 3"
-                                class="w-full h-full border-0"
-                                loading="lazy">
-                            </iframe>
-                            <span class="absolute top-3 left-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow flex items-center gap-1.5">
-                                <i class="fa-brands fa-instagram"></i>
-                                <span>Instagram</span>
-                            </span>
-                        </div>
-                        <div class="p-4 sm:p-5 bg-white">
-                            <h3 class="font-bold text-emerald-950 text-base">Transform Your Body, Mind &amp; Confidence</h3>
-                            <p class="text-xs text-emerald-800/80 mt-1">Highlights from Pramila Joshi's holistic wellness community and live coaching.</p>
-                        </div>
-                    </div>
-                    <div class="px-4 sm:px-5 py-3.5 bg-sage-50 border-t border-emerald-100 flex items-center justify-between">
-                        <span class="text-[11px] font-semibold text-emerald-700">Journey Clip #6</span>
-                        <a href="https://www.instagram.com/p/DYCGp78xKLt/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-600 hover:text-pink-700">
-                            <span>Open on Instagram</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Carousel Pagination Dots -->
-            <div id="journeyDots" class="flex items-center justify-center gap-2 mt-6">
-                <button type="button" onclick="goToJourneySlide(0)" aria-label="Journey slide 1" class="journey-dot w-6 h-2.5 rounded-full bg-emerald-600 transition-all cursor-pointer"></button>
-                <button type="button" onclick="goToJourneySlide(1)" aria-label="Journey slide 2" class="journey-dot w-2.5 h-2.5 rounded-full bg-emerald-200 hover:bg-emerald-400 transition-all cursor-pointer"></button>
-                <button type="button" onclick="goToJourneySlide(2)" aria-label="Journey slide 3" class="journey-dot w-2.5 h-2.5 rounded-full bg-emerald-200 hover:bg-emerald-400 transition-all cursor-pointer"></button>
-                <button type="button" onclick="goToJourneySlide(3)" aria-label="Journey slide 4" class="journey-dot w-2.5 h-2.5 rounded-full bg-emerald-200 hover:bg-emerald-400 transition-all cursor-pointer"></button>
-                <button type="button" onclick="goToJourneySlide(4)" aria-label="Journey slide 5" class="journey-dot w-2.5 h-2.5 rounded-full bg-emerald-200 hover:bg-emerald-400 transition-all cursor-pointer"></button>
-                <button type="button" onclick="goToJourneySlide(5)" aria-label="Journey slide 6" class="journey-dot w-2.5 h-2.5 rounded-full bg-emerald-200 hover:bg-emerald-400 transition-all cursor-pointer"></button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials / Success Stories Carousel (3 Verified Instagram Video Testimonials) -->
+    <!-- 4. Testimonials / Success Stories Carousel (New Reel + All 3 Existing Instagram Videos Preserved) -->
     <section id="transformations" class="py-16 sm:py-20 bg-white border-t border-emerald-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-10 sm:mb-12">
@@ -574,8 +609,8 @@
                     <p class="text-sm sm:text-base text-emerald-800/80 max-w-2xl">Watch real client video experiences on Instagram and read their key transformation takeaways below.</p>
                 </div>
 
-                <!-- Carousel Arrow Controls (for Mobile & Tablet Swipe) -->
-                <div class="flex items-center justify-center md:justify-end gap-3 shrink-0 lg:hidden">
+                <!-- Carousel Arrow Controls -->
+                <div class="flex items-center justify-center md:justify-end gap-3 shrink-0">
                     <button type="button" onclick="scrollTestimonials(-1)" aria-label="Previous testimonials" class="w-11 h-11 rounded-full bg-sage-50 hover:bg-emerald-600 text-emerald-900 hover:text-white border border-emerald-200 shadow-sm flex items-center justify-center transition cursor-pointer">
                         <i class="fa-solid fa-chevron-left"></i>
                     </button>
@@ -585,16 +620,62 @@
                 </div>
             </div>
 
-            <!-- 3 Instagram Video Testimonial Cards -->
-            <div id="testimonialsCarousel" class="flex lg:grid lg:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-smooth pb-4 lg:pb-0 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+            <!-- 4 Verified Instagram Video Testimonial Cards -->
+            <div id="testimonialsCarousel" class="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
                 
-                <!-- Instagram Testimonial 1: https://www.instagram.com/p/Df7HeM6x_Wo/ -->
-                <div class="testimonial-slide snap-start shrink-0 w-[86%] sm:w-[48%] lg:w-auto bg-sage-50/60 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
+                <!-- NEW Instagram Testimonial: https://www.instagram.com/reel/DTf-jZwgRvB/ -->
+                <div class="testimonial-slide snap-start shrink-0 w-[86%] sm:w-[48%] lg:w-[31.5%] bg-sage-50/60 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
+                    <div>
+                        <div class="relative aspect-[4/5] bg-emerald-950 overflow-hidden">
+                            <iframe
+                                src="https://www.instagram.com/reel/DTf-jZwgRvB/embed"
+                                title="Featured Client Transformation Story on Instagram"
+                                class="w-full h-full border-0"
+                                loading="lazy">
+                            </iframe>
+                            <a href="https://www.instagram.com/reel/DTf-jZwgRvB/?hvrq=cG5wc2h1ZmxzMWV4" target="_blank" rel="noopener noreferrer" class="absolute top-3 right-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-95 text-white text-[11px] font-bold px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1.5 transition">
+                                <i class="fa-brands fa-instagram"></i>
+                                <span>Open Reel</span>
+                            </a>
+                        </div>
+
+                        <div class="p-5 sm:p-6 space-y-3 bg-white">
+                            <div class="flex items-center justify-between">
+                                <div class="flex text-amber-400 text-xs">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="text-[11px] font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">Featured Story</span>
+                            </div>
+                            <h3 class="font-bold text-emerald-950 text-base">Real Transformation &amp; Renewed Vitality</h3>
+                            <p class="text-emerald-900/90 text-sm leading-relaxed">
+                                "Shares her inspiring transformation journey with Pramila ma'am—reclaiming physical strength, steady energy, and inner confidence through consistent live classes and personal care."
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-t border-emerald-100 bg-sage-50 gap-2">
+                        <div class="flex items-center space-x-2.5">
+                            <div class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shrink-0">01</div>
+                            <div>
+                                <h4 class="text-xs font-bold text-emerald-950">Client Story #1</h4>
+                                <p class="text-[10px] text-emerald-600">Verified Instagram Reel</p>
+                            </div>
+                        </div>
+                        <a href="https://www.instagram.com/reel/DTf-jZwgRvB/?hvrq=cG5wc2h1ZmxzMWV4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-600 hover:text-pink-700 bg-pink-50 hover:bg-pink-100 px-3 py-2 rounded-xl transition shrink-0">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                            <span>Watch on Instagram</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Existing Instagram Testimonial 1: https://www.instagram.com/p/Df7HeM6x_Wo/ -->
+                <div class="testimonial-slide snap-start shrink-0 w-[86%] sm:w-[48%] lg:w-[31.5%] bg-sage-50/60 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
                     <div>
                         <div class="relative aspect-[4/5] bg-emerald-950 overflow-hidden">
                             <iframe
                                 src="https://www.instagram.com/p/Df7HeM6x_Wo/embed"
-                                title="Client Transformation Story 1 on Instagram"
+                                title="Client Transformation Story 2 on Instagram"
                                 class="w-full h-full border-0"
                                 loading="lazy">
                             </iframe>
@@ -620,9 +701,9 @@
 
                     <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-t border-emerald-100 bg-sage-50 gap-2">
                         <div class="flex items-center space-x-2.5">
-                            <div class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shrink-0">01</div>
+                            <div class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shrink-0">02</div>
                             <div>
-                                <h4 class="text-xs font-bold text-emerald-950">Client Story #1</h4>
+                                <h4 class="text-xs font-bold text-emerald-950">Client Story #2</h4>
                                 <p class="text-[10px] text-emerald-600">Verified Instagram Video</p>
                             </div>
                         </div>
@@ -634,13 +715,13 @@
                     </div>
                 </div>
 
-                <!-- Instagram Testimonial 2: https://www.instagram.com/p/DJ6C-CtRVvd/ -->
-                <div class="testimonial-slide snap-start shrink-0 w-[86%] sm:w-[48%] lg:w-auto bg-sage-50/60 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
+                <!-- Existing Instagram Testimonial 2: https://www.instagram.com/p/DJ6C-CtRVvd/ -->
+                <div class="testimonial-slide snap-start shrink-0 w-[86%] sm:w-[48%] lg:w-[31.5%] bg-sage-50/60 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
                     <div>
                         <div class="relative aspect-[4/5] bg-emerald-950 overflow-hidden">
                             <iframe
                                 src="https://www.instagram.com/p/DJ6C-CtRVvd/embed"
-                                title="Client Transformation Story 2 on Instagram"
+                                title="Client Transformation Story 3 on Instagram"
                                 class="w-full h-full border-0"
                                 loading="lazy">
                             </iframe>
@@ -666,9 +747,9 @@
 
                     <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-t border-emerald-100 bg-sage-50 gap-2">
                         <div class="flex items-center space-x-2.5">
-                            <div class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shrink-0">02</div>
+                            <div class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shrink-0">03</div>
                             <div>
-                                <h4 class="text-xs font-bold text-emerald-950">Client Story #2</h4>
+                                <h4 class="text-xs font-bold text-emerald-950">Client Story #3</h4>
                                 <p class="text-[10px] text-emerald-600">Verified Instagram Video</p>
                             </div>
                         </div>
@@ -680,13 +761,13 @@
                     </div>
                 </div>
 
-                <!-- Instagram Testimonial 3: https://www.instagram.com/p/DYrT3GuRV-o/ -->
-                <div class="testimonial-slide snap-start shrink-0 w-[86%] sm:w-[48%] lg:w-auto bg-sage-50/60 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
+                <!-- Existing Instagram Testimonial 3: https://www.instagram.com/p/DYrT3GuRV-o/ -->
+                <div class="testimonial-slide snap-start shrink-0 w-[86%] sm:w-[48%] lg:w-[31.5%] bg-sage-50/60 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
                     <div>
                         <div class="relative aspect-[4/5] bg-emerald-950 overflow-hidden">
                             <iframe
                                 src="https://www.instagram.com/p/DYrT3GuRV-o/embed"
-                                title="Client Transformation Story 3 on Instagram"
+                                title="Client Transformation Story 4 on Instagram"
                                 class="w-full h-full border-0"
                                 loading="lazy">
                             </iframe>
@@ -712,9 +793,9 @@
 
                     <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-t border-emerald-100 bg-sage-50 gap-2">
                         <div class="flex items-center space-x-2.5">
-                            <div class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shrink-0">03</div>
+                            <div class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shrink-0">04</div>
                             <div>
-                                <h4 class="text-xs font-bold text-emerald-950">Client Story #3</h4>
+                                <h4 class="text-xs font-bold text-emerald-950">Client Story #4</h4>
                                 <p class="text-[10px] text-emerald-600">Verified Instagram Video</p>
                             </div>
                         </div>
@@ -728,17 +809,103 @@
 
             </div>
 
-            <!-- Mobile & Tablet Carousel Pagination Dots -->
-            <div id="carouselDots" class="flex lg:hidden items-center justify-center gap-2 mt-6">
+            <!-- Carousel Pagination Dots (4 Dots) -->
+            <div id="carouselDots" class="flex items-center justify-center gap-2 mt-6">
                 <button type="button" onclick="goToTestimonialSlide(0)" aria-label="Slide 1" class="carousel-dot w-6 h-2.5 rounded-full bg-emerald-600 transition-all cursor-pointer"></button>
                 <button type="button" onclick="goToTestimonialSlide(1)" aria-label="Slide 2" class="carousel-dot w-2.5 h-2.5 rounded-full bg-emerald-200 hover:bg-emerald-400 transition-all cursor-pointer"></button>
                 <button type="button" onclick="goToTestimonialSlide(2)" aria-label="Slide 3" class="carousel-dot w-2.5 h-2.5 rounded-full bg-emerald-200 hover:bg-emerald-400 transition-all cursor-pointer"></button>
+                <button type="button" onclick="goToTestimonialSlide(3)" aria-label="Slide 4" class="carousel-dot w-2.5 h-2.5 rounded-full bg-emerald-200 hover:bg-emerald-400 transition-all cursor-pointer"></button>
             </div>
         </div>
     </section>
 
-    <!-- Application / Intake Form Section -->
-    <section id="apply" class="py-16 sm:py-20 bg-sage-50">
+    <!-- 5. Start Small, Feel the Difference (Offers & Pricing Section Placed Right Before the Form) -->
+    <section id="services" class="py-16 sm:py-20 bg-sage-50 border-t border-emerald-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3 sm:space-y-4">
+                <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Low-Barrier Starter Offers</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-emerald-950">Start Small, Feel the Difference</h2>
+                <p class="text-sm sm:text-base text-emerald-800/80">Begin with a <strong class="text-emerald-900">₹499 1-Week Trial</strong> or grab our <strong class="text-emerald-900">Pay Right Now ₹2,000</strong> monthly discount.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+                <!-- Plan 1: 1-Week Trial -->
+                <div onclick="highlightPriceCard(this)" class="price-card group bg-white rounded-3xl p-6 sm:p-8 shadow-lg border-2 border-emerald-200 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:border-emerald-600 hover:ring-4 hover:ring-emerald-500/15 cursor-pointer relative">
+                    <div class="absolute -top-3 right-6 bg-emerald-600 group-hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1 rounded-full shadow transition-colors">Best For Beginners</div>
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 group-hover:bg-emerald-600 group-hover:text-white text-emerald-700 flex items-center justify-center text-xl mb-6 transition-colors duration-300">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-emerald-950 mb-1">1-Week Coaching Trial</h3>
+                        <p class="text-3xl font-extrabold text-emerald-600 mb-2">₹499 <span class="text-xs font-semibold text-emerald-700 block sm:inline">(Adjusted when you upgrade)</span></p>
+                        <p class="text-emerald-800/80 text-sm mb-6">Experience 1-on-1 personal guidance and live group yoga before committing to a full plan.</p>
+                        <ul class="space-y-3 text-xs text-emerald-900 font-medium mb-8">
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>One 30-Min 1-on-1 Personal Class</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>5 Days/Week Live Yoga Classes</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>₹499 Adjusted If Your Plan Exceeds</span></li>
+                        </ul>
+                    </div>
+                    <a href="#apply" onclick="event.stopPropagation(); highlightPriceCard(this.closest('.price-card')); selectPlanAndScroll('1-Week Trial (₹499)', 499)" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl text-center text-sm transition shadow">
+                        Select ₹499 Trial
+                    </a>
+                </div>
+
+                <!-- Plan 2: Pay Right Now Offer -->
+                <div id="pay-right-now-card" onclick="highlightPriceCard(this)" class="price-card group bg-gradient-to-b from-amber-50 to-white rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-amber-400 flex flex-col justify-between relative transform lg:-translate-y-2 transition-all duration-300 hover:-translate-y-3 hover:shadow-amber-500/25 hover:border-amber-500 hover:ring-4 hover:ring-amber-400/25 cursor-pointer">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-amber-400 group-hover:bg-amber-500 text-emerald-950 text-xs font-extrabold px-4 py-1 rounded-full shadow uppercase tracking-wider whitespace-nowrap transition-colors">
+                        ⚡ Pay Right Now Offer
+                    </div>
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 group-hover:bg-amber-400 group-hover:text-emerald-950 text-amber-700 flex items-center justify-center text-xl mb-6 transition-colors duration-300">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-emerald-950 mb-1">1-Month Wellness Plan</h3>
+                        <div class="bg-amber-100/80 group-hover:bg-amber-100 border border-amber-300 rounded-2xl p-3 my-3 transition-colors">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-900 block">Pay Right Now Price</span>
+                            <p class="text-3xl font-extrabold text-emerald-900">₹2,000 <span class="text-sm line-through text-gray-500 font-medium">₹3,000/mo</span></p>
+                        </div>
+                        <p class="text-emerald-800/90 text-sm mb-6">Pay right now and save ₹1,000 instantly on your first full month of guided transformation.</p>
+                        <ul class="space-y-3 text-xs text-emerald-900 font-semibold mb-8">
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>20 Live Yoga & Fitness Classes (Mon–Fri)</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Personalized Nutrition & Habit Guidance</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Weight, Stress & PCOD/PCOS Support</span></li>
+                        </ul>
+                    </div>
+                    <a href="#apply" onclick="event.stopPropagation(); highlightPriceCard(this.closest('.price-card')); selectPlanAndScroll('1-Month Pay Right Now Offer (₹2,000)', 2000)" class="w-full bg-amber-400 hover:bg-amber-500 text-emerald-950 font-extrabold py-4 rounded-xl text-center text-sm transition shadow-lg">
+                        Pay ₹2,000 Right Now
+                    </a>
+                </div>
+
+                <!-- Plan 3: December Special Offer -->
+                <div onclick="highlightPriceCard(this)" class="price-card group md:col-span-2 lg:col-span-1 bg-white rounded-3xl p-6 sm:p-8 shadow-lg border-2 border-emerald-200 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:border-emerald-600 hover:ring-4 hover:ring-emerald-500/15 cursor-pointer relative">
+                    <div class="absolute -top-3 right-6 bg-emerald-900 group-hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1 rounded-full shadow transition-colors">Valid Till December</div>
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 group-hover:bg-emerald-600 group-hover:text-white text-emerald-700 flex items-center justify-center text-xl mb-6 transition-colors duration-300">
+                            <i class="fa-solid fa-crown"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-emerald-950 mb-1">Holistic Healing Special</h3>
+                        <p class="text-xl font-extrabold text-emerald-600 mb-2">₹8,000 (6M) / ₹12,000 (1Y)</p>
+                        <p class="text-emerald-800/80 text-sm mb-6">Limited to 7 serious students! One-time payment offer valid till December (Regular ₹3,000/mo).</p>
+                        <ul class="space-y-3 text-xs text-emerald-900 font-medium mb-8">
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Yoga, Meditation & Chakra Healing</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Fitness Training & Personal Counseling</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Direct WhatsApp Support: +91 97828 98174</span></li>
+                        </ul>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <a href="#apply" onclick="event.stopPropagation(); highlightPriceCard(this.closest('.price-card')); selectPlanAndScroll('6-Month Special Offer (₹8,000)', 8000)" class="bg-sage-50 hover:bg-emerald-600 hover:text-white text-emerald-900 font-bold py-3 rounded-xl text-center text-xs transition border border-emerald-300">
+                            6M — ₹8,000
+                        </a>
+                        <a href="#apply" onclick="event.stopPropagation(); highlightPriceCard(this.closest('.price-card')); selectPlanAndScroll('1-Year Special Offer (₹12,000)', 12000)" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl text-center text-xs transition shadow">
+                            1Y — ₹12,000
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Application / Intake Form Section -->
+    <section id="apply" class="py-16 sm:py-20 bg-white border-t border-emerald-100">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-gradient-to-br from-emerald-900 to-emerald-950 rounded-3xl p-4 sm:p-8 md:p-12 shadow-2xl text-white relative overflow-hidden">
                 <div class="absolute -right-16 -top-16 w-64 h-64 bg-emerald-800 rounded-full blur-3xl opacity-40"></div>
@@ -1111,23 +1278,6 @@
                 <p id="copyFeedback" class="text-[11px] text-emerald-600 font-semibold hidden">UPI ID copied to clipboard!</p>
 
                 <!-- Direct Mobile UPI Deep Link -->
-                <a id="upiDeepLinkBtn" href="#" class="block w-full bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold py-3 rounded-xl shadow transition">
-                    <i class="fa-solid fa-mobile-screen-button mr-1.5"></i> Open UPI App Directly on Mobile
-                </a>
-            </div>
-
-            <!-- Payment Confirmation & WhatsApp Screenshot Handoff -->
-            <form id="upiConfirmForm" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-1.5">
-                        UPI Transaction ID / UTR <span class="text-emerald-600 font-normal normal-case">(Optional if sending screenshot on WhatsApp)</span>
-                    </label>
-                    <input type="text" id="upiTransactionId" maxlength="30" placeholder="e.g. 432198765432 or WhatsApp Screenshot" class="w-full px-4 py-3 rounded-xl border border-emerald-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-base sm:text-sm font-mono bg-sage-50/50">
-                    <p class="text-[11px] text-emerald-700 mt-1">After paying, click below to save your booking & open WhatsApp to attach your payment screenshot.</p>
-                </div>
-                <p id="copyFeedback" class="text-[11px] text-emerald-600 font-semibold hidden">UPI ID copied to clipboard!</p>
-
-                <!-- Direct Mobile UPI Deep Link -->
                 <a id="upiDeepLinkBtn" href="#" class="block w-full bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold py-3.5 rounded-xl shadow transition">
                     <i class="fa-solid fa-mobile-screen-button mr-1.5"></i> Open UPI App Directly on Mobile
                 </a>
@@ -1169,7 +1319,7 @@
         </div>
     </footer>
 
-    <!-- Script to handle form validation, UPI modal, WhatsApp handoff & Firebase Firestore storage -->
+    <!-- Script to handle form validation, carousels, UPI modal, WhatsApp handoff & Firebase Firestore storage -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -1199,6 +1349,67 @@
 
         let pendingLeadData = null;
 
+        // Ghar-Ka-Khana & Results 2-Second Auto-Rotating Carousel
+        const gharSlides = [
+            {
+                src: "./food chart.png",
+                title: "Ghar-Ka-Khana & Results",
+                subtitle: "Sustainable fat loss & hormone balance"
+            },
+            {
+                src: "./before and after 1.jpeg",
+                title: "Client Transformation #1",
+                subtitle: "Visible inch loss & renewed daily energy"
+            },
+            {
+                src: "./before and after 2.jpeg",
+                title: "Client Transformation #2",
+                subtitle: "Consistent live Zoom workouts + home food"
+            },
+            {
+                src: "./before and after 3.jpeg",
+                title: "Client Transformation #3",
+                subtitle: "PCOD/PCOS balance & sustainable stamina"
+            },
+            {
+                src: "./before and after 4.jpeg",
+                title: "Client Transformation #4",
+                subtitle: "Stronger body, calmer mind & lasting confidence"
+            }
+        ];
+        let gharIndex = 0;
+
+        function renderGharSlide(idx) {
+            const imgEl = document.getElementById('gharkakhanaCarouselImg');
+            const titleEl = document.getElementById('gharkakhanaTitle');
+            const subEl = document.getElementById('gharkakhanaSubtitle');
+            const dots = document.querySelectorAll('.ghar-dot');
+            const item = gharSlides[idx];
+            if (!imgEl || !item) return;
+
+            imgEl.src = item.src;
+            if (titleEl) titleEl.textContent = item.title;
+            if (subEl) subEl.textContent = item.subtitle;
+            dots.forEach((dot, dIdx) => {
+                if (dIdx === idx) {
+                    dot.classList.remove('w-1.5', 'h-1.5', 'bg-white/70');
+                    dot.classList.add('w-2', 'h-2', 'bg-amber-400');
+                } else {
+                    dot.classList.remove('w-2', 'h-2', 'bg-amber-400');
+                    dot.classList.add('w-1.5', 'h-1.5', 'bg-white/70');
+                }
+            });
+        }
+
+        window.stepGharCarousel = function(dir) {
+            gharIndex = (gharIndex + dir + gharSlides.length) % gharSlides.length;
+            renderGharSlide(gharIndex);
+        };
+
+        setInterval(() => {
+            window.stepGharCarousel(1);
+        }, 2000);
+
         window.getSelectedPlanInfo = function() {
             const selectEl = document.getElementById('selectedPlan');
             if (!selectEl) return { planName: '1-Week Trial (₹499)', amount: 499 };
@@ -1227,7 +1438,7 @@
 
         window.highlightPriceCard = function(cardEl) {
             document.querySelectorAll('.price-card').forEach(card => {
-                card.classList.remove('ring-4', 'ring-emerald-500/30', 'border-emerald-600', 'bg-white');
+                card.classList.remove('ring-4', 'ring-emerald-500/30', 'border-emerald-600');
             });
             if (cardEl) {
                 cardEl.classList.add('ring-4', 'ring-emerald-500/30', 'border-emerald-600');
@@ -1419,7 +1630,6 @@
             fieldIds.forEach(id => setFieldError(id, ''));
             document.getElementById('formGeneralError')?.classList.add('hidden');
 
-            // 1. Full Name validation
             const fullName = document.getElementById('fullName')?.value.trim() || "";
             if (!fullName) {
                 setFieldError('fullName', 'Please enter your full name.');
@@ -1429,7 +1639,6 @@
                 isValid = false;
             }
 
-            // 2. Email validation
             const emailVal = document.getElementById('email')?.value.trim() || "";
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
             if (!emailVal) {
@@ -1440,7 +1649,6 @@
                 isValid = false;
             }
 
-            // 3. Country-specific Phone validation
             const countrySelect = document.getElementById('countryCode');
             const selectedCountry = countrySelect.options[countrySelect.selectedIndex];
             const countryCode = countrySelect.value;
@@ -1465,14 +1673,12 @@
                 isValid = false;
             }
 
-            // 4. Age validation
             const ageVal = Number(document.getElementById('age')?.value);
             if (!ageVal || ageVal < 15 || ageVal > 90) {
                 setFieldError('age', 'Please enter a valid age between 15 and 90.');
                 isValid = false;
             }
 
-            // 5. Occupation dropdown validation (optional)
             const allowedOccupations = ["", "Working", "Housewife", "Business Owner", "Others"];
             const occupation = document.getElementById('occupation')?.value || "";
             if (!allowedOccupations.includes(occupation)) {
@@ -1480,14 +1686,12 @@
                 isValid = false;
             }
 
-            // 6. Gender validation
             const gender = document.getElementById('gender')?.value || "";
             if (!gender) {
                 setFieldError('gender', 'Please select your gender.');
                 isValid = false;
             }
 
-            // 7. City validation (Indian cities autocomplete or custom city name in letters)
             const cityVal = document.getElementById('city')?.value.trim() || "";
             if (!cityVal) {
                 setFieldError('city', 'Please enter or select your city.');
@@ -1497,14 +1701,12 @@
                 isValid = false;
             }
 
-            // 8. Marital Status
             const maritalStatus = document.getElementById('maritalStatus')?.value || "";
             if (!maritalStatus) {
                 setFieldError('maritalStatus', 'Please select your marital status.');
                 isValid = false;
             }
 
-            // 9. Number of Kids & Youngest Kid Age
             const numKids = document.getElementById('numKids')?.value || "";
             if (!numKids) {
                 setFieldError('numKids', 'Please select number of kids (choose 0 if none).');
@@ -1518,7 +1720,6 @@
                 }
             }
 
-            // 10. Biggest Struggle Checkboxes
             const checkedStruggles = Array.from(document.querySelectorAll('input[name="struggle"]:checked')).map(cb => cb.value);
             const otherChecked = document.getElementById('struggleOtherCheckbox')?.checked;
             const otherText = document.getElementById('otherStruggleText')?.value.trim() || "";
