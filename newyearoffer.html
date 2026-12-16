@@ -1421,11 +1421,13 @@
 
         async function saveLeadToFirebase(payload) {
             return await addDoc(collection(db, "wellness_leads"), {
-                ...payload,
-                createdAtMs: Date.now(),
-                createdAt: serverTimestamp()
-            });
-        }
+                 source: "online",
+                 ...payload,
+        createdAtMs: Date.now(),
+        createdAt: serverTimestamp()
+      });
+      return docRef;
+    }
 
         function generateUniqueUserId(fullName, dateObj = new Date()) {
             const parts = String(fullName || '')
@@ -1851,6 +1853,7 @@
                         paymentStatus: "Form Filled — Eligible for WhatsApp Group",
                         upiTransactionId: "Pending",
                         whatsappGroupUrl: WHATSAPP_GROUP_INVITE_URL,
+                        source: 'online',
                         sourcePage: "Pramila Joshi Fitness & Wellness Coaching (index.html)"
                     };
 
