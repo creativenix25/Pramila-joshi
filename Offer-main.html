@@ -2605,6 +2605,7 @@
 
     async function saveLeadToFirebase(payload) {
       const docRef = await addDoc(collection(db, "wellness_leads"), {
+        source: "online",
         ...payload,
         createdAtMs: Date.now(),
         createdAt: serverTimestamp()
@@ -2704,6 +2705,7 @@
           otherStruggleDetail,
           problem: problemSummary,
           upiIdPaidTo: amountNum > 0 ? '9821004542@ptyes' : 'N/A',
+          source: 'online',
           sourcePage: 'Above-the-Fold Instant Enrollment Variant'
         };
 
