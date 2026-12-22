@@ -1417,41 +1417,22 @@
                 currency: 'INR',
                 lead_id: leadId
             });
+
+            // Meta Pixel Lead event (fires only after validation + Firebase save succeed)
+            if (typeof fbq === 'function') {
+                fbq('track', 'Lead', {
+                    value: 1,
+                });
+            }
         }
 
         async function saveLeadToFirebase(payload) {
             return await addDoc(collection(db, "wellness_leads"), {
-                 source: "online",
-                 ...payload,
-        createdAtMs: Date.now(),
-        createdAt: serverTimestamp()
-      });
-      return docRef;
-    }
-
-        function generateUniqueUserId(fullName, dateObj = new Date()) {
-            const parts = String(fullName || '')
-                .trim()
-                .replace(/[^a-zA-Z\s]/g, '')
-                .split(/\s+/)
-                .filter(Boolean);
-            const first3 = (parts[0] || '').slice(0, 3).toUpperCase().padEnd(3, 'X');
-            const lastPart = parts.length > 1 ? parts[parts.length - 1] : '';
-            const last3 = lastPart.slice(0, 3).toUpperCase().padEnd(3, 'X');
-            const dd = String(dateObj.getDate()).padStart(2, '0');
-            const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
-            const yyyy = String(dateObj.getFullYear());
-            return `${first3}${last3}${dd}${mm}${yyyy}`;
-        }
-
-        window.highlightPriceCard = function(cardEl) {
-            document.querySelectorAll('.price-card').forEach(card => {
-                card.classList.remove('ring-4', 'ring-emerald-500/30', 'border-emerald-600');
+                ...payload,
+                createdAtMs: Date.now(),
+                createdAt: serverTimestamp()
             });
-            if (cardEl) {
-                cardEl.classList.add('ring-4', 'ring-emerald-500/30', 'border-emerald-600');
-            }
-        };
+        }
 
         window.getSelectedPlanInfo = function() {
             const selectEl = document.getElementById('selectedPlan');
@@ -1476,6 +1457,15 @@
             if (selectEl) {
                 selectEl.value = planValue;
                 window.updateSelectedAmount();
+            }
+        };
+
+        window.highlightPriceCard = function(card) {
+            document.querySelectorAll('.price-card').forEach(c => {
+                c.classList.remove('ring-4', 'ring-emerald-500/30', 'border-emerald-600');
+            });
+            if (card) {
+                card.classList.add('ring-4', 'ring-emerald-500/30', 'border-emerald-600');
             }
         };
 
@@ -1516,37 +1506,27 @@
             const kidsAgeInput = document.getElementById('kidsAge');
             if (!kidsAgeInput) return;
             if (numKids === "0") {
-                kidsAgeInput.value = "N/A";
+                kidsAgeInput.value = "";
+                kidsAgeInput.placeholder = "N/A (0 kids)";
                 kidsAgeInput.disabled = true;
             } else {
-                if (kidsAgeInput.value === "N/A") kidsAgeInput.value = "";
                 kidsAgeInput.disabled = false;
+                kidsAgeInput.placeholder = "e.g. 5 (years)";
             }
         };
 
         window.toggleOtherStruggleInput = function() {
             const otherCb = document.getElementById('struggleOtherCheckbox');
             const container = document.getElementById('otherStruggleContainer');
-            const textInput = document.getElementById('otherStruggleText');
             if (!otherCb || !container) return;
             if (otherCb.checked) {
                 container.classList.remove('hidden');
             } else {
                 container.classList.add('hidden');
-                if (textInput) textInput.value = "";
+                const otherText = document.getElementById('otherStruggleText');
+                if (otherText) otherText.value = '';
             }
         };
-
-        function getSelectedStruggles() {
-            const checked = Array.from(document.querySelectorAll('input[name="struggle"]:checked')).map(cb => cb.value);
-            return checked.map(val => {
-                if (val === "Other") {
-                    const detail = document.getElementById('otherStruggleText')?.value.trim();
-                    return detail ? `Other (${detail})` : "Other";
-                }
-                return val;
-            });
-        }
 
         function setFieldError(fieldId, message) {
             const errEl = document.getElementById(`error-${fieldId}`);
@@ -1576,8 +1556,7 @@
 
         function validateIntakeForm() {
             let isValid = true;
-            const fieldIds = ['fullName', 'email', 'phone', 'age', 'occupation', 'gender', 'city', 'maritalStatus', 'numKids', 'kidsAge', 'problem'];
-            fieldIds.forEach(id => setFieldError(id, ''));
+            ['fullName', 'email', 'phone', 'age', 'occupation', 'gender', 'city', 'maritalStatus', 'numKids', 'kidsAge', 'problem'].forEach(id => setFieldError(id, ''));
             document.getElementById('formGeneralError')?.classList.add('hidden');
 
             const fullName = document.getElementById('fullName')?.value.trim() || "";
@@ -1611,15 +1590,15 @@
                 isValid = false;
             } else if (countryCode === "+91") {
                 if (rawPhone.length !== 10) {
-                    setFieldError('phone', `Indian mobile number (+91) must be exactly 10 digits (you entered ${rawPhone.length}).`);
+                    setFieldError('phone', `Indian mobile number (+91) must be exact 10 digits (you entered ${rawPhone.length}).`);
                     isValid = false;
                 } else if (!/^[6-9]\d{9}$/.test(rawPhone)) {
                     setFieldError('phone', 'Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.');
                     isValid = false;
                 }
             } else if (rawPhone.length < minDigits || rawPhone.length > maxDigits) {
-                const reqText = minDigits === maxDigits ? `exactly ${minDigits} digits` : `${minDigits} to ${maxDigits} digits`;
-                setFieldError('phone', `Phone number for ${countryCode} must be ${reqText} (you entered ${rawPhone.length}).`);
+                const reqText = minDigits === maxDigits ? `exact ${minDigits} digits` : `${minDigits} to ${maxDigits} digits`;
+                setFieldError('phone', `Phone number for ${countryCode} must be ${reqText}.`);
                 isValid = false;
             }
 
@@ -1651,31 +1630,17 @@
             if (!numKids) {
                 setFieldError('numKids', 'Please select number of kids (choose 0 if none).');
                 isValid = false;
-            } else if (numKids !== "0") {
-                const kidsAgeRaw = document.getElementById('kidsAge')?.value.trim() || "";
-                const kidsAgeNum = Number(kidsAgeRaw);
-                if (!kidsAgeRaw || Number.isNaN(kidsAgeNum) || kidsAgeNum < 0 || kidsAgeNum > 60) {
-                    setFieldError('kidsAge', 'Please enter youngest kid age in years (0 to 60).');
-                    isValid = false;
-                }
             }
 
-            const struggles = getSelectedStruggles();
-            if (struggles.length === 0) {
-                setFieldError('problem', 'Please select at least 1 struggle above.');
+            const checkedStruggles = Array.from(document.querySelectorAll('input[name="struggle"]:checked')).map(cb => cb.value);
+            if (checkedStruggles.length === 0) {
+                setFieldError('problem', 'Please select at least one struggle option.');
                 isValid = false;
-            } else if (document.getElementById('struggleOtherCheckbox')?.checked) {
-                const otherDetail = document.getElementById('otherStruggleText')?.value.trim() || "";
-                if (!otherDetail || !hasMeaningfulLetters(otherDetail, 2)) {
-                    setFieldError('problem', 'Please specify your other struggle using words.');
-                    isValid = false;
-                }
             }
 
             if (!isValid) {
                 document.getElementById('formGeneralError')?.classList.remove('hidden');
             }
-
             return isValid;
         }
 
@@ -1692,7 +1657,6 @@
             document.getElementById('upiDeepLinkBtn').href = upiUri;
             document.getElementById('upiTransactionId').value = "";
             document.getElementById('modalErrorMsg').classList.add('hidden');
-
             document.getElementById('upiPaymentModal').classList.remove('hidden');
         }
 
@@ -1720,236 +1684,93 @@
             if (pendingLeadData) {
                 const summaryEl = document.getElementById('successSummaryText');
                 if (summaryEl) {
-                    summaryEl.textContent = `Thank you, ${pendingLeadData.fullName} (Member ID: ${pendingLeadData.userUniqueId})! Your details are saved. Welcome to Pramila Joshi's official WhatsApp community group—you can also complete your payment anytime.`;
+                    summaryEl.textContent = `Thank you, ${pendingLeadData.fullName}! Your details are saved. Welcome to Pramila Joshi's official WhatsApp community group!`;
                 }
-                document.getElementById('formFields')?.classList.add('hidden');
-                document.getElementById('formSuccess')?.classList.remove('hidden');
-                document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth' });
             }
+            document.getElementById('formFields')?.classList.add('hidden');
+            document.getElementById('formSuccess')?.classList.remove('hidden');
+            document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth' });
         };
-
-        // Carousels & Ghar-Ka-Khana Auto-Rotating Gallery
-        window.scrollJourneyCarousel = function(direction) {
-            const track = document.getElementById('journeyCarousel');
-            if (!track) return;
-            const slide = track.querySelector('.journey-slide');
-            const step = slide ? slide.offsetWidth + 24 : 340;
-            track.scrollBy({ left: direction * step, behavior: 'smooth' });
-        };
-
-        window.goToJourneySlide = function(index) {
-            const track = document.getElementById('journeyCarousel');
-            if (!track) return;
-            const slides = track.querySelectorAll('.journey-slide');
-            if (slides[index]) {
-                track.scrollTo({ left: slides[index].offsetLeft - track.offsetLeft, behavior: 'smooth' });
-            }
-        };
-
-        window.scrollTestimonials = function(direction) {
-            const track = document.getElementById('testimonialsCarousel');
-            if (!track) return;
-            const slide = track.querySelector('.testimonial-slide');
-            const step = slide ? slide.offsetWidth + 24 : 340;
-            track.scrollBy({ left: direction * step, behavior: 'smooth' });
-        };
-
-        window.goToTestimonialSlide = function(index) {
-            const track = document.getElementById('testimonialsCarousel');
-            if (!track) return;
-            const slides = track.querySelectorAll('.testimonial-slide');
-            if (slides[index]) {
-                track.scrollTo({ left: slides[index].offsetLeft - track.offsetLeft, behavior: 'smooth' });
-            }
-        };
-
-        const gharSlides = [
-            { src: './food chart.png', title: 'Ghar-Ka-Khana & Results', subtitle: 'Sustainable fat loss & hormone balance' },
-            { src: './before and after 1.jpeg', title: 'Client Transformation #1', subtitle: 'Visible inch loss & renewed energy' },
-            { src: './before and after 2.jpeg', title: 'Client Transformation #2', subtitle: 'Consistent home workouts & nutrition' },
-            { src: './before and after 3.jpeg', title: 'Client Transformation #3', subtitle: 'PCOD/PCOS & weight balance progress' },
-            { src: './before and after 4.jpeg', title: 'Client Transformation #4', subtitle: 'Healthy lifestyle & lasting confidence' }
-        ];
-        let gharIndex = 0;
-
-        window.stepGharCarousel = function(dir) {
-            gharIndex = (gharIndex + dir + gharSlides.length) % gharSlides.length;
-            const item = gharSlides[gharIndex];
-            const imgEl = document.getElementById('gharkakhanaCarouselImg');
-            const titleEl = document.getElementById('gharkakhanaTitle');
-            const subEl = document.getElementById('gharkakhanaSubtitle');
-            if (imgEl) imgEl.src = item.src;
-            if (titleEl) titleEl.textContent = item.title;
-            if (subEl) subEl.textContent = item.subtitle;
-            document.querySelectorAll('#gharkakhanaDots .ghar-dot').forEach((dot, idx) => {
-                if (idx === gharIndex) {
-                    dot.classList.remove('w-1.5', 'bg-white/70');
-                    dot.classList.add('w-2', 'bg-amber-400');
-                } else {
-                    dot.classList.remove('w-2', 'bg-amber-400');
-                    dot.classList.add('w-1.5', 'bg-white/70');
-                }
-            });
-        };
-
-        setInterval(() => {
-            window.stepGharCarousel(1);
-        }, 2000);
 
         function bindIntakeForm() {
             const intakeForm = document.getElementById('intakeForm');
-            if (intakeForm && intakeForm.dataset.bound !== "true") {
-                intakeForm.dataset.bound = "true";
-                intakeForm.addEventListener('submit', async function(e) {
-                    e.preventDefault();
-                    if (!validateIntakeForm()) {
-                        return;
-                    }
+            if (!intakeForm || intakeForm.dataset.bound === "true") return;
+            intakeForm.dataset.bound = "true";
 
-                    const proceedBtn = document.getElementById('proceedToPayBtn');
-                    const proceedBtnText = document.getElementById('proceedBtnText');
-                    const originalProceedText = proceedBtnText ? proceedBtnText.textContent : '';
-                    if (proceedBtn) proceedBtn.disabled = true;
-                    if (proceedBtnText) proceedBtnText.textContent = 'Saving Your Details...';
+            intakeForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                if (!validateIntakeForm()) {
+                    return;
+                }
 
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<span>Saving Details...</span>';
+                }
+
+                try {
                     const { planName, amount } = window.getSelectedPlanInfo();
                     const countryCode = document.getElementById('countryCode')?.value || "+91";
                     const rawPhone = (document.getElementById('phone')?.value || "").replace(/\D/g, '');
                     const formattedPhone = countryCode === "OTHER" ? `+${rawPhone}` : `${countryCode} ${rawPhone}`;
-                    const strugglesList = getSelectedStruggles();
-                    const otherStruggleDetail = document.getElementById('otherStruggleText')?.value.trim() || "";
-                    const numKidsVal = document.getElementById('numKids')?.value || "";
-                    const youngestKidAgeVal = numKidsVal === "0" ? "N/A" : (document.getElementById('kidsAge')?.value.trim() || "");
-                    const occupationVal = document.getElementById('occupation')?.value || "Not Specified";
-                    const fullNameVal = document.getElementById('fullName')?.value.trim() || "";
-                    const userUniqueId = generateUniqueUserId(fullNameVal, new Date());
+
+                    const checkedStruggles = Array.from(document.querySelectorAll('input[name="struggle"]:checked')).map(cb => {
+                        if (cb.value === 'Other') {
+                            const detail = document.getElementById('otherStruggleText')?.value.trim() || '';
+                            return detail ? `Other (${detail})` : 'Other';
+                        }
+                        return cb.value;
+                    });
 
                     const formData = {
-                        userUniqueId: userUniqueId,
-                        offerTier: planName,
                         selectedPlan: planName,
-                        amount: amount,
-                        amountPaid: 0,
-                        intendedAmount: amount,
-                        amountFormatted: `₹0 (Selected: ₹${amount.toLocaleString('en-IN')})`,
+                        amountPaid: amount,
+                        amountFormatted: `₹${amount.toLocaleString('en-IN')}`,
                         currency: "INR",
-                        fullName: fullNameVal,
+                        fullName: document.getElementById('fullName')?.value.trim() || "",
                         email: document.getElementById('email')?.value.trim().toLowerCase() || "",
                         countryCode: countryCode,
                         phone: formattedPhone,
                         age: document.getElementById('age')?.value.trim() || "",
-                        occupation: occupationVal,
+                        occupation: document.getElementById('occupation')?.value.trim() || "",
                         gender: document.getElementById('gender')?.value || "",
                         city: document.getElementById('city')?.value.trim() || "",
                         maritalStatus: document.getElementById('maritalStatus')?.value || "",
-                        numKids: numKidsVal,
-                        youngestKidAge: youngestKidAgeVal,
-                        kidsAge: youngestKidAgeVal,
-                        kidsInfo: numKidsVal === "0" ? "0 kids" : `${numKidsVal} kid(s), youngest age: ${youngestKidAgeVal}`,
-                        biggestStruggles: strugglesList,
-                        otherStruggleDetail: otherStruggleDetail,
-                        problem: strugglesList.join(", "),
-                        paymentMethod: "Form Submitted (Payment Pending)",
-                        paymentStatus: "Form Filled — Eligible for WhatsApp Group",
-                        upiTransactionId: "Pending",
-                        whatsappGroupUrl: WHATSAPP_GROUP_INVITE_URL,
-                        source: 'online',
-                        sourcePage: "Pramila Joshi Fitness & Wellness Coaching (index.html)"
+                        numKids: document.getElementById('numKids')?.value || "",
+                        kidsAge: document.getElementById('kidsAge')?.value.trim() || "",
+                        biggestStruggles: checkedStruggles,
+                        problem: checkedStruggles.join(', '),
+                        paymentStatus: "Lead Captured (Awaiting Payment)",
+                        sourcePage: "index.html"
                     };
 
-                    try {
-                        const savedDocRef = await saveLeadToFirebase(formData);
-                        savedLeadDocId = savedDocRef && savedDocRef.id ? savedDocRef.id : null;
+                    pendingLeadData = formData;
 
-                        pushLeadOnce({
-                            offerTier: formData.offerTier || formData.selectedPlan || 'unknown_offer',
-                            leadValue: amount || 0,
-                            leadId: savedLeadDocId || ''
-                        });
-                    } catch (err) {
-                        console.error("Initial lead save error:", err);
-                        window.__creativenixLeadPushed = false;
-                    } finally {
-                        if (proceedBtn) proceedBtn.disabled = false;
-                        if (proceedBtnText) proceedBtnText.textContent = originalProceedText;
-                    }
+                    // 1. Save lead to Firebase immediately on first form submit
+                    const savedDocRef = await saveLeadToFirebase(formData);
+                    savedLeadDocId = savedDocRef && savedDocRef.id ? savedDocRef.id : null;
 
-                    openUpiModal({
-                        ...formData,
-                        amountPaid: amount,
-                        amountFormatted: `₹${amount.toLocaleString('en-IN')}`
+                    // 2. Fire lead submission event immediately after first form submit & save
+                    pushLeadOnce({
+                        offerTier: planName,
+                        leadValue: amount,
+                        leadId: savedLeadDocId || ''
                     });
-                });
-            }
 
-            const upiConfirmForm = document.getElementById('upiConfirmForm');
-            if (upiConfirmForm && upiConfirmForm.dataset.bound !== "true") {
-                upiConfirmForm.dataset.bound = "true";
-                upiConfirmForm.addEventListener('submit', async function(e) {
-                    e.preventDefault();
-                    if (!pendingLeadData) return;
-
-                    const utrInput = document.getElementById('upiTransactionId')?.value.trim() || "";
-                    const utr = utrInput || "Screenshot via WhatsApp";
-                    const errorBox = document.getElementById('modalErrorMsg');
-                    const confirmBtn = document.getElementById('confirmPaymentBtn');
-                    const originalBtnHtml = confirmBtn.innerHTML;
-
-                    errorBox.classList.add('hidden');
-                    confirmBtn.disabled = true;
-                    confirmBtn.innerHTML = '<span>Saving Booking & Opening WhatsApp...</span>';
-
-                    try {
-                        const finalPayload = {
-                            ...pendingLeadData,
-                            upiTransactionId: utr,
-                            upiIdPaidTo: COACH_UPI_ID,
-                            paymentMethod: "UPI + WhatsApp Receipt",
-                            paymentStatus: "Submitted (Awaiting Screenshot Verification)"
-                        };
-
-                        if (savedLeadDocId) {
-                            await updateDoc(doc(db, "wellness_leads", savedLeadDocId), {
-                                amountPaid: finalPayload.amountPaid,
-                                amountFormatted: finalPayload.amountFormatted,
-                                upiTransactionId: utr,
-                                upiIdPaidTo: COACH_UPI_ID,
-                                paymentMethod: "UPI + WhatsApp Receipt",
-                                paymentStatus: "Submitted (Awaiting Screenshot Verification)",
-                                updatedAtMs: Date.now()
-                            });
-                        } else {
-                            const savedDocRef = await saveLeadToFirebase(finalPayload);
-                            savedLeadDocId = savedDocRef && savedDocRef.id ? savedDocRef.id : null;
-                        }
-
-                        const waMessage = `Hi Pramila! I have just paid ₹${finalPayload.amountPaid.toLocaleString('en-IN')} via UPI for *${finalPayload.selectedPlan}*.\n\n*Member ID:* ${finalPayload.userUniqueId}\n*Name:* ${finalPayload.fullName}\n*Phone:* ${finalPayload.phone}\n*City:* ${finalPayload.city}\n*UPI Ref:* ${utr}\n\nAttaching my payment screenshot below 👇`;
-                        const waUrl = `https://wa.me/${COACH_WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
-
-                        window.closeUpiModal();
-                        const summaryEl = document.getElementById('successSummaryText');
-                        if (summaryEl) {
-                            summaryEl.textContent = `Thank you, ${finalPayload.fullName} (Member ID: ${finalPayload.userUniqueId})! Your booking for "${finalPayload.selectedPlan}" (₹${finalPayload.amountPaid.toLocaleString('en-IN')}) is saved. Join our official WhatsApp group below or send your payment screenshot.`;
-                        }
-                        const waBtn = document.getElementById('successWhatsappBtn');
-                        if (waBtn) {
-                            waBtn.href = waUrl;
-                        }
-                        document.getElementById('formFields')?.classList.add('hidden');
-                        document.getElementById('formSuccess')?.classList.remove('hidden');
-                        document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth' });
-
-                        window.open(waUrl, '_blank', 'noopener,noreferrer');
-                    } catch (err) {
-                        console.error("Error saving payment & lead to Firebase:", err);
-                        errorBox.textContent = "Could not save booking right now. Please check your connection and try again.";
-                        errorBox.classList.remove('hidden');
-                    } finally {
-                        confirmBtn.disabled = false;
-                        confirmBtn.innerHTML = originalBtnHtml;
+                    // 3. Open the UPI Payment Modal (user can pay or join WhatsApp group directly)
+                    openUpiModal(formData);
+                } catch (err) {
+                    console.error("Lead save failed on first form submit:", err);
+                    window.__creativenixLeadPushed = false;
+                } finally {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalBtnHtml;
                     }
-                });
-            }
+                }
+            });
         }
 
         if (document.readyState === "loading") {
