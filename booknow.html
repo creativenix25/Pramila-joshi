@@ -75,4 +75,290 @@
     <!-- Application / Intake Form Section -->
     <main class="py-8 sm:py-12 flex-grow flex items-center">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-            <div class="bg-gradient-to
+            <div class="bg-gradient-to-br from-emerald-900 to-emerald-950 rounded-3xl p-4 sm:p-8 md:p-12 shadow-2xl text-white relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-64 h-64 bg-emerald-800 rounded-full blur-3xl opacity-40"></div>
+                
+                <div class="relative z-10 text-center max-w-2xl mx-auto mb-8 sm:mb-10 space-y-2.5 sm:space-y-3">
+                    <span class="bg-emerald-800/80 text-emerald-200 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider border border-emerald-700">Step 1: Details &bull; Step 2: UPI Payment</span>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold text-white">Book Your Program &amp; Pay via UPI</h1>
+                    <p class="text-emerald-200 text-sm sm:text-base">Select your preferred plan below, fill in your details, and complete your instant UPI payment.</p>
+                </div>
+
+                <form id="intakeForm" novalidate class="relative z-10 space-y-5 sm:space-y-6 bg-white text-emerald-950 p-4 sm:p-8 md:p-10 rounded-2xl shadow-xl">
+                    <!-- Success Confirmation View -->
+                    <div id="formSuccess" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-900 p-6 rounded-xl text-center space-y-4">
+                        <div class="w-14 h-14 bg-emerald-600 text-white rounded-full flex items-center justify-center text-2xl mx-auto shadow-md">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Booking &amp; Details Saved!</h3>
+                        <p id="successSummaryText" class="text-sm text-emerald-700">Thank you! Your details have been saved. Please email your UPI payment screenshot or any questions to <strong>business.pramila.joshi@gmail.com</strong> so our team can confirm your slot.</p>
+                        <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 pt-2">
+                            <a id="successEmailBtn" href="mailto:business.pramila.joshi@gmail.com?subject=Booking%20%26%20Payment%20Confirmation%20-%20Pramila%20Joshi%20Fitness" class="w-full sm:w-auto bg-emerald-700 hover:bg-emerald-800 text-white text-xs px-6 py-3.5 rounded-xl font-extrabold shadow-md flex items-center justify-center space-x-2 transition">
+                                <i class="fa-solid fa-envelope text-base"></i>
+                                <span>Email Payment Receipt / Support</span>
+                            </a>
+                            <button type="button" onclick="resetForm()" class="w-full sm:w-auto bg-white hover:bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs px-5 py-3.5 rounded-xl font-semibold shadow-xs transition cursor-pointer">Book Another Session</button>
+                        </div>
+                    </div>
+
+                    <!-- Complete Intake Form Fields -->
+                    <div id="formFields" class="space-y-5 sm:space-y-6">
+                        <!-- 1. Plan Selection, Promo Code (NEWYEAR27) & Dynamic Amount -->
+                        <div class="bg-emerald-50 border border-emerald-200 p-3.5 sm:p-4 rounded-2xl space-y-3">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Choose Your Program / Plan <span class="text-red-500">*</span></label>
+                                <select id="selectedPlan" onchange="updateSelectedAmount()" required class="w-full px-3.5 sm:px-4 py-3 rounded-xl border border-emerald-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-base sm:text-sm font-semibold bg-white text-emerald-950">
+                                    <option value="1-Week Trial (₹499)" data-amount="499" selected>1-Week Trial — ₹499 (30-min 1-on-1 + 5 Days Yoga)</option>
+                                    <option value="1-Month Pay Right Now Offer (₹2,000)" data-amount="2000">Pay Right Now: 1-Month Offer — ₹2,000 (Save ₹1,000)</option>
+                                    <option value="6-Month Special Offer (₹8,000)" data-amount="8000">December Special: 6 Months — ₹8,000 (One-Time)</option>
+                                    <option value="1-Year Special Offer (₹12,000)" data-amount="12000">December Special: 1 Year — ₹12,000 (One-Time)</option>
+                                    <option id="promoFreeTrialOption" value="3-Day FREE Trial (Promo: NEWYEAR27)" data-amount="0" disabled class="text-slate-400">🔒 3-Day FREE Trial — ₹0 (Apply code NEWYEAR27 to unlock)</option>
+                                </select>
+                            </div>
+
+                            <!-- Inline Promo Code Box -->
+                            <div class="bg-white border border-amber-300 rounded-xl p-3 space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-amber-900">Have a Promo Code?</span>
+                                    <button type="button" onclick="applyQuickPromo('NEWYEAR27')" class="text-[11px] font-extrabold bg-amber-100 hover:bg-amber-200 text-amber-900 px-2.5 py-1 rounded-full border border-amber-300 transition cursor-pointer">
+                                        Tap to Apply NEWYEAR27
+                                    </button>
+                                </div>
+                                <div class="flex flex-col sm:flex-row gap-2">
+                                    <input type="text" id="promoCodeInput" placeholder="Enter code e.g. NEWYEAR27" class="w-full sm:flex-1 px-3.5 py-2.5 rounded-lg border border-emerald-200 focus:ring-2 focus:ring-amber-400 focus:outline-none text-base sm:text-sm uppercase font-semibold bg-sage-50/50">
+                                    <button type="button" id="applyPromoBtn" onclick="applyPromoCode()" class="w-full sm:w-auto px-4 py-2.5 rounded-lg bg-amber-400 hover:bg-amber-500 text-emerald-950 font-extrabold text-xs uppercase tracking-wider transition cursor-pointer">
+                                        Apply Code
+                                    </button>
+                                </div>
+                                <p class="text-[11px] font-semibold text-emerald-800">Use code <strong class="text-amber-700">NEWYEAR27</strong> to unlock your <strong class="text-emerald-900">3-Day FREE Trial (₹0)</strong></p>
+                                <p id="promoFeedback" class="hidden text-xs font-semibold"></p>
+                            </div>
+
+                            <div class="mt-1 flex items-center justify-between text-xs text-emerald-800 px-1">
+                                <span>Payable Amount via UPI:</span>
+                                <span id="displayPayableAmount" class="text-base font-extrabold text-emerald-700">₹499</span>
+                            </div>
+                        </div>
+
+                        <!-- 2. Full Name & Email Address -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Full Name <span class="text-red-500">*</span></label>
+                                <input type="text" id="fullName" required placeholder="e.g. Priya Sharma" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-base sm:text-sm bg-sage-50/50">
+                                <p id="error-fullName" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Email Address <span class="text-red-500">*</span></label>
+                                <input type="email" id="email" required placeholder="e.g. priya.sharma@gmail.com" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-base sm:text-sm bg-sage-50/50">
+                                <p id="error-email" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
+                            </div>
+                        </div>
+
+                        <!-- 3. Phone Number & Age -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Phone Number <span class="text-red-500">*</span></label>
+                                <div class="flex rounded-xl border border-emerald-200 focus-within:ring-2 focus-within:ring-emerald-500 bg-sage-50/50 overflow-hidden">
+                                    <select id="countryCode" onchange="updatePhoneConstraints()" aria-label="Country Code" class="px-2.5 sm:px-3 py-3 bg-emerald-50 border-r border-emerald-200 text-base sm:text-sm font-semibold text-emerald-900 focus:outline-none shrink-0">
+                                        <option value="+91" data-min="10" data-max="10" selected>🇮🇳 +91</option>
+                                        <option value="+1" data-min="10" data-max="10">🇺🇸 +1</option>
+                                        <option value="+44" data-min="10" data-max="11">🇬🇧 +44</option>
+                                        <option value="+971" data-min="9" data-max="9">🇦🇪 +971</option>
+                                        <option value="+61" data-min="9" data-max="9">🇦🇺 +61</option>
+                                        <option value="+65" data-min="8" data-max="8">🇸🇬 +65</option>
+                                        <option value="OTHER" data-min="7" data-max="15">🌍 Other</option>
+                                    </select>
+                                    <input type="tel" id="phone" inputmode="numeric" maxlength="10" required placeholder="10-digit mobile number" oninput="sanitizePhoneInput(this)" class="w-full min-w-0 px-3.5 py-3 text-base sm:text-sm bg-transparent focus:outline-none">
+                                </div>
+                                <p id="phoneHint" class="text-[11px] text-emerald-700 mt-1">Enter exact 10-digit Indian mobile number.</p>
+                                <p id="error-phone" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Age <span class="text-red-500">*</span></label>
+                                <input type="number" id="age" min="15" max="90" required placeholder="e.g. 32" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-base sm:text-sm bg-sage-50/50">
+                                <p id="error-age" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
+                            </div>
+                        </div>
+
+                        <!-- 4. Occupation Dropdown & Gender Dropdown -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Occupation <span class="text-emerald-600 font-normal normal-case">(Optional)</span></label>
+                                <select id="occupation" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-base sm:text-sm bg-sage-50/50">
+                                    <option value="" selected>Select occupation (optional)</option>
+                                    <option value="Working">Working</option>
+                                    <option value="Housewife">Housewife</option>
+                                    <option value="Business Owner">Business Owner</option>
+                                    <option value="Others">Others</option>
+                                </select>
+                                <p id="error-occupation" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Gender <span class="text-red-500">*</span></label>
+                                <select id="gender" required class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-base sm:text-sm bg-sage-50/50">
+                                    <option value="" disabled selected>Select gender</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Non-Binary / Other">Non-Binary / Other</option>
+                                    <option value="Prefer not to say">Prefer not to say</option>
+                                </select>
+                                <p id="error-gender" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
+                            </div>
+                        </div>
+
+                        <!-- 5. Searchable City (Indian Cities + Custom Entry), Marital Status, No. of Kids & Youngest Kid Age -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">City <span class="text-red-500">*</span></label>
+                                <input type="text" id="city" list="cityOptions" required placeholder="Type initials (e.g. Mum)" autocomplete="off" class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-base sm:text-sm bg-sage-50/50">
+                                <datalist id="cityOptions">
+                                    <option value="Agartala"></option>
+                                    <option value="Agra"></option>
+                                    <option value="Ahmedabad"></option>
+                                    <option value="Aizawl"></option>
+                                    <option value="Ajmer"></option>
+                                    <option value="Akola"></option>
+                                    <option value="Aligarh"></option>
+                                    <option value="Alwar"></option>
+                                    <option value="Ambala"></option>
+                                    <option value="Amravati"></option>
+                                    <option value="Amritsar"></option>
+                                    <option value="Anand"></option>
+                                    <option value="Asansol"></option>
+                                    <option value="Aurangabad (Chhatrapati Sambhajinagar)"></option>
+                                    <option value="Bareilly"></option>
+                                    <option value="Bathinda"></option>
+                                    <option value="Belagavi (Belgaum)"></option>
+                                    <option value="Bengaluru (Bangalore)"></option>
+                                    <option value="Bhagalpur"></option>
+                                    <option value="Bharatpur"></option>
+                                    <option value="Bharuch"></option>
+                                    <option value="Bhavnagar"></option>
+                                    <option value="Bhilai"></option>
+                                    <option value="Bhilwara"></option>
+                                    <option value="Bhiwandi"></option>
+                                    <option value="Bhopal"></option>
+                                    <option value="Bhubaneswar"></option>
+                                    <option value="Bikaner"></option>
+                                    <option value="Bilaspur"></option>
+                                    <option value="Bokaro"></option>
+                                    <option value="Chandigarh"></option>
+                                    <option value="Chennai"></option>
+                                    <option value="Coimbatore"></option>
+                                    <option value="Cuttack"></option>
+                                    <option value="Darbhanga"></option>
+                                    <option value="Dehradun"></option>
+                                    <option value="Delhi"></option>
+                                    <option value="Dhanbad"></option>
+                                    <option value="Dharwad"></option>
+                                    <option value="Durgapur"></option>
+                                    <option value="Erode"></option>
+                                    <option value="Faridabad"></option>
+                                    <option value="Gandhinagar"></option>
+                                    <option value="Gaya"></option>
+                                    <option value="Ghaziabad"></option>
+                                    <option value="Goa (Panaji)"></option>
+                                    <option value="Gorakhpur"></option>
+                                    <option value="Greater Noida"></option>
+                                    <option value="Guntur"></option>
+                                    <option value="Gurugram (Gurgaon)"></option>
+                                    <option value="Guwahati"></option>
+                                    <option value="Gwalior"></option>
+                                    <option value="Haldwani"></option>
+                                    <option value="Haridwar"></option>
+                                    <option value="Hisar"></option>
+                                    <option value="Howrah"></option>
+                                    <option value="Hubballi"></option>
+                                    <option value="Hyderabad"></option>
+                                    <option value="Imphal"></option>
+                                    <option value="Indore"></option>
+                                    <option value="Itanagar"></option>
+                                    <option value="Jabalpur"></option>
+                                    <option value="Jaipur"></option>
+                                    <option value="Jalandhar"></option>
+                                    <option value="Jalgaon"></option>
+                                    <option value="Jammu"></option>
+                                    <option value="Jamnagar"></option>
+                                    <option value="Jamshedpur"></option>
+                                    <option value="Jhansi"></option>
+                                    <option value="Jodhpur"></option>
+                                    <option value="Junagadh"></option>
+                                    <option value="Kalyan-Dombivli"></option>
+                                    <option value="Kanpur"></option>
+                                    <option value="Karnal"></option>
+                                    <option value="Kochi"></option>
+                                    <option value="Kohima"></option>
+                                    <option value="Kolhapur"></option>
+                                    <option value="Kolkata"></option>
+                                    <option value="Kota"></option>
+                                    <option value="Kozhikode"></option>
+                                    <option value="Kurukshetra"></option>
+                                    <option value="Latur"></option>
+                                    <option value="Lucknow"></option>
+                                    <option value="Ludhiana"></option>
+                                    <option value="Madurai"></option>
+                                    <option value="Mangaluru"></option>
+                                    <option value="Mathura"></option>
+                                    <option value="Meerut"></option>
+                                    <option value="Moradabad"></option>
+                                    <option value="Mumbai"></option>
+                                    <option value="Muzaffarpur"></option>
+                                    <option value="Mysuru (Mysore)"></option>
+                                    <option value="Nagpur"></option>
+                                    <option value="Nanded"></option>
+                                    <option value="Nashik"></option>
+                                    <option value="Navi Mumbai"></option>
+                                    <option value="Nellore"></option>
+                                    <option value="New Delhi"></option>
+                                    <option value="Noida"></option>
+                                    <option value="Panchkula"></option>
+                                    <option value="Panipat"></option>
+                                    <option value="Patiala"></option>
+                                    <option value="Patna"></option>
+                                    <option value="Pimpri-Chinchwad"></option>
+                                    <option value="Prayagraj (Allahabad)"></option>
+                                    <option value="Puducherry"></option>
+                                    <option value="Pune"></option>
+                                    <option value="Raipur"></option>
+                                    <option value="Rajahmundry"></option>
+                                    <option value="Rajkot"></option>
+                                    <option value="Ranchi"></option>
+                                    <option value="Rohtak"></option>
+                                    <option value="Rourkela"></option>
+                                    <option value="Saharanpur"></option>
+                                    <option value="Salem"></option>
+                                    <option value="Sangli"></option>
+                                    <option value="Satara"></option>
+                                    <option value="Shillong"></option>
+                                    <option value="Shimla"></option>
+                                    <option value="Siliguri"></option>
+                                    <option value="Solapur"></option>
+                                    <option value="Sonipat"></option>
+                                    <option value="Srinagar"></option>
+                                    <option value="Surat"></option>
+                                    <option value="Thane"></option>
+                                    <option value="Thiruvananthapuram"></option>
+                                    <option value="Thrissur"></option>
+                                    <option value="Tiruchirappalli"></option>
+                                    <option value="Tirupati"></option>
+                                    <option value="Udaipur"></option>
+                                    <option value="Ujjain"></option>
+                                    <option value="Vadodara"></option>
+                                    <option value="Varanasi"></option>
+                                    <option value="Vasai-Virar"></option>
+                                    <option value="Vellore"></option>
+                                    <option value="Vijayawada"></option>
+                                    <option value="Visakhapatnam"></option>
+                                    <option value="Warangal"></option>
+                                </datalist>
+                                <p id="error-city" class="hidden text-xs text-red-600 mt-1 font-medium"></p>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">Marital Status <span class="text-red-500">*</span></label>
+                                <select id="maritalStatus" required class="w-full px-4 py-3 rounded-xl border border-emerald-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-base sm:text-sm bg-sage-50/50">
+                                    <option value="" disabled selected>Select status</option>
+                                    <option value="Single">Single</option>
+                                    <option value="Married">Married</option>
+                                    <option value="Divorced">Divorced</option>
+                                    <option value="Widowed">Widowed</option>
+                                    <option value="In a Relationship">In a
