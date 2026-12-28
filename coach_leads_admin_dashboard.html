@@ -21,11 +21,14 @@
           <div class="w-9 h-9 rounded-xl bg-emerald-700 flex items-center justify-center font-bold text-base shrink-0">PJ</div>
           <div class="min-w-0">
             <span class="font-bold text-sm sm:text-base block leading-tight truncate">Coach Admin Panel</span>
-            <span class="text-[11px] text-emerald-300 block truncate">Leads &amp; Live Video Sync</span>
+            <span class="text-[11px] text-emerald-300 block truncate">Leads &amp; Live Video Sync • business.pramila.joshi@gmail.com</span>
           </div>
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
+          <a href="mailto:business.pramila.joshi@gmail.com" class="hidden sm:inline-flex items-center px-3 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-emerald-100 font-bold text-xs transition whitespace-nowrap border border-emerald-700">
+            ✉️ Email
+          </a>
           <button type="button" id="export-csv-btn" onclick="exportLeadsCsv()" class="px-3 sm:px-3.5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 active:scale-95 text-emerald-950 font-extrabold text-xs transition cursor-pointer whitespace-nowrap">
             Export CSV
           </button>
@@ -103,6 +106,25 @@
             onclick="resetLeadFilters()"
             class="w-full sm:w-auto px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm border border-slate-300 transition cursor-pointer whitespace-nowrap">
             Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Bulk Selection Action Bar (shown when 1+ leads are checked) -->
+      <div id="bulk-action-bar" class="hidden bg-emerald-950 text-white rounded-2xl px-4 py-3 shadow-md flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 text-xs sm:text-sm font-bold">
+          <span id="bulk-selected-count" class="bg-amber-400 text-emerald-950 px-2.5 py-1 rounded-lg font-extrabold">0 selected</span>
+          <span>Selected leads ready for export or deletion</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="exportSelectedLeadsCsv()" class="px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-xs cursor-pointer">
+            Export Selected CSV
+          </button>
+          <button type="button" onclick="openBulkDeleteModal()" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs cursor-pointer">
+            Delete Selected
+          </button>
+          <button type="button" onclick="clearLeadSelection()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs cursor-pointer">
+            Clear
           </button>
         </div>
       </div>
@@ -492,6 +514,15 @@
       document.getElementById('bulk-delete-modal')?.classList.add('hidden');
     };
 
+    // Single-row delete helper using the same confirmation modal
+    window.deleteSingleLead = function (leadId) {
+      if (!leadId) return;
+      selectedLeadIds.clear();
+      selectedLeadIds.add(leadId);
+      syncBulkSelectionUI();
+      window.openBulkDeleteModal();
+    };
+
     window.confirmBulkDeleteLeads = async function () {
       const idsToDelete = Array.from(selectedLeadIds);
       if (idsToDelete.length === 0) return;
@@ -709,13 +740,15 @@
         });
     }
 
-    function updateSummaryCards() {
-      const totalLeads = allLeads.length;
+    // Recalculate KPI cards based on the currently filtered leads (defaults to allLeads)
+    function updateSummaryCards(leadsToSummarize = allLeads) {
+      const list = Array.isArray(leadsToSummarize) ? leadsToSummarize : [];
+      const totalLeads = list.length;
       let paidCount = 0;
       let freeCount = 0;
       let totalAmount = 0;
 
-      allLeads.forEach((lead) => {
+      list.forEach((lead) => {
         const amt = Number(lead.amountPaid) || 0;
         if (amt > 0) {
           paidCount += 1;
@@ -825,10 +858,11 @@
       });
 
       currentFilteredLeads = filtered;
+      updateSummaryCards(filtered);
       syncBulkSelectionUI();
 
       if (countBadge) {
-        countBadge.textContent = `Showing ${filtered.length} lead${filtered.length === 1 ? '' : 's'}`;
+        countBadge.textContent = `Showing ${filtered.length} of ${allLeads.length} lead${allLeads.length === 1 ? '' : 's'}`;
       }
 
       if (filtered.length === 0) {
@@ -913,10 +947,19 @@
               </div>
 
               ${cleanPhone ? `
-                <a href="https://wa.me/${cleanPhone}?text=${waReplyText}" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-green-600 hover:bg-green-700 active:scale-[0.99] text-white font-bold text-xs text-center shadow-xs transition block">
-                  Message on WhatsApp →
-                </a>
-              ` : ''}
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <a href="https://wa.me/${cleanPhone}?text=${waReplyText}" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-green-600 hover:bg-green-700 active:scale-[0.99] text-white font-bold text-xs text-center shadow-xs transition block">
+                    Message on WhatsApp →
+                  </a>
+                  <button type="button" onclick="deleteSingleLead('${escapeHtml(lead.id)}')" class="py-3 px-4 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold text-xs text-center transition cursor-pointer">
+                    Delete
+                  </button>
+                </div>
+              ` : `
+                <button type="button" onclick="deleteSingleLead('${escapeHtml(lead.id)}')" class="w-full py-3 px-4 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold text-xs text-center transition cursor-pointer">
+                  Delete Entry
+                </button>
+              `}
             </article>
           `;
         }).join('');
@@ -994,11 +1037,16 @@
                 <div><strong class="text-slate-900">Biggest Struggle(s):</strong> ${escapeHtml(strugglesDisplay)}</div>
               </td>
               <td class="py-4 px-4 whitespace-nowrap">
-                ${cleanPhone ? `
-                  <a href="https://wa.me/${cleanPhone}?text=${waReplyText}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-xs shadow-xs transition">
-                    WhatsApp
-                  </a>
-                ` : '—'}
+                <div class="flex items-center gap-1.5">
+                  ${cleanPhone ? `
+                    <a href="https://wa.me/${cleanPhone}?text=${waReplyText}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-xs shadow-xs transition">
+                      WhatsApp
+                    </a>
+                  ` : ''}
+                  <button type="button" onclick="deleteSingleLead('${escapeHtml(lead.id)}')" class="inline-flex items-center px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold text-xs transition cursor-pointer">
+                    Delete
+                  </button>
+                </div>
               </td>
             </tr>
           `;
