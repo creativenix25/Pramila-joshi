@@ -1464,7 +1464,51 @@
             gharIndex = (gharIndex + 1) % gharSlides.length;
             renderGharSlide(gharIndex);
         }, 2000);
-    
+    // Pramila's Journey Carousel Arrow & Dot Controls
+        window.scrollJourneyCarousel = function(direction) {
+            const carousel = document.getElementById('journeyCarousel') || document.getElementById('journey-videos-carousel');
+            if (!carousel) return;
+            const slide = carousel.querySelector('.journey-slide, .snap-start');
+            const scrollAmount = slide ? (slide.offsetWidth + 24) : 340;
+            carousel.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+        };
+
+        window.goToJourneySlide = function(index) {
+            const carousel = document.getElementById('journeyCarousel') || document.getElementById('journey-videos-carousel');
+            if (!carousel) return;
+            const slides = carousel.querySelectorAll('.journey-slide, .snap-start');
+            if (slides[index]) {
+                slides[index].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+            }
+            document.querySelectorAll('#journeyDots .journey-dot, #journey-dots .journey-dot').forEach((dot, i) => {
+                dot.className = i === index
+                    ? 'journey-dot w-6 h-2.5 rounded-full bg-emerald-600 transition-all cursor-pointer'
+                    : 'journey-dot w-2.5 h-2.5 rounded-full bg-emerald-200 hover:bg-emerald-400 transition-all cursor-pointer';
+            });
+        };
+
+        // Testimonials Carousel Arrow & Dot Controls
+        window.scrollTestimonials = function(direction) {
+            const carousel = document.getElementById('testimonialsCarousel') || document.getElementById('testimonials-carousel');
+            if (!carousel) return;
+            const slide = carousel.querySelector('.testimonial-slide, .snap-start');
+            const scrollAmount = slide ? (slide.offsetWidth + 24) : 340;
+            carousel.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+        };
+
+        window.goToTestimonialSlide = function(index) {
+            const carousel = document.getElementById('testimonialsCarousel') || document.getElementById('testimonials-carousel');
+            if (!carousel) return;
+            const slides = carousel.querySelectorAll('.testimonial-slide, .snap-start');
+            if (slides[index]) {
+                slides[index].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+            }
+            document.querySelectorAll('#carouselDots .carousel-dot, #testimonials-dots .testimonial-dot').forEach((dot, i) => {
+                dot.className = i === index
+                    ? 'carousel-dot w-6 h-2.5 rounded-full bg-emerald-600 transition-all cursor-pointer'
+                    : 'carousel-dot w-2.5 h-2.5 rounded-full bg-emerald-200 hover:bg-emerald-400 transition-all cursor-pointer';
+            });
+        };
     </script>
 </body>
 </html>
