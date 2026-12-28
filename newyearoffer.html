@@ -58,7 +58,7 @@
     <div class="sticky top-0 z-50 shadow-md">
         <div id="top-promo-bar" class="bg-emerald-900 text-white text-xs sm:text-sm py-2 px-3 sm:px-4 text-center font-medium">
             <span class="bg-amber-400 text-emerald-950 text-[10px] sm:text-xs px-2.5 py-0.5 rounded-full uppercase tracking-wider font-extrabold mr-1.5 sm:mr-2">NEWYEAR27</span>
-            <span>🎉 Use code <strong class="text-amber-300 underline">NEWYEAR27</strong> to unlock your <strong class="text-amber-300">3-Day FREE Trial (₹0)</strong> !</span>
+            <span>🎉 Use code <strong class="text-amber-300 underline">NEWYEAR27</strong> to unlock your <strong class="text-amber-300">3-Day FREE Trial (₹0)</strong> or start a <strong class="underline">1-Week Trial at ₹499</strong>!</span>
         </div>
 
         <header class="bg-white/95 backdrop-blur-md border-b border-emerald-100 transition-all">
@@ -959,19 +959,32 @@
 
                 <form id="intakeForm" novalidate class="relative z-10 space-y-5 sm:space-y-6 bg-white text-emerald-950 p-4 sm:p-8 md:p-10 rounded-2xl shadow-xl">
                     <!-- Success Confirmation View -->
-                    <div id="formSuccess" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-900 p-6 rounded-xl text-center space-y-4">
+                    <div id="formSuccess" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-900 p-6 sm:p-8 rounded-2xl text-center space-y-4">
                         <div class="w-14 h-14 bg-emerald-600 text-white rounded-full flex items-center justify-center text-2xl mx-auto shadow-md">
                             <i class="fa-solid fa-check"></i>
                         </div>
-                        <h3 class="text-xl font-bold">Booking &amp; Details Saved!</h3>
-                        <p id="successSummaryText" class="text-sm text-emerald-700">Thank you! Your details have been saved. Please email your UPI payment screenshot or any questions to <strong>business.pramila.joshi@gmail.com</strong> so our team can confirm your slot.</p>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-emerald-950">Booking &amp; Details Saved!</h3>
+                        <p id="successSummaryText" class="text-sm sm:text-base text-emerald-800 max-w-xl mx-auto leading-relaxed">
+                            Thank you! Your <strong>3-Day FREE Trial</strong> request has been saved. Click below to send your details on WhatsApp so our team can quickly confirm your slot.
+                        </p>
                         <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 pt-2">
-                            <a id="successEmailBtn" href="mailto:business.pramila.joshi@gmail.com?subject=Booking%20%26%20Payment%20Confirmation%20-%20Pramila%20Joshi%20Fitness" class="w-full sm:w-auto bg-emerald-700 hover:bg-emerald-800 text-white text-xs px-6 py-3.5 rounded-xl font-extrabold shadow-md flex items-center justify-center space-x-2 transition">
-                                <i class="fa-solid fa-envelope text-base"></i>
-                                <span>Email Payment Receipt / Support</span>
+                            <a id="successWhatsappBtn" href="https://wa.me/919782898174" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-[#25D366] hover:bg-[#1ebe5d] text-white text-sm px-6 py-3.5 rounded-2xl font-extrabold shadow-md flex items-center justify-center gap-2 transition">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Send Details on WhatsApp</span>
                             </a>
-                            <button type="button" onclick="resetForm()" class="w-full sm:w-auto bg-white hover:bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs px-5 py-3.5 rounded-xl font-semibold shadow-xs transition cursor-pointer">Book Another Session</button>
+                            <a id="successJoinGroupBtn" href="https://chat.whatsapp.com/BmofE3swt5bEC64ZjGxhOc?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-emerald-800 hover:bg-emerald-900 text-white text-sm px-6 py-3.5 rounded-2xl font-extrabold shadow-md flex items-center justify-center gap-2 transition">
+                                <i class="fa-solid fa-users text-base"></i>
+                                <span>Join VIP WhatsApp Community</span>
+                            </a>
                         </div>
+                        <div class="pt-1">
+                            <button type="button" onclick="resetForm()" class="w-full sm:w-auto bg-white hover:bg-emerald-100 text-emerald-900 border border-emerald-300 text-sm px-7 py-3 rounded-xl font-bold transition cursor-pointer">
+                                Book Another Session
+                            </button>
+                        </div>
+                        <p class="text-xs text-emerald-700 pt-1">
+                            Prefer email? Reach us at <a id="successEmailBtn" href="mailto:business.pramila.joshi@gmail.com?subject=Booking%20%26%20Payment%20Confirmation%20-%20Pramila%20Joshi%20Fitness" class="underline font-semibold hover:text-emerald-950">business.pramila.joshi@gmail.com</a>
+                        </p>
                     </div>
 
                     <!-- Complete Intake Form Fields -->
@@ -1819,15 +1832,20 @@
                         leadId: savedLeadDocId || ''
                     });
 
-                    // 3. If FREE promo plan (₹0), show Email confirmation directly; otherwise open UPI modal
+                    // 3. If FREE promo plan (₹0), show WhatsApp/VIP confirmation directly; otherwise open UPI modal
                     if (amount === 0) {
                         const mailSubject = encodeURIComponent(`FREE Trial Booking (${planName}) - ${formData.fullName}`);
                         const mailBody = encodeURIComponent(`Hi Pramila,\n\nI have claimed the ${planName}.\nName: ${formData.fullName}\nPhone: ${formData.phone}\nEmail: ${formData.email}\nCity: ${formData.city}\nStruggles: ${formData.problem}\n\nPlease share my batch details!`);
                         const mailBtn = document.getElementById('successEmailBtn');
                         if (mailBtn) mailBtn.href = `mailto:${COACH_EMAIL}?subject=${mailSubject}&body=${mailBody}`;
+
+                        const waMsg = encodeURIComponent(`Hi Pramila! I have saved my ${planName} request.\n\n*Name:* ${formData.fullName}\n*Phone:* ${formData.phone}\n*Email:* ${formData.email}\n*City:* ${formData.city}\n*Struggles:* ${formData.problem}`);
+                        const waBtn = document.getElementById('successWhatsappBtn');
+                        if (waBtn) waBtn.href = `https://wa.me/919782898174?text=${waMsg}`;
+
                         const summaryEl = document.getElementById('successSummaryText');
                         if (summaryEl) {
-                            summaryEl.textContent = `Congratulations, ${formData.fullName}! Your ${planName} is confirmed. Please check your email or reach out to ${COACH_EMAIL} for your live batch details.`;
+                            summaryEl.innerHTML = `Thank you, <strong>${formData.fullName}</strong>! Your <strong>3-Day FREE Trial</strong> request has been saved. Click below to send your details on WhatsApp so our team can quickly confirm your slot.`;
                         }
                         document.getElementById('formFields')?.classList.add('hidden');
                         document.getElementById('formSuccess')?.classList.remove('hidden');
