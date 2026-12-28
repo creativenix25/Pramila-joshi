@@ -1386,6 +1386,85 @@
         window.updateSelectedAmount();
         window.updatePhoneConstraints();
         bindForms();
+
+        // Ghar-Ka-Khana & Results Auto-Rotating Carousel (2-Second Interval)
+        const gharSlides = [
+            {
+                src: './food chart.png',
+                alt: 'Healthy Indian Ghar-Ka-Khana Food Chart',
+                title: 'Ghar-Ka-Khana & Results',
+                subtitle: 'Sustainable fat loss & hormone balance'
+            },
+            {
+                src: './before and after 1.jpeg',
+                alt: 'Client Transformation Result 1',
+                title: 'Real Client Transformation #1',
+                subtitle: 'Visible inch loss with home-cooked meals'
+            },
+            {
+                src: './before and after 2.jpeg',
+                alt: 'Client Transformation Result 2',
+                title: 'Real Client Transformation #2',
+                subtitle: 'Consistency without crash dieting'
+            },
+            {
+                src: './before and after 3.jpeg',
+                alt: 'Client Transformation Result 3',
+                title: 'Real Client Transformation #3',
+                subtitle: 'Improved stamina, posture & confidence'
+            },
+            {
+                src: './before and after 4.jpeg',
+                alt: 'Client Transformation Result 4',
+                title: 'Real Client Transformation #4',
+                subtitle: 'Sustainable lifestyle results for women'
+            }
+        ];
+
+        let gharIndex = 0;
+        let gharTimer = null;
+
+        function renderGharSlide(index) {
+            const imgEl = document.getElementById('gharkakhanaCarouselImg');
+            const titleEl = document.getElementById('gharkakhanaTitle');
+            const subtitleEl = document.getElementById('gharkakhanaSubtitle');
+            const dots = document.querySelectorAll('#gharkakhanaDots .ghar-dot');
+            if (!imgEl || !gharSlides[index]) return;
+
+            const slide = gharSlides[index];
+            imgEl.style.opacity = '0.2';
+            setTimeout(() => {
+                imgEl.src = slide.src;
+                imgEl.alt = slide.alt;
+                if (titleEl) titleEl.textContent = slide.title;
+                if (subtitleEl) subtitleEl.textContent = slide.subtitle;
+                imgEl.style.opacity = '1';
+            }, 150);
+
+            dots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.className = 'ghar-dot w-2 h-2 rounded-full bg-amber-400 transition-all';
+                } else {
+                    dot.className = 'ghar-dot w-1.5 h-1.5 rounded-full bg-white/70 transition-all';
+                }
+            });
+        }
+
+        window.stepGharCarousel = function(direction) {
+            gharIndex = (gharIndex + direction + gharSlides.length) % gharSlides.length;
+            renderGharSlide(gharIndex);
+            if (gharTimer) clearInterval(gharTimer);
+            gharTimer = setInterval(() => {
+                gharIndex = (gharIndex + 1) % gharSlides.length;
+                renderGharSlide(gharIndex);
+            }, 2000);
+        };
+
+        gharTimer = setInterval(() => {
+            gharIndex = (gharIndex + 1) % gharSlides.length;
+            renderGharSlide(gharIndex);
+        }, 2000);
+    
     </script>
 </body>
 </html>
