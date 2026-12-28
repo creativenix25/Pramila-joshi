@@ -12,7 +12,7 @@
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen overflow-x-hidden">
 
-  <!-- MAIN ADMIN DASHBOARD (DIRECT ACCESS) -->
+  <!-- MAIN ADMIN DASHBOARD -->
   <div id="admin-dashboard" class="pb-12">
     <!-- Top Header -->
     <header class="bg-emerald-950 text-white sticky top-0 z-30 shadow-md">
@@ -21,7 +21,7 @@
           <div class="w-9 h-9 rounded-xl bg-emerald-700 flex items-center justify-center font-bold text-base shrink-0">PJ</div>
           <div class="min-w-0">
             <span class="font-bold text-sm sm:text-base block leading-tight truncate">Coach Admin Panel</span>
-            <span class="text-[11px] text-emerald-300 block truncate">Leads, Referrals &amp; Live Video Sync</span>
+            <span class="text-[11px] text-emerald-300 block truncate">Leads &amp; Live Video Sync</span>
           </div>
         </div>
 
@@ -40,7 +40,7 @@
             id="nav-tab-leads"
             onclick="switchAdminTab('leads')"
             class="px-4 py-2 rounded-xl text-xs font-extrabold bg-white text-emerald-950 shadow-xs transition cursor-pointer whitespace-nowrap">
-            📋 Leads, Referrals &amp; Payments
+            📋 Leads &amp; Payments
           </button>
           <button
             type="button"
@@ -55,19 +55,11 @@
 
     <!-- TAB 1: LEADS & PAYMENTS VIEW -->
     <main id="tab-content-leads" class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-5 sm:pt-8 space-y-5 sm:space-y-6">
-      <!-- Responsive KPI Summary Cards (6 Cards including Referral & Online Leads) -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+      <!-- Responsive KPI Summary Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs">
           <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 block">Total Leads</span>
           <p id="stat-total-leads" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0</p>
-        </div>
-        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-purple-200 shadow-xs">
-          <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-purple-700 block">Referral Leads</span>
-          <p id="stat-referral-count" class="text-2xl sm:text-3xl font-extrabold text-purple-800 mt-1">0</p>
-        </div>
-        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-sky-200 shadow-xs">
-          <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-sky-700 block">Online Leads</span>
-          <p id="stat-online-count" class="text-2xl sm:text-3xl font-extrabold text-sky-800 mt-1">0</p>
         </div>
         <div class="bg-white rounded-2xl p-4 sm:p-5 border border-emerald-200 shadow-xs">
           <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-700 block">Paid Bookings</span>
@@ -84,22 +76,17 @@
       </div>
 
       <!-- Search & Filter Bar -->
-      <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200 shadow-xs flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+      <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200 shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         <input
           type="text"
           id="search-input"
           oninput="renderFilteredLeads()"
-          placeholder="Search by User ID, name, phone, city, source, plan, or UTR..."
-          class="w-full lg:w-96 rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
+          placeholder="Search by User ID, name, phone, city, plan, or UTR..."
+          class="w-full md:w-96 rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
         />
 
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
           <span id="filtered-count-badge" class="text-xs font-semibold text-slate-500 px-1 text-center sm:text-left">Showing 0 leads</span>
-          <select id="source-filter" onchange="renderFilteredLeads()" class="w-full sm:w-auto rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm font-semibold text-purple-900 bg-purple-50/50 focus:outline-none focus:ring-2 focus:ring-purple-700">
-            <option value="ALL">All Sources</option>
-            <option value="referral">Referral Leads</option>
-            <option value="online">Online Leads</option>
-          </select>
           <select id="payment-filter" onchange="renderFilteredLeads()" class="w-full sm:w-auto rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm font-semibold text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700">
             <option value="ALL">All Submissions</option>
             <option value="PAID">Paid Only (&gt; ₹0)</option>
@@ -108,15 +95,60 @@
         </div>
       </div>
 
-      <!-- UNIFIED LEADS LIST / TABLE VIEW -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <!-- MULTI-SELECT BULK ACTION BAR -->
+      <div id="bulk-action-bar" class="hidden bg-emerald-950 text-white rounded-2xl p-3.5 sm:p-4 shadow-md flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="bulk-selected-count" class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-amber-400 text-emerald-950 font-extrabold text-xs">
+            0 selected
+          </span>
+          <span class="text-xs sm:text-sm text-emerald-100 font-medium">Choose a bulk action for the selected leads:</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="exportSelectedLeadsCsv()"
+            class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-emerald-950 font-extrabold text-xs transition cursor-pointer">
+            Export Selected CSV
+          </button>
+          <button
+            type="button"
+            onclick="openBulkDeleteModal()"
+            class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs transition cursor-pointer">
+            Delete Selected
+          </button>
+          <button
+            type="button"
+            onclick="clearLeadSelection()"
+            class="px-3 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-emerald-100 font-bold text-xs border border-emerald-700 transition cursor-pointer">
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- MOBILE & TABLET CARD VIEW -->
+      <div id="leads-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:hidden">
+        <div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-500 border border-slate-200">
+          Loading leads from Firebase...
+        </div>
+      </div>
+
+      <!-- DESKTOP TABLE VIEW -->
+      <div class="hidden lg:block bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
         <div class="overflow-x-auto">
-          <table class="w-full min-w-[960px] text-left border-collapse">
+          <table class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-slate-100 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
-                <th class="py-3.5 px-4"># / User ID &amp; Date</th>
+                <th class="py-3.5 px-4 w-10">
+                  <input
+                    type="checkbox"
+                    id="select-all-leads-cb"
+                    onchange="toggleSelectAllVisibleLeads(this.checked)"
+                    aria-label="Select all visible leads"
+                    class="w-4 h-4 accent-emerald-800 rounded cursor-pointer"
+                  />
+                </th>
+                <th class="py-3.5 px-4">User ID &amp; Date</th>
                 <th class="py-3.5 px-4">Client Details</th>
-                <th class="py-3.5 px-4">Source</th>
                 <th class="py-3.5 px-4">Selected Plan</th>
                 <th class="py-3.5 px-4">Amount Paid</th>
                 <th class="py-3.5 px-4">Payment / UTR</th>
@@ -133,6 +165,37 @@
         </div>
       </div>
     </main>
+
+    <!-- BULK DELETE CONFIRMATION MODAL -->
+    <div id="bulk-delete-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+        <div class="flex items-start gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center text-xl shrink-0">🗑️</div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">Delete Selected Leads?</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Are you sure you want to permanently delete <strong id="bulk-delete-count-text">0</strong> selected lead(s)? This action cannot be undone.
+            </p>
+          </div>
+        </div>
+        <p id="bulk-delete-error" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 p-3 rounded-xl"></p>
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button
+            type="button"
+            onclick="closeBulkDeleteModal()"
+            class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition cursor-pointer">
+            Cancel
+          </button>
+          <button
+            type="button"
+            id="confirm-bulk-delete-btn"
+            onclick="confirmBulkDeleteLeads()"
+            class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs sm:text-sm shadow-xs transition cursor-pointer">
+            Yes, Delete Selected
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- TAB 2: LIVE VIDEOS & TESTIMONIALS MANAGER -->
     <main id="tab-content-videos" class="hidden max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-5 sm:pt-8 space-y-6">
@@ -286,41 +349,6 @@
     </main>
   </div>
 
-  <!-- CUSTOM DELETE LEAD CONFIRMATION MODAL -->
-  <div id="delete-lead-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-      <div class="flex items-start gap-3">
-        <div class="w-10 h-10 rounded-2xl bg-red-100 text-red-700 flex items-center justify-center font-extrabold text-lg shrink-0">
-          🗑️
-        </div>
-        <div>
-          <h3 class="text-lg font-extrabold text-slate-900">Delete Lead Entry?</h3>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">
-            Are you sure you want to permanently delete <strong id="delete-lead-name" class="text-slate-900">this entry</strong>? This action cannot be undone.
-          </p>
-        </div>
-      </div>
-
-      <p id="delete-lead-error" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 p-3 rounded-xl"></p>
-
-      <div class="flex items-center justify-end gap-2.5 pt-2">
-        <button
-          type="button"
-          onclick="closeDeleteLeadModal()"
-          class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition cursor-pointer">
-          Cancel
-        </button>
-        <button
-          type="button"
-          id="confirm-delete-lead-btn"
-          onclick="confirmDeleteLead()"
-          class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs sm:text-sm shadow-xs transition cursor-pointer">
-          Yes, Delete Entry
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- FIREBASE REALTIME LISTENER -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -343,343 +371,105 @@
 
     let allLeads = [];
     let allVideos = [];
-    let pendingDeleteLeadId = null;
+    let currentFilteredLeads = [];
+    const selectedLeadIds = new Set();
     let unsubscribeSnapshot = null;
     let unsubscribeVideosSnapshot = null;
 
-    function getLeadSource(lead) {
-      const raw = String(lead.source || 'referral').trim().toLowerCase();
-      return raw || 'referral';
-    }
+    function syncBulkSelectionUI() {
+      const bar = document.getElementById('bulk-action-bar');
+      const countEl = document.getElementById('bulk-selected-count');
+      const selectAllCb = document.getElementById('select-all-leads-cb');
 
-    function renderSourceSelector(lead) {
-      const currentSrc = getLeadSource(lead);
-      const isOnline = currentSrc === 'online';
-      const isReferral = currentSrc === 'referral';
-      const pillClass = isOnline
-        ? 'bg-sky-50 text-sky-900 border-sky-300'
-        : (isReferral ? 'bg-purple-50 text-purple-900 border-purple-300' : 'bg-amber-50 text-amber-900 border-amber-300');
-
-      const knownOptions = ['referral', 'online'];
-      if (!knownOptions.includes(currentSrc)) {
-        knownOptions.push(currentSrc);
+      const validIds = new Set(allLeads.map(l => l.id));
+      for (const id of Array.from(selectedLeadIds)) {
+        if (!validIds.has(id)) selectedLeadIds.delete(id);
       }
 
-      const optionsHtml = knownOptions.map((src) => {
-        const label = src === 'referral'
-          ? '🤝 Referral'
-          : (src === 'online' ? '🌐 Online' : `✨ ${src.charAt(0).toUpperCase() + src.slice(1)}`);
-        return `<option value="${escapeHtml(src)}" ${src === currentSrc ? 'selected' : ''}>${label}</option>`;
-      }).join('');
+      const count = selectedLeadIds.size;
+      if (countEl) {
+        countEl.textContent = `${count} selected`;
+      }
+      if (bar) {
+        if (count > 0) bar.classList.remove('hidden');
+        else bar.classList.add('hidden');
+      }
 
-      return `
-        <select
-          aria-label="Lead Source"
-          onchange="updateLeadSource('${escapeHtml(lead.id)}', this.value)"
-          class="rounded-xl border px-2.5 py-1.5 text-xs font-extrabold cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-700 ${pillClass}">
-          ${optionsHtml}
-        </select>
-      `;
+      if (selectAllCb) {
+        const visibleIds = currentFilteredLeads.map(l => l.id);
+        const allVisibleSelected = visibleIds.length > 0 && visibleIds.every(id => selectedLeadIds.has(id));
+        const someVisibleSelected = visibleIds.some(id => selectedLeadIds.has(id));
+        selectAllCb.checked = allVisibleSelected;
+        selectAllCb.indeterminate = !allVisibleSelected && someVisibleSelected;
+      }
     }
 
-    window.updateLeadSource = async function (docId, newSource) {
-      if (!docId || !newSource) return;
-      try {
-        await updateDoc(doc(db, 'wellness_leads', docId), {
-          source: String(newSource).trim().toLowerCase(),
-          updatedAtMs: Date.now(),
-          updatedAt: serverTimestamp()
-        });
-      } catch (err) {
-        console.error('Error updating lead source:', err);
-      }
+    window.toggleLeadSelection = function (leadId, isChecked) {
+      if (isChecked) selectedLeadIds.add(leadId);
+      else selectedLeadIds.delete(leadId);
+      syncBulkSelectionUI();
     };
 
-    function updateSourceFilterDropdown() {
-      const filterEl = document.getElementById('source-filter');
-      if (!filterEl) return;
-      const previousVal = filterEl.value || 'ALL';
-
-      const counts = { referral: 0, online: 0 };
-      allLeads.forEach((lead) => {
-        const src = getLeadSource(lead);
-        counts[src] = (counts[src] || 0) + 1;
+    window.toggleSelectAllVisibleLeads = function (isChecked) {
+      currentFilteredLeads.forEach((lead) => {
+        if (isChecked) selectedLeadIds.add(lead.id);
+        else selectedLeadIds.delete(lead.id);
       });
+      document.querySelectorAll('.lead-row-checkbox').forEach((cb) => {
+        cb.checked = isChecked;
+      });
+      syncBulkSelectionUI();
+    };
 
-      const sources = Object.keys(counts);
-      filterEl.innerHTML = [
-        `<option value="ALL">All Sources (${allLeads.length})</option>`,
-        ...sources.map((src) => {
-          const title = src === 'referral'
-            ? '🤝 Referral Leads'
-            : (src === 'online' ? '🌐 Online Leads' : `✨ ${src.charAt(0).toUpperCase() + src.slice(1)}`);
-          return `<option value="${escapeHtml(src)}">${title} (${counts[src]})</option>`;
-        })
-      ].join('');
+    window.clearLeadSelection = function () {
+      selectedLeadIds.clear();
+      document.querySelectorAll('.lead-row-checkbox').forEach((cb) => {
+        cb.checked = false;
+      });
+      syncBulkSelectionUI();
+    };
 
-      if ([...filterEl.options].some((o) => o.value === previousVal)) {
-        filterEl.value = previousVal;
+    window.openBulkDeleteModal = function () {
+      if (selectedLeadIds.size === 0) return;
+      document.getElementById('bulk-delete-count-text').textContent = String(selectedLeadIds.size);
+      document.getElementById('bulk-delete-error')?.classList.add('hidden');
+      document.getElementById('bulk-delete-modal')?.classList.remove('hidden');
+    };
+
+    window.closeBulkDeleteModal = function () {
+      document.getElementById('bulk-delete-modal')?.classList.add('hidden');
+    };
+
+    window.confirmBulkDeleteLeads = async function () {
+      const idsToDelete = Array.from(selectedLeadIds);
+      if (idsToDelete.length === 0) return;
+
+      const btn = document.getElementById('confirm-bulk-delete-btn');
+      const errEl = document.getElementById('bulk-delete-error');
+      const originalText = btn ? btn.textContent : 'Yes, Delete Selected';
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = `Deleting ${idsToDelete.length}...`;
       }
-    }
+      if (errEl) errEl.classList.add('hidden');
 
-    function updateSummaryCards() {
-      const totalLeads = allLeads.length;
-      let referralCount = 0;
-      let onlineCount = 0;
-      let paidCount = 0;
-      let freeCount = 0;
-      let totalAmount = 0;
-
-      allLeads.forEach((lead) => {
-        const src = getLeadSource(lead);
-        if (src === 'referral') referralCount += 1;
-        if (src === 'online') onlineCount += 1;
-
-        const amt = Number(lead.amountPaid) || 0;
-        if (amt > 0) {
-          paidCount += 1;
-          totalAmount += amt;
-        } else {
-          freeCount += 1;
+      try {
+        await Promise.all(idsToDelete.map(id => deleteDoc(doc(db, 'wellness_leads', id))));
+        selectedLeadIds.clear();
+        window.closeBulkDeleteModal();
+        syncBulkSelectionUI();
+      } catch (err) {
+        console.error('Bulk delete error:', err);
+        if (errEl) {
+          errEl.textContent = 'Could not delete selected entries. Ensure Firestore rules for wellness_leads allow delete (allow delete: if true;).';
+          errEl.classList.remove('hidden');
         }
-      });
-
-      document.getElementById('stat-total-leads').textContent = totalLeads;
-      const refEl = document.getElementById('stat-referral-count');
-      if (refEl) refEl.textContent = referralCount;
-      const onlineEl = document.getElementById('stat-online-count');
-      if (onlineEl) onlineEl.textContent = onlineCount;
-      document.getElementById('stat-paid-count').textContent = paidCount;
-      document.getElementById('stat-free-count').textContent = freeCount;
-      document.getElementById('stat-total-amount').textContent = `₹${totalAmount.toLocaleString('en-IN')}`;
-      updateSourceFilterDropdown();
-    }
-
-    window.renderFilteredLeads = function () {
-      const tbody = document.getElementById('leads-table-body');
-      const countBadge = document.getElementById('filtered-count-badge');
-      if (!tbody) return;
-
-      const query = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
-      const sourceFilter = document.getElementById('source-filter')?.value || 'ALL';
-      const filterType = document.getElementById('payment-filter')?.value || 'ALL';
-
-      const filtered = allLeads.filter((lead) => {
-        const src = getLeadSource(lead);
-        if (sourceFilter !== 'ALL' && src !== sourceFilter) return false;
-
-        const amt = Number(lead.amountPaid) || 0;
-        if (filterType === 'PAID' && amt <= 0) return false;
-        if (filterType === 'FREE' && amt > 0) return false;
-
-        if (!query) return true;
-        const strugglesText = Array.isArray(lead.biggestStruggles) ? lead.biggestStruggles.join(' ') : '';
-        const uid = computeUserUniqueId(lead);
-        const haystack = [
-          uid,
-          src,
-          lead.sourcePage,
-          lead.fullName,
-          lead.email,
-          lead.phone,
-          lead.gender,
-          lead.city,
-          lead.selectedPlan,
-          lead.upiTransactionId,
-          lead.occupation,
-          lead.maritalStatus,
-          lead.youngestKidAge,
-          strugglesText,
-          lead.problem,
-          String(amt)
-        ].join(' ').toLowerCase();
-        return haystack.includes(query);
-      });
-
-      if (countBadge) {
-        countBadge.textContent = `Showing ${filtered.length} lead${filtered.length === 1 ? '' : 's'}`;
-      }
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" class="py-10 text-center text-slate-500">No matching leads found.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = filtered.map((lead, idx) => {
-        const uid = computeUserUniqueId(lead);
-        const amt = Number(lead.amountPaid) || 0;
-        const formattedAmt = lead.amountFormatted || (amt > 0 ? `₹${amt.toLocaleString('en-IN')}` : '₹0 (Free Assessment)');
-        const badgeClass = amt > 0
-          ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
-          : 'bg-slate-100 text-slate-700 border-slate-200';
-        const cleanPhone = String(lead.phone || '').replace(/\D/g, '');
-        const waReplyText = encodeURIComponent(`Hi ${lead.fullName || ''} (ID: ${uid})! Welcome to Pramila Joshi Wellness! Thank you for booking ${lead.selectedPlan || 'your session'} (${formattedAmt}).`);
-
-        const kidsDisplay = lead.numKids === '0'
-          ? '0 kids'
-          : (lead.numKids ? `${lead.numKids} kid(s)${lead.youngestKidAge && lead.youngestKidAge !== 'N/A' ? ` • Youngest: ${lead.youngestKidAge} yrs` : ''}` : (lead.kidsInfo || '—'));
-
-        const strugglesDisplay = Array.isArray(lead.biggestStruggles) && lead.biggestStruggles.length > 0
-          ? lead.biggestStruggles.join(', ')
-          : (lead.problem || '—');
-
-        return `
-          <tr class="hover:bg-slate-50/80 align-top">
-            <td class="py-3.5 px-4 text-xs whitespace-nowrap">
-              <div class="flex items-center gap-1.5 mb-1">
-                <span class="font-bold text-slate-400">#${idx + 1}</span>
-                <span class="inline-block font-mono text-[11px] font-extrabold bg-emerald-950 text-amber-300 px-2.5 py-0.5 rounded-md tracking-wider">${escapeHtml(uid)}</span>
-              </div>
-              <div class="text-slate-500">${escapeHtml(formatTimestamp(lead))}</div>
-            </td>
-            <td class="py-3.5 px-4">
-              <div class="font-bold text-slate-900">${escapeHtml(lead.fullName || '—')}</div>
-              <div class="text-xs font-semibold text-emerald-800">${escapeHtml(lead.phone || '—')}</div>
-              ${lead.email ? `<div class="text-xs text-slate-600 break-all">${escapeHtml(lead.email)}</div>` : ''}
-              <div class="text-[11px] text-slate-600 mt-0.5">
-                Age: <strong>${escapeHtml(lead.age || '—')}</strong> • Gender: <strong>${escapeHtml(lead.gender || '—')}</strong>
-              </div>
-              <div class="text-[11px] text-emerald-900 font-semibold mt-0.5">
-                City: ${escapeHtml(lead.city || '—')} • ${escapeHtml(lead.maritalStatus || '—')}
-              </div>
-            </td>
-            <td class="py-3.5 px-4 whitespace-nowrap">
-              ${renderSourceSelector(lead)}
-              ${lead.sourcePage ? `<div class="text-[10px] text-slate-500 mt-1 max-w-[140px] truncate" title="${escapeHtml(lead.sourcePage)}">${escapeHtml(lead.sourcePage)}</div>` : ''}
-            </td>
-            <td class="py-3.5 px-4 max-w-xs">
-              <span class="text-xs font-bold text-slate-800">${escapeHtml(lead.selectedPlan || '—')}</span>
-            </td>
-            <td class="py-3.5 px-4 whitespace-nowrap">
-              <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold border ${badgeClass}">
-                ${escapeHtml(formattedAmt)}
-              </span>
-            </td>
-            <td class="py-3.5 px-4 text-xs">
-              <div class="font-mono font-bold text-slate-800">${escapeHtml(lead.upiTransactionId || '—')}</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(lead.paymentStatus || '')}</div>
-            </td>
-            <td class="py-3.5 px-4 max-w-sm text-xs text-slate-700 space-y-1">
-              <div><strong class="text-slate-900">Occupation:</strong> ${escapeHtml(lead.occupation || '—')}</div>
-              <div><strong class="text-slate-900">Kids:</strong> ${escapeHtml(kidsDisplay)}</div>
-              <div><strong class="text-slate-900">Biggest Struggle(s):</strong> ${escapeHtml(strugglesDisplay)}</div>
-            </td>
-            <td class="py-3.5 px-4 whitespace-nowrap">
-              <div class="flex items-center gap-1.5">
-                ${cleanPhone ? `<a href="https://wa.me/${cleanPhone}?text=${waReplyText}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-xs shadow-xs transition">WhatsApp</a>` : ''}
-                <button
-                  type="button"
-                  onclick="openDeleteLeadModal('${escapeHtml(lead.id)}', '${escapeHtml(lead.fullName || uid)}')"
-                  title="Delete Entry"
-                  class="inline-flex items-center px-2.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs border border-red-200 transition cursor-pointer">
-                  🗑️
-                </button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    };
-
-    window.openDeleteLeadModal = function (docId, displayName) {
-      pendingDeleteLeadId = docId;
-      document.getElementById('delete-lead-name').textContent = displayName || 'this entry';
-      document.getElementById('delete-lead-error').classList.add('hidden');
-      document.getElementById('delete-lead-modal').classList.remove('hidden');
-    };
-
-    window.closeDeleteLeadModal = function () {
-      pendingDeleteLeadId = null;
-      document.getElementById('delete-lead-modal').classList.add('hidden');
-    };
-
-    window.confirmDeleteLead = async function () {
-      if (!pendingDeleteLeadId) return;
-      const btn = document.getElementById('confirm-delete-lead-btn');
-      const errEl = document.getElementById('delete-lead-error');
-      const originalText = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = 'Deleting...';
-      errEl.classList.add('hidden');
-
-      try {
-        await deleteDoc(doc(db, 'wellness_leads', pendingDeleteLeadId));
-        window.closeDeleteLeadModal();
-      } catch (err) {
-        console.error('Delete lead error:', err);
-        errEl.textContent = 'Could not delete entry. Ensure Firestore security rules for wellness_leads allow delete (allow delete: if true;).';
-        errEl.classList.remove('hidden');
       } finally {
-        btn.disabled = false;
-        btn.textContent = originalText;
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = originalText;
+        }
       }
-    };
-
-    window.exportLeadsCsv = function () {
-      const headers = [
-        'User Unique ID',
-        'Date',
-        'Source',
-        'Source Page',
-        'Full Name',
-        'Email',
-        'Country Code',
-        'Phone',
-        'Age',
-        'Gender',
-        'City',
-        'Occupation',
-        'Marital Status',
-        'No. of Kids',
-        'Youngest Kid Age',
-        'Selected Plan',
-        'Amount Paid (INR)',
-        'Amount Formatted',
-        'Payment Status',
-        'UPI Reference',
-        'Biggest Struggles',
-        'Other Struggle Detail'
-      ];
-
-      const csvRows = [headers.join(',')];
-      allLeads.forEach((lead) => {
-        const uid = computeUserUniqueId(lead);
-        const amt = Number(lead.amountPaid) || 0;
-        const strugglesCsv = Array.isArray(lead.biggestStruggles) ? lead.biggestStruggles.join('; ') : (lead.problem || '');
-        const values = [
-          uid,
-          formatTimestamp(lead),
-          getLeadSource(lead),
-          lead.sourcePage || '',
-          lead.fullName || '',
-          lead.email || '',
-          lead.countryCode || '',
-          lead.phone || '',
-          lead.age || '',
-          lead.gender || '',
-          lead.city || '',
-          lead.occupation || '',
-          lead.maritalStatus || '',
-          lead.numKids || '',
-          lead.youngestKidAge || '',
-          lead.selectedPlan || '',
-          amt,
-          lead.amountFormatted || `₹${amt}`,
-          lead.paymentStatus || '',
-          lead.upiTransactionId || '',
-          strugglesCsv,
-          lead.otherStruggleDetail || ''
-        ].map((v) => `"${String(v).replace(/"/g, '""')}"`);
-        csvRows.push(values.join(','));
-      });
-
-      const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `pramila-joshi-leads-${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
     };
 
     function escapeHtml(str) {
@@ -793,9 +583,13 @@
             (err) => {
               console.error('Firestore read error:', err);
               const tbody = document.getElementById('leads-table-body');
+              const cardsEl = document.getElementById('leads-cards-container');
               const errHtml = 'Unable to read Firestore leads. Ensure Firestore rules allow reading <code>wellness_leads</code>.';
               if (tbody) {
-                tbody.innerHTML = `<tr><td colspan="8" class="py-8 px-4 text-center text-red-600 font-semibold">${errHtml}</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="7" class="py-8 px-4 text-center text-red-600 font-semibold">${errHtml}</td></tr>`;
+              }
+              if (cardsEl) {
+                cardsEl.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-6 text-center text-red-600 font-semibold border border-red-200">${errHtml}</div>`;
               }
             }
           );
@@ -821,7 +615,8 @@
                 "service cloud.firestore {",
                 "  match /databases/{database}/documents {",
                 "    match /wellness_leads/{leadId} {",
-                "      allow create, read, update, delete: if true;",
+                "      allow create, read: if true;",
+                "      allow update, delete: if false;",
                 "    }",
                 "    match /site_media_videos/{videoId} {",
                 "      allow read, write: if true;",
@@ -843,12 +638,308 @@
         })
         .catch((err) => {
           console.error('Auth error:', err);
-          const tbody = document.getElementById('leads-table-body');
-          if (tbody) {
-            tbody.innerHTML = `<tr><td colspan="8" class="py-8 px-4 text-center text-red-600 font-semibold">Firebase connection failed: ${escapeHtml(err.message || 'Check network or Firebase settings')}</td></tr>`;
-          }
         });
     }
+
+    function updateSummaryCards() {
+      const totalLeads = allLeads.length;
+      let paidCount = 0;
+      let freeCount = 0;
+      let totalAmount = 0;
+
+      allLeads.forEach((lead) => {
+        const amt = Number(lead.amountPaid) || 0;
+        if (amt > 0) {
+          paidCount += 1;
+          totalAmount += amt;
+        } else {
+          freeCount += 1;
+        }
+      });
+
+      document.getElementById('stat-total-leads').textContent = totalLeads;
+      document.getElementById('stat-paid-count').textContent = paidCount;
+      document.getElementById('stat-free-count').textContent = freeCount;
+      document.getElementById('stat-total-amount').textContent = `₹${totalAmount.toLocaleString('en-IN')}`;
+    }
+
+    window.renderFilteredLeads = function () {
+      const tbody = document.getElementById('leads-table-body');
+      const cardsContainer = document.getElementById('leads-cards-container');
+      const countBadge = document.getElementById('filtered-count-badge');
+      if (!tbody && !cardsContainer) return;
+
+      const query = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+      const filterType = document.getElementById('payment-filter')?.value || 'ALL';
+
+      const filtered = allLeads.filter((lead) => {
+        const amt = Number(lead.amountPaid) || 0;
+        if (filterType === 'PAID' && amt <= 0) return false;
+        if (filterType === 'FREE' && amt > 0) return false;
+
+        if (!query) return true;
+        const strugglesText = Array.isArray(lead.biggestStruggles) ? lead.biggestStruggles.join(' ') : '';
+        const uid = computeUserUniqueId(lead);
+        const haystack = [
+          uid,
+          lead.fullName,
+          lead.email,
+          lead.phone,
+          lead.gender,
+          lead.city,
+          lead.selectedPlan,
+          lead.upiTransactionId,
+          lead.occupation,
+          lead.maritalStatus,
+          lead.youngestKidAge,
+          strugglesText,
+          lead.problem,
+          String(amt)
+        ].join(' ').toLowerCase();
+        return haystack.includes(query);
+      });
+
+      currentFilteredLeads = filtered;
+      syncBulkSelectionUI();
+
+      if (countBadge) {
+        countBadge.textContent = `Showing ${filtered.length} lead${filtered.length === 1 ? '' : 's'}`;
+      }
+
+      if (filtered.length === 0) {
+        if (tbody) {
+          tbody.innerHTML = '<tr><td colspan="8" class="py-10 text-center text-slate-500">No matching leads found.</td></tr>';
+        }
+        if (cardsContainer) {
+          cardsContainer.innerHTML = '<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-500 border border-slate-200">No matching leads found.</div>';
+        }
+        return;
+      }
+
+      if (cardsContainer) {
+        cardsContainer.innerHTML = filtered.map((lead) => {
+          const uid = computeUserUniqueId(lead);
+          const isSelected = selectedLeadIds.has(lead.id);
+          const amt = Number(lead.amountPaid) || 0;
+          const formattedAmt = lead.amountFormatted || (amt > 0 ? `₹${amt.toLocaleString('en-IN')}` : '₹0 (Free)');
+          const badgeClass = amt > 0
+            ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
+            : 'bg-slate-100 text-slate-700 border-slate-200';
+          const cleanPhone = String(lead.phone || '').replace(/\D/g, '');
+          const waReplyText = encodeURIComponent(`Hi ${lead.fullName || ''} (ID: ${uid})! Thank you for booking ${lead.selectedPlan || 'your session'} (${formattedAmt}) with Pramila Joshi.`);
+
+          const kidsDisplay = lead.numKids === '0'
+            ? '0 kids'
+            : (lead.numKids ? `${lead.numKids} kid(s)${lead.youngestKidAge && lead.youngestKidAge !== 'N/A' ? ` • Youngest: ${lead.youngestKidAge} yrs` : ''}` : (lead.kidsInfo || '—'));
+
+          const strugglesDisplay = Array.isArray(lead.biggestStruggles) && lead.biggestStruggles.length > 0
+            ? lead.biggestStruggles.join(', ')
+            : (lead.problem || '—');
+
+          return `
+            <article class="bg-white rounded-2xl p-4 sm:p-5 border ${isSelected ? 'border-emerald-600 ring-2 ring-emerald-200' : 'border-slate-200'} shadow-xs flex flex-col justify-between space-y-3.5">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-100">
+                  <div class="flex items-start gap-2.5">
+                    <input
+                      type="checkbox"
+                      ${isSelected ? 'checked' : ''}
+                      onchange="toggleLeadSelection('${escapeHtml(lead.id)}', this.checked)"
+                      aria-label="Select ${escapeHtml(lead.fullName || 'lead')}"
+                      class="lead-row-checkbox w-4 h-4 mt-0.5 accent-emerald-800 rounded cursor-pointer shrink-0"
+                    />
+                    <div>
+                      <span class="inline-block font-mono text-[11px] font-extrabold bg-emerald-950 text-amber-300 px-2.5 py-0.5 rounded-md tracking-wider">${escapeHtml(uid)}</span>
+                      <span class="block text-[11px] text-slate-500 mt-1">${escapeHtml(formatTimestamp(lead))}</span>
+                    </div>
+                  </div>
+                  <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold border shrink-0 ${badgeClass}">
+                    ${escapeHtml(formattedAmt)}
+                  </span>
+                </div>
+
+                <div>
+                  <h3 class="font-extrabold text-base text-slate-900">${escapeHtml(lead.fullName || '—')}</h3>
+                  <p class="text-xs font-bold text-emerald-800 mt-0.5">${escapeHtml(lead.phone || '—')}</p>
+                  ${lead.email ? `<p class="text-xs text-slate-600 break-all mt-0.5">${escapeHtml(lead.email)}</p>` : ''}
+                  <div class="flex flex-wrap gap-1.5 mt-2 text-[11px]">
+                    <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md font-semibold">Age: ${escapeHtml(lead.age || '—')}</span>
+                    <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md font-semibold">${escapeHtml(lead.gender || '—')}</span>
+                    <span class="bg-emerald-50 text-emerald-900 px-2 py-0.5 rounded-md font-semibold">${escapeHtml(lead.city || '—')}</span>
+                    <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md font-semibold">${escapeHtml(lead.maritalStatus || '—')}</span>
+                  </div>
+                </div>
+
+                <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 space-y-1 text-xs">
+                  <div class="font-bold text-slate-900">${escapeHtml(lead.selectedPlan || '—')}</div>
+                  <div class="text-[11px] text-slate-600">
+                    <span class="font-semibold">Ref/UTR:</span> <span class="font-mono font-bold text-slate-800">${escapeHtml(lead.upiTransactionId || '—')}</span>
+                    ${lead.paymentStatus ? ` • ${escapeHtml(lead.paymentStatus)}` : ''}
+                  </div>
+                </div>
+
+                <div class="text-xs text-slate-700 space-y-1">
+                  <div><strong class="text-slate-900">Occupation:</strong> ${escapeHtml(lead.occupation || '—')} • <strong class="text-slate-900">Kids:</strong> ${escapeHtml(kidsDisplay)}</div>
+                  <div><strong class="text-slate-900">Struggle(s):</strong> ${escapeHtml(strugglesDisplay)}</div>
+                </div>
+              </div>
+
+              ${cleanPhone ? `
+                <a href="https://wa.me/${cleanPhone}?text=${waReplyText}" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-green-600 hover:bg-green-700 active:scale-[0.99] text-white font-bold text-xs text-center shadow-xs transition block">
+                  Message on WhatsApp →
+                </a>
+              ` : ''}
+            </article>
+          `;
+        }).join('');
+      }
+
+      if (tbody) {
+        tbody.innerHTML = filtered.map((lead) => {
+          const uid = computeUserUniqueId(lead);
+          const isSelected = selectedLeadIds.has(lead.id);
+          const amt = Number(lead.amountPaid) || 0;
+          const formattedAmt = lead.amountFormatted || (amt > 0 ? `₹${amt.toLocaleString('en-IN')}` : '₹0 (Free Assessment)');
+          const badgeClass = amt > 0
+            ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
+            : 'bg-slate-100 text-slate-700 border-slate-200';
+          const cleanPhone = String(lead.phone || '').replace(/\D/g, '');
+          const waReplyText = encodeURIComponent(`Hi ${lead.fullName || ''} (ID: ${uid})! Thank you for booking ${lead.selectedPlan || 'your session'} (${formattedAmt}) with Pramila Joshi.`);
+
+          const kidsDisplay = lead.numKids === '0'
+            ? '0 kids'
+            : (lead.numKids ? `${lead.numKids} kid(s)${lead.youngestKidAge && lead.youngestKidAge !== 'N/A' ? ` • Youngest: ${lead.youngestKidAge} yrs` : ''}` : (lead.kidsInfo || '—'));
+
+          const strugglesDisplay = Array.isArray(lead.biggestStruggles) && lead.biggestStruggles.length > 0
+            ? lead.biggestStruggles.join(', ')
+            : (lead.problem || '—');
+
+          return `
+            <tr class="${isSelected ? 'bg-emerald-50/70' : 'hover:bg-slate-50/80'} align-top">
+              <td class="py-4 px-4">
+                <input
+                  type="checkbox"
+                  ${isSelected ? 'checked' : ''}
+                  onchange="toggleLeadSelection('${escapeHtml(lead.id)}', this.checked)"
+                  aria-label="Select ${escapeHtml(lead.fullName || 'lead')}"
+                  class="lead-row-checkbox w-4 h-4 mt-1 accent-emerald-800 rounded cursor-pointer"
+                />
+              </td>
+              <td class="py-4 px-4 text-xs whitespace-nowrap">
+                <span class="inline-block font-mono text-[11px] font-extrabold bg-emerald-950 text-amber-300 px-2.5 py-0.5 rounded-md tracking-wider mb-1">${escapeHtml(uid)}</span>
+                <div class="text-slate-500">${escapeHtml(formatTimestamp(lead))}</div>
+              </td>
+              <td class="py-4 px-4">
+                <div class="font-bold text-slate-900">${escapeHtml(lead.fullName || '—')}</div>
+                <div class="text-xs font-semibold text-emerald-800">${escapeHtml(lead.phone || '—')}</div>
+                ${lead.email ? `<div class="text-xs text-slate-600 break-all">${escapeHtml(lead.email)}</div>` : ''}
+                <div class="text-[11px] text-slate-600 mt-0.5">
+                  Age: <strong>${escapeHtml(lead.age || '—')}</strong> • Gender: <strong>${escapeHtml(lead.gender || '—')}</strong>
+                </div>
+                <div class="text-[11px] text-emerald-900 font-semibold mt-0.5">
+                  City: ${escapeHtml(lead.city || '—')} • ${escapeHtml(lead.maritalStatus || '—')}
+                </div>
+              </td>
+              <td class="py-4 px-4 max-w-xs">
+                <span class="text-xs font-bold text-slate-800">${escapeHtml(lead.selectedPlan || '—')}</span>
+              </td>
+              <td class="py-4 px-4 whitespace-nowrap">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold border ${badgeClass}">
+                  ${escapeHtml(formattedAmt)}
+                </span>
+              </td>
+              <td class="py-4 px-4 text-xs">
+                <div class="font-mono font-bold text-slate-800">${escapeHtml(lead.upiTransactionId || '—')}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(lead.paymentStatus || '')}</div>
+              </td>
+              <td class="py-4 px-4 max-w-sm text-xs text-slate-700 space-y-1">
+                <div><strong class="text-slate-900">Occupation:</strong> ${escapeHtml(lead.occupation || '—')}</div>
+                <div><strong class="text-slate-900">Kids:</strong> ${escapeHtml(kidsDisplay)}</div>
+                <div><strong class="text-slate-900">Biggest Struggle(s):</strong> ${escapeHtml(strugglesDisplay)}</div>
+              </td>
+              <td class="py-4 px-4 whitespace-nowrap">
+                ${cleanPhone ? `
+                  <a href="https://wa.me/${cleanPhone}?text=${waReplyText}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1.5 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-xs shadow-xs transition">
+                    WhatsApp
+                  </a>
+                ` : '—'}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+    };
+
+    window.exportLeadsCsv = function (subsetLeads = null) {
+      const rowsToExport = Array.isArray(subsetLeads) ? subsetLeads : allLeads;
+      const headers = [
+        'User Unique ID',
+        'Date',
+        'Full Name',
+        'Email',
+        'Country Code',
+        'Phone',
+        'Age',
+        'Gender',
+        'City',
+        'Occupation',
+        'Marital Status',
+        'No. of Kids',
+        'Youngest Kid Age',
+        'Selected Plan',
+        'Amount Paid (INR)',
+        'Amount Formatted',
+        'Payment Status',
+        'UPI Reference',
+        'Biggest Struggles',
+        'Other Struggle Detail'
+      ];
+
+      const csvRows = [headers.join(',')];
+      rowsToExport.forEach((lead) => {
+        const uid = computeUserUniqueId(lead);
+        const amt = Number(lead.amountPaid) || 0;
+        const strugglesCsv = Array.isArray(lead.biggestStruggles) ? lead.biggestStruggles.join('; ') : (lead.problem || '');
+        const values = [
+          uid,
+          formatTimestamp(lead),
+          lead.fullName || '',
+          lead.email || '',
+          lead.countryCode || '',
+          lead.phone || '',
+          lead.age || '',
+          lead.gender || '',
+          lead.city || '',
+          lead.occupation || '',
+          lead.maritalStatus || '',
+          lead.numKids || '',
+          lead.youngestKidAge || '',
+          lead.selectedPlan || '',
+          amt,
+          lead.amountFormatted || `₹${amt}`,
+          lead.paymentStatus || '',
+          lead.upiTransactionId || '',
+          strugglesCsv,
+          lead.otherStruggleDetail || ''
+        ].map((v) => `"${String(v).replace(/"/g, '""')}"`);
+        csvRows.push(values.join(','));
+      });
+
+      const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const prefix = Array.isArray(subsetLeads) ? 'selected-' : '';
+      a.download = `pramila-joshi-${prefix}leads-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    window.exportSelectedLeadsCsv = function () {
+      const selectedRows = allLeads.filter(l => selectedLeadIds.has(l.id));
+      if (selectedRows.length === 0) return;
+      window.exportLeadsCsv(selectedRows);
+    };
 
     window.switchAdminTab = function (tabName) {
       const leadsView = document.getElementById('tab-content-leads');
