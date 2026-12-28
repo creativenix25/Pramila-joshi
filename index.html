@@ -483,35 +483,33 @@
             </div>
           </form>
 
-          <div id="intake-confirmation" class="hidden bg-cream-50 rounded-2xl p-6 sm:p-8 border-2 border-forest-700 text-center space-y-4">
-            <div class="w-14 h-14 rounded-full bg-forest-100 text-forest-800 flex items-center justify-center mx-auto">
-              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <div id="intake-confirmation" class="hidden bg-emerald-50 rounded-2xl p-6 sm:p-8 border border-emerald-200 text-center space-y-4">
+            <div class="w-14 h-14 rounded-full bg-emerald-600 text-white flex items-center justify-center mx-auto shadow-md">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
             </div>
-            <h3 class="font-serif text-2xl font-bold text-forest-950">
-              Thank You, <span id="confirm-name">Friend</span>! I've Got Your Details.
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-forest-950">
+              Booking &amp; Details Saved!
             </h3>
-            <div class="inline-flex items-center gap-2 bg-forest-900 text-white px-4 py-1.5 rounded-full text-xs font-mono font-bold tracking-wider">
-              <span>Member ID:</span>
-              <span id="confirm-unique-id" class="text-marigold-400">—</span>
-            </div>
-            <p class="text-sm text-slate-600 max-w-xl mx-auto">Your wellness booking is recorded for:</p>
-            <div class="inline-block bg-white border border-cream-200 px-4 py-2 rounded-xl text-sm font-bold text-forest-900" id="confirm-plan">Selected Plan</div>
-            <p class="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto">
-              Join our official WhatsApp Wellness Community below to get live Zoom batch updates (5 AM–9 PM), daily tips, and confirm your session timing right away.
+            <p id="confirm-summary-text" class="text-sm sm:text-base text-emerald-900 max-w-xl mx-auto leading-relaxed">
+              Thank you, <strong id="confirm-name">Friend</strong>! Your <strong id="confirm-plan">3-Day FREE Trial</strong> request has been saved.
             </p>
-            <div class="pt-1">
-              <a id="join-whatsapp-group-btn" href="https://chat.whatsapp.com/D4MoQ3L1MoQGQUvy8L3jr9" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs sm:text-sm shadow-md transition-colors">
-                <span>👥 Join Official WhatsApp Wellness Group →</span>
+            <span id="confirm-unique-id" class="hidden">—</span>
+            <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 pt-2">
+              <a id="confirm-whatsapp-btn" href="https://wa.me/919782898174" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-sm shadow-md transition-colors">
+                <span>Send Details on WhatsApp</span>
+              </a>
+              <a id="join-whatsapp-group-btn" href="https://chat.whatsapp.com/D4MoQ3L1MoQGQUvy8L3jr9" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-forest-900 hover:bg-forest-950 text-white font-extrabold text-sm shadow-md transition-colors">
+                <span>Join VIP WhatsApp Community</span>
               </a>
             </div>
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
-              <a href="mailto:business.pramila.joshi@gmail.com?subject=Wellness%20Booking%20Inquiry" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-forest-50 border border-forest-200 hover:bg-forest-100 text-forest-900 font-bold text-xs sm:text-sm transition-colors">
-                ✉️ Email Coach: business.pramila.joshi@gmail.com
-              </a>
-              <button type="button" onclick="resetIntakeForm()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-white border border-cream-200 hover:bg-cream-100 text-forest-900 font-bold text-xs sm:text-sm transition-colors cursor-pointer">
-                Book Again
+            <div class="pt-1">
+              <button type="button" onclick="resetIntakeForm()" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-100 text-forest-950 font-bold text-sm transition-colors cursor-pointer">
+                Book Another Session
               </button>
             </div>
+            <p class="text-xs text-emerald-800 pt-1">
+              Prefer email? Reach us at <a href="mailto:business.pramila.joshi@gmail.com?subject=Wellness%20Booking%20Inquiry" class="underline font-semibold hover:text-forest-950">business.pramila.joshi@gmail.com</a>
+            </p>
           </div>
         </div>
 
@@ -1202,17 +1200,26 @@
       const first3 = (parts[0] || 'USR').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase().padEnd(3, 'X');
       const last3 = (parts.length > 1 ? parts[parts.length - 1] : parts[0] || 'USR').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase().padEnd(3, 'X');
       const now = new Date();
-      return `${first3}${last3}${String(now.getDate()).padStart(2, '0')}${String(now.getMonth() + 1).padStart(2, '0')}${now.getFullYear()}`;
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const yyyy = String(now.getFullYear());
+      return `${first3}${last3}${dd}${mm}${yyyy}`;
     }
+    window.generateUniqueUserId = generateUniqueUserId;
 
-    function showConfirmationCard(fullName, planText, waGroupUrl, uniqueId) {
+    function showConfirmationCard(fullName, planText, waGroupUrl, uniqueId, waDirectUrl) {
       const form = document.getElementById('wellness-intake-form');
       const confirmBox = document.getElementById('intake-confirmation');
-      document.getElementById('confirm-name').textContent = fullName || 'Friend';
-      document.getElementById('confirm-plan').textContent = planText || 'Selected Plan';
-      document.getElementById('confirm-unique-id').textContent = uniqueId || '—';
+      const confirmName = document.getElementById('confirm-name');
+      const confirmPlan = document.getElementById('confirm-plan');
+      const confirmUniqueId = document.getElementById('confirm-unique-id');
+      if (confirmName) confirmName.textContent = fullName || 'Friend';
+      if (confirmPlan) confirmPlan.textContent = planText || '3-Day FREE Trial';
+      if (confirmUniqueId) confirmUniqueId.textContent = uniqueId || '—';
       const joinBtn = document.getElementById('join-whatsapp-group-btn');
       if (joinBtn && waGroupUrl) joinBtn.href = waGroupUrl;
+      const waBtn = document.getElementById('confirm-whatsapp-btn');
+      if (waBtn && waDirectUrl) waBtn.href = waDirectUrl;
       form?.classList.add('hidden');
       confirmBox?.classList.remove('hidden');
       confirmBox?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1487,7 +1494,22 @@
           if (finalAmount > 0) {
             openUpiModal(planName, amount);
           } else {
-            showConfirmationCard(fullName, `${planName} (${pendingLeadData.amountFormatted})`, WHATSAPP_GROUP_INVITE_URL, userUniqueId);
+            const waMsg = encodeURIComponent(
+              `Hi Pramila! I claimed the *${planName}*.\n\n` +
+              `*Name:* ${fullName}\n` +
+              `*Phone:* ${phone}\n` +
+              `*Email:* ${email}\n` +
+              `*City:* ${city}\n` +
+              `*Struggles:* ${problem}`
+            );
+            const waDirectUrl = `https://wa.me/${COACH_WHATSAPP_NUMBER}?text=${waMsg}`;
+            showConfirmationCard(
+              fullName,
+              planName.includes('3-Day') ? '3-Day FREE Trial' : planName,
+              WHATSAPP_GROUP_INVITE_URL,
+              userUniqueId,
+              waDirectUrl
+            );
           }
         } catch (err) {
           console.error('Form submit error:', err);
