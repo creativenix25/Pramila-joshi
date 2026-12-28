@@ -1538,14 +1538,28 @@
           upiTransactionId: paymentRef
         });
 
+        const waMsg = encodeURIComponent(
+          `Hi Pramila! I have just paid *${pendingLeadData.amountFormatted}* via UPI for *${pendingLeadData.selectedPlan}*.\n\n` +
+          `*Member ID:* ${pendingLeadData.userUniqueId}\n` +
+          `*Name:* ${pendingLeadData.fullName}\n` +
+          `*Phone:* ${pendingLeadData.phone}\n` +
+          `*Email:* ${pendingLeadData.email}\n` +
+          `*City:* ${pendingLeadData.city}\n` +
+          `*Struggles:* ${pendingLeadData.problem}\n` +
+          `*UPI Ref:* ${paymentRef}\n\n` +
+          `Attaching my payment screenshot below 👇`
+        );
+        const waDirectUrl = `https://wa.me/${COACH_WHATSAPP_NUMBER}?text=${waMsg}`;
+
         closeUpiModal();
         showConfirmationCard(
           pendingLeadData.fullName,
           `${pendingLeadData.selectedPlan} (${pendingLeadData.amountFormatted})`,
           WHATSAPP_GROUP_INVITE_URL,
-          pendingLeadData.userUniqueId
+          pendingLeadData.userUniqueId,
+          waDirectUrl
         );
-        window.open(WHATSAPP_GROUP_INVITE_URL, '_blank', 'noopener,noreferrer');
+        window.open(waDirectUrl, '_blank', 'noopener,noreferrer');
       });
     }
 
