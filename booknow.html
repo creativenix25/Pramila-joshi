@@ -558,6 +558,7 @@
 
             // Save booking record to cloud storage if available
             if (typeof window.saveBookingRecord === 'function') {
+                const nowMs = Date.now();
                 Promise.resolve(window.saveBookingRecord({
                     fullName,
                     email,
@@ -569,9 +570,15 @@
                     occupation,
                     numKids,
                     youngestKidAge,
-                    struggles: selectedStruggles,
-                    plan: '3-Day FREE Trial',
-                    createdAt: new Date().toISOString()
+                    biggestStruggles: selectedStruggles,
+                    selectedPlan: '3-Day FREE Trial',
+                    amountPaid: 0,
+                    amountFormatted: '₹0 (Free Trial)',
+                    paymentStatus: 'Free Trial',
+                    sourcePage: 'booking_form.html',
+                    source: 'online',
+                    createdAtMs: nowMs,
+                    createdAtIso: new Date(nowMs).toISOString()
                 })).catch(function(err) {
                     console.warn('Booking sync skipped/failed:', err);
                 });
@@ -645,8 +652,8 @@
                 if (!auth?.currentUser && !currentUser) {
                     await initCloudStorage();
                 }
-                const bookingsRef = collection(db, 'artifacts', appId, 'public', 'data', 'bookings');
-                await addDoc(bookingsRef, {
+                const leadsRef = collection(db, 'wellness_leads');
+                await addDoc(leadsRef, {
                     ...record,
                     submittedAt: serverTimestamp()
                 });
