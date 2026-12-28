@@ -79,9 +79,9 @@
                 <div class="absolute -right-16 -top-16 w-64 h-64 bg-emerald-800 rounded-full blur-3xl opacity-40"></div>
                 
                 <div class="relative z-10 text-center max-w-2xl mx-auto mb-8 sm:mb-10 space-y-2.5 sm:space-y-3">
-                    <span class="bg-emerald-800/80 text-emerald-200 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider border border-emerald-700">Free 3-Day Trial &bull; No Payment Required</span>
-                    <h1 class="text-2xl sm:text-4xl font-extrabold text-white">Book Your 3-Day Free Trial</h1>
-                    <p class="text-emerald-200 text-sm sm:text-base">Fill in your details below to reserve your complimentary 3-day trial session.</p>
+                    <span class="bg-emerald-800/80 text-emerald-200 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider border border-emerald-700">3-Day FREE Trial &bull; Instant Booking</span>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold text-white">Book Your 3-Day FREE Trial</h1>
+                    <p class="text-emerald-200 text-sm sm:text-base">Fill in your details below to claim your free trial and share your info on WhatsApp.</p>
                 </div>
 
                 <form id="intakeForm" novalidate class="relative z-10 space-y-5 sm:space-y-6 bg-white text-emerald-950 p-4 sm:p-8 md:p-10 rounded-2xl shadow-xl">
@@ -393,15 +393,14 @@
                         </div>
 
                         <!-- Submit Button -->
-                        <div class="pt-2">
-                            <button type="submit" id="submitBtn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-4 rounded-xl shadow-lg shadow-emerald-600/25 transition flex items-center justify-center space-x-2 text-sm sm:text-base cursor-pointer">
-                                <span id="submitBtnText">Book My 3-Day FREE Trial</span>
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </button>
-                            <p class="text-[11px] text-center text-emerald-700 mt-3">
-                                <i class="fa-solid fa-lock mr-1"></i> Your personal information is kept strictly confidential.
-                            </p>
-                        </div>
+                    <div class="pt-2">
+                        <button type="submit" id="submitBtn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-4 rounded-xl shadow-lg shadow-emerald-600/25 transition flex items-center justify-center space-x-2 text-sm sm:text-base cursor-pointer">
+                            <span id="submitBtnText">Book My 3-Day FREE Trial</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <p class="text-[11px] text-center text-emerald-700 mt-3">
+                            <i class="fa-solid fa-lock mr-1"></i> Your personal information is kept strictly confidential.
+                        </p>
                     </div>
                 </form>
             </div>
@@ -552,7 +551,31 @@
             whatsappBtn.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
             const summaryText = document.getElementById('successSummaryText');
-            summaryText.innerHTML = `Thank you, <strong>${fullName}</strong>! Your <strong>3-Day FREE Trial</strong> request has been saved. Click below to send your details on WhatsApp so our team can quickly confirm your slot.`;
+            const safeFullName = typeof window.escapeHtmlSafe === 'function'
+                ? window.escapeHtmlSafe(fullName)
+                : fullName;
+            summaryText.innerHTML = `Thank you, <strong>${safeFullName}</strong>! Your <strong>3-Day FREE Trial</strong> request has been saved. Click below to send your details on WhatsApp so our team can quickly confirm your slot.`;
+
+            // Save booking record to cloud storage if available
+            if (typeof window.saveBookingRecord === 'function') {
+                Promise.resolve(window.saveBookingRecord({
+                    fullName,
+                    email,
+                    phone: fullPhone,
+                    age,
+                    gender,
+                    city,
+                    maritalStatus,
+                    occupation,
+                    numKids,
+                    youngestKidAge,
+                    struggles: selectedStruggles,
+                    plan: '3-Day FREE Trial',
+                    createdAt: new Date().toISOString()
+                })).catch(function(err) {
+                    console.warn('Booking sync skipped/failed:', err);
+                });
+            }
         });
 
         // Reset form back to initial view
@@ -561,6 +584,78 @@
             document.getElementById('formSuccess').classList.add('hidden');
             document.getElementById('formFields').classList.remove('hidden');
         }
+    </script>
+
+    <!-- Cloud Storage Sync Module -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined'
+            ? JSON.parse(__firebase_config)
+            : {
+                apiKey: "AIzaSyCYE26mXsoadY9ox_FvbIION9CVKislaQc",
+                authDomain: "fit-with-pramila-cd79f.firebaseapp.com",
+                projectId: "fit-with-pramila-cd79f",
+                storageBucket: "fit-with-pramila-cd79f.firebasestorage.app",
+                messagingSenderId: "453938937512",
+                appId: "1:453938937512:web:2a0b6c51057075ad9a4c9d",
+                measurementId: "G-L50N1XZT3G"
+            };
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+
+        function escapeHtmlSafe(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+        window.escapeHtmlSafe = escapeHtmlSafe;
+
+        async function initCloudStorage() {
+            if (!firebaseConfig || !firebaseConfig.apiKey) return;
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+            } catch (error) {
+                console.error("Firebase auth error:", error);
+                currentUser = null;
+            }
+        }
+
+        window.saveBookingRecord = async (record) => {
+            if (!db) return;
+            try {
+                // Ensure auth is attempted once before writing if not yet signed in
+                if (!auth?.currentUser && !currentUser) {
+                    await initCloudStorage();
+                }
+                const bookingsRef = collection(db, 'artifacts', appId, 'public', 'data', 'bookings');
+                await addDoc(bookingsRef, {
+                    ...record,
+                    submittedAt: serverTimestamp()
+                });
+            } catch (error) {
+                console.error('Error saving booking:', error);
+            }
+        };
+
+        initCloudStorage();
     </script>
 </body>
 </html>
