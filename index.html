@@ -113,7 +113,7 @@
           <span class="inline-block bg-marigold-500 text-forest-950 font-extrabold text-[10px] sm:text-xs uppercase tracking-wider px-2.5 py-0.5 rounded-full mr-1.5 sm:mr-2">
             5 AM – 9 PM Live Zoom
           </span>
-          <span>Limited 1-on-1 Coaching Slots Open for Women (30–50) • Start Today With a <strong>₹499 1-Week Trial</strong></span>
+          <span>Use code <strong class="bg-marigold-400 text-forest-950 px-2 py-0.5 rounded-md font-mono font-extrabold tracking-wider">NEWYEAR27</strong> to unlock your <strong>3-Day FREE Trial</strong>!</span>
         </p>
         <a href="#programs"
            class="inline-flex items-center gap-1 text-marigold-400 hover:text-marigold-300 font-bold underline underline-offset-4 whitespace-nowrap text-xs sm:text-sm">
@@ -207,19 +207,12 @@
               <span>5 AM – 9 PM Zoom Slots</span>
             </div>
             <div class="bg-white border border-cream-200 rounded-xl p-3 flex items-center gap-2.5">
-              <svg class="w-6 h-6 shrink-0 animate-doodle-float" viewBox="0 0 32 32" fill="none">
-                <path d="M6 8H26V21H13L7 26V21H6V8Z" stroke="#163D2D" stroke-width="2.2" stroke-linejoin="round"/>
-                <path d="M11 14H21" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"/>
-              </svg>
-              <span>Daily WhatsApp Support</span>
-            </div>
-            <div class="bg-white border border-cream-200 rounded-xl p-3 flex items-center gap-2.5">
               <svg class="w-6 h-6 shrink-0 animate-doodle-pulse" viewBox="0 0 32 32" fill="none">
                 <path d="M16 26C16 26 6 19.5 6 12C6 8.5 8.8 6 12 6C14 6 15.4 7 16 8.5C16.6 7 18 6 20 6C23.2 6 26 8.5 26 12C26 19.5 16 26 16 26Z" stroke="#163D2D" stroke-width="2.2" stroke-linejoin="round"/>
               </svg>
               <span>Weight &amp; PCOD Support</span>
             </div>
-            <div class="bg-white border border-cream-200 rounded-xl p-3 flex items-center gap-2.5">
+            <div class="bg-white border border-cream-200 rounded-xl p-3 flex items-center gap-2.5 col-span-2">
               <svg class="w-6 h-6 shrink-0 animate-doodle-wave" viewBox="0 0 32 32" fill="none">
                 <path d="M6 17H26C26 22.5 21.5 26 16 26C10.5 26 6 22.5 6 17Z" stroke="#163D2D" stroke-width="2.2"/>
                 <path d="M12 12C12 10 14 9 14 7M19 12C19 10 21 9 21 7" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
@@ -258,6 +251,7 @@
                 onchange="updateSelectedAmount()"
                 required
                 class="w-full rounded-xl border border-forest-300 bg-white px-3.5 py-2.5 text-base sm:text-sm font-bold text-forest-950 focus:outline-none focus:ring-2 focus:ring-forest-700">
+                <option id="free-trial-option" value="3-Day Free Trial (Live Zoom Yoga & Wellness Classes)" data-amount="0" disabled>🔒 3-Day FREE Trial — Enter Promocode NEWYEAR27 to Unlock</option>
                 <option value="₹499 — 1-Week Trial (30-min 1-on-1 Coaching + 5 Live Fitness Classes)" data-amount="499" selected>₹499 — 1-Week Trial (30-min 1-on-1 Coaching + 5 Live Fitness Classes)</option>
                 <option value="₹3,000 — 1-Month Premium Wellness Plan" data-amount="3000">₹3,000 — 1-Month Premium Wellness Plan</option>
                 <option value="₹5,999 — 3-Month Wellness Plan (60 Classes + 3 One-on-One Sessions)" data-amount="5999">₹5,999 — 3-Month Wellness Plan (60 Classes + 3 One-on-One Sessions)</option>
@@ -265,9 +259,53 @@
                 <option value="₹999 — 1-on-1 History & Personalized Roadmap Session (6-Month Signature Mentorship)" data-amount="999">₹999 — 1-on-1 History & Personalized Roadmap Session (6-Month Signature Mentorship)</option>
                 <option value="Free Wellness Assessment Call First" data-amount="0">Not sure yet — Book Free Wellness Assessment First</option>
               </select>
-              <div class="mt-2 flex items-center justify-between text-xs text-forest-800 px-1">
-                <span>Payable Amount via UPI:</span>
-                <span id="display-payable-amount" class="text-sm sm:text-base font-extrabold text-forest-800">₹499</span>
+
+              <!-- Inline Promo / Coupon Code Box -->
+              <div class="mt-3 pt-2.5 border-t border-forest-200/80 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label for="form-promo-input" class="block text-[11px] font-extrabold uppercase tracking-wider text-forest-900">
+                    Have a Coupon / Promo Code?
+                  </label>
+                  <button
+                    type="button"
+                    onclick="document.getElementById('form-promo-input').value='NEWYEAR27'; applyFormPromoCode();"
+                    class="inline-flex items-center gap-1 bg-marigold-400 hover:bg-marigold-500 text-forest-950 font-mono font-extrabold text-[11px] px-2.5 py-0.5 rounded-full shadow-xs border border-marigold-600/30 transition cursor-pointer animate-pulse">
+                    <span>🎉 Use NEWYEAR27</span>
+                    <span class="font-sans font-bold text-[10px] underline">Unlock Free Trial</span>
+                  </button>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input
+                    type="text"
+                    id="form-promo-input"
+                    placeholder="Enter NEWYEAR27 to unlock 3-Day Free Trial"
+                    oninput="this.value = this.value.toUpperCase().replace(/[^A-Z0-9_-]/g, '')"
+                    class="flex-1 min-w-0 rounded-xl border border-forest-300 bg-white px-3 py-2 text-xs font-mono font-bold uppercase focus:outline-none focus:ring-2 focus:ring-forest-700"
+                  />
+                  <button
+                    type="button"
+                    id="form-apply-promo-btn"
+                    onclick="applyFormPromoCode()"
+                    class="px-3.5 py-2 rounded-xl bg-forest-800 hover:bg-forest-900 text-white font-bold text-xs transition cursor-pointer shrink-0">
+                    Apply
+                  </button>
+                  <button
+                    type="button"
+                    id="form-remove-promo-btn"
+                    onclick="removeFormPromoCode()"
+                    class="hidden px-2.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs border border-red-200 transition cursor-pointer shrink-0">
+                    Remove
+                  </button>
+                </div>
+                <p id="form-promo-feedback" class="hidden text-[11px] font-semibold"></p>
+              </div>
+
+              <div class="mt-2.5 flex items-center justify-between text-xs text-forest-800 px-1">
+                <span>Payable Amount:</span>
+                <div class="flex items-baseline gap-1.5">
+                  <span id="display-original-amount" class="hidden text-xs line-through text-slate-400 font-semibold"></span>
+                  <span id="display-payable-amount" class="text-sm sm:text-base font-extrabold text-forest-800">₹499</span>
+                </div>
               </div>
             </div>
 
@@ -656,7 +694,7 @@
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
               </button>
               <p class="text-center text-[11px] text-slate-500 mt-2.5">
-                🔒 Instant UPI QR &amp; App Payment (GPay, PhonePe, Paytm, BHIM). 100% Confidential.
+                🔒 Enter <strong class="font-mono text-forest-900">NEWYEAR27</strong> above to unlock the ₹0 3-Day Free Trial. 100% Confidential.
               </p>
             </div>
           </form>
@@ -688,8 +726,8 @@
               </a>
             </div>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
-              <a id="success-whatsapp-btn" href="https://wa.me/919782898174" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-xs sm:text-sm shadow-md transition-colors">
-                Message Coach on WhatsApp →
+              <a href="mailto:business.pramila.joshi@gmail.com?subject=Wellness%20Booking%20Inquiry" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-forest-50 border border-forest-200 hover:bg-forest-100 text-forest-900 font-bold text-xs sm:text-sm transition-colors">
+                ✉️ Email Coach: business.pramila.joshi@gmail.com
               </a>
               <button
                 type="button"
@@ -1876,8 +1914,40 @@
 
         <div class="mt-3 inline-flex items-baseline gap-1.5 bg-cream-50 border border-cream-200 px-4 py-1.5 rounded-xl">
           <span class="text-xs font-semibold text-slate-600">Payable Amount:</span>
+          <span id="upi-original-amount-display" class="hidden text-xs line-through text-slate-400 font-semibold"></span>
           <span id="upi-amount-display" class="text-xl sm:text-2xl font-extrabold text-forest-950">₹499</span>
         </div>
+      </div>
+
+      <!-- Promo / Coupon Code Section inside Payment Modal -->
+      <div class="mt-4 bg-forest-50/80 border border-forest-200 rounded-2xl p-3 space-y-2">
+        <label for="upi-promo-input" class="block text-[11px] font-extrabold uppercase tracking-wider text-forest-900">
+          Have a Promo / Coupon Code?
+        </label>
+        <div class="flex items-center gap-2">
+          <input
+            type="text"
+            id="upi-promo-input"
+            placeholder="e.g. FIT20 or SAVE500"
+            oninput="this.value = this.value.toUpperCase().replace(/[^A-Z0-9_-]/g, '')"
+            class="flex-1 min-w-0 rounded-xl border border-forest-300 bg-white px-3 py-2 text-xs font-mono font-bold uppercase focus:outline-none focus:ring-2 focus:ring-forest-700"
+          />
+          <button
+            type="button"
+            id="apply-promo-btn"
+            onclick="applyUpiPromoCode()"
+            class="px-3.5 py-2 rounded-xl bg-forest-800 hover:bg-forest-900 text-white font-bold text-xs transition cursor-pointer shrink-0">
+            Apply
+          </button>
+          <button
+            type="button"
+            id="remove-promo-btn"
+            onclick="removeUpiPromoCode()"
+            class="hidden px-2.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs border border-red-200 transition cursor-pointer shrink-0">
+            Remove
+          </button>
+        </div>
+        <p id="upi-promo-feedback" class="hidden text-[11px] font-semibold"></p>
       </div>
 
       <div class="mt-4 flex flex-col items-center">
@@ -1951,7 +2021,7 @@
 
         <div class="text-xs sm:text-sm space-y-1.5">
           <p class="font-bold text-white">Have a question before joining?</p>
-          <p class="text-forest-300">WhatsApp Support: <a href="https://wa.me/919782898174" target="_blank" rel="noopener" class="text-marigold-400 underline font-semibold">+91 97828 98174</a></p>
+          <p class="text-forest-300">Email: <a href="mailto:business.pramila.joshi@gmail.com" class="text-marigold-400 underline font-semibold hover:text-marigold-300">business.pramila.joshi@gmail.com</a></p>
           <p class="text-forest-300">Website: pramilajoshi.com</p>
         </div>
       </div>
@@ -2076,7 +2146,7 @@
 
     function getSelectedPlanInfo() {
       const selectEl = document.getElementById('selected-plan');
-      if (!selectEl) return { planName: '₹499 — 1-Week Trial', amount: 499 };
+      if (!selectEl) return { planName: '3-Day Free Trial (Live Zoom Yoga & Wellness Classes)', amount: 0 };
       const selectedOption = selectEl.options[selectEl.selectedIndex];
       return {
         planName: selectedOption.value,
@@ -2085,18 +2155,47 @@
     }
 
     function updateSelectedAmount() {
-      const { amount } = getSelectedPlanInfo();
+      const { planName, amount } = getSelectedPlanInfo();
       const displayEl = document.getElementById('display-payable-amount');
+      const origEl = document.getElementById('display-original-amount');
       const badgeEl = document.getElementById('header-payable-badge');
       const btnTextEl = document.getElementById('submit-btn-text');
-      const formatted = amount > 0 ? `₹${amount.toLocaleString('en-IN')}` : '₹0 (Free)';
 
-      if (displayEl) displayEl.textContent = amount > 0 ? formatted : '₹0 (Free Assessment)';
+      let finalAmount = amount;
+      let hasDiscount = false;
+      if (window.__appliedCoupon && amount > 0) {
+        const discountVal = Number(window.__appliedCoupon.discountValue) || 0;
+        const discountAmt = window.__appliedCoupon.discountType === 'flat'
+          ? Math.min(amount, discountVal)
+          : Math.round((amount * discountVal) / 100);
+        finalAmount = Math.max(0, amount - discountAmt);
+        hasDiscount = discountAmt > 0;
+        window.__appliedCoupon.discountAmount = discountAmt;
+        window.__appliedCoupon.originalAmount = amount;
+        window.__appliedCoupon.finalAmount = finalAmount;
+      }
+
+      const formatted = finalAmount > 0 ? `₹${finalAmount.toLocaleString('en-IN')}` : '₹0 (Free)';
+
+      if (origEl) {
+        if (hasDiscount) {
+          origEl.textContent = `₹${amount.toLocaleString('en-IN')}`;
+          origEl.classList.remove('hidden');
+        } else {
+          origEl.classList.add('hidden');
+        }
+      }
+
+      if (displayEl) {
+        displayEl.textContent = finalAmount > 0
+          ? formatted
+          : (planName.includes('3-Day') ? '₹0 (Free Trial)' : (hasDiscount ? '₹0 (100% Off)' : '₹0 (Free Assessment)'));
+      }
       if (badgeEl) badgeEl.textContent = formatted;
       if (btnTextEl) {
-        btnTextEl.textContent = amount > 0
-          ? `Proceed to Pay ₹${amount.toLocaleString('en-IN')} via UPI`
-          : 'Submit Free Wellness Assessment';
+        btnTextEl.textContent = finalAmount > 0
+          ? `Proceed to Pay ₹${finalAmount.toLocaleString('en-IN')} via UPI`
+          : (planName.includes('3-Day') ? 'Claim My 3-Day Free Trial →' : 'Submit Free Wellness Assessment');
       }
     }
 
@@ -2297,133 +2396,63 @@
 
     function openUpiModal(planLabel, amountNum) {
       const modal = document.getElementById('upi-modal');
-      const amountFormatted = `₹${Number(amountNum).toLocaleString('en-IN')}`;
-      const upiUri = `upi://pay?pa=${encodeURIComponent(MERCHANT_UPI_ID)}&pn=${encodeURIComponent(MERCHANT_NAME)}&am=${amountNum}&cu=INR&tn=${encodeURIComponent(planLabel.slice(0, 45))}`;
-      const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
+      window.__upiBaseAmount = Number(amountNum) || 0;
+      window.__upiPlanLabel = planLabel;
+      window.__appliedCoupon = null;
 
-      document.getElementById('upi-plan-label').textContent = planLabel;
-      document.getElementById('upi-amount-display').textContent = amountFormatted;
-      document.getElementById('upi-qr-img').src = qrApiUrl;
-      document.getElementById('upi-deep-link').href = upiUri;
+      const promoInput = document.getElementById('upi-promo-input');
+      const promoFeedback = document.getElementById('upi-promo-feedback');
+      const removeBtn = document.getElementById('remove-promo-btn');
+      const applyBtn = document.getElementById('apply-promo-btn');
+      if (promoInput) {
+        promoInput.value = '';
+        promoInput.disabled = false;
+      }
+      if (promoFeedback) {
+        promoFeedback.textContent = '';
+        promoFeedback.classList.add('hidden');
+      }
+      removeBtn?.classList.add('hidden');
+      applyBtn?.classList.remove('hidden');
+
+      window.refreshUpiModalAmount(amountNum, 0, '');
       document.getElementById('upi-utr').value = '';
-
       modal.classList.remove('hidden');
     }
 
-    function closeUpiModal() {
-      document.getElementById('upi-modal').classList.add('hidden');
-    }
+    window.refreshUpiModalAmount = function (finalAmount, discountAmt = 0, couponCode = '') {
+      const baseAmount = Number(window.__upiBaseAmount) || 0;
+      const planLabel = window.__upiPlanLabel || 'Wellness Program';
+      const safeFinal = Math.max(0, Math.round(Number(finalAmount) || 0));
+      const amountFormatted = `₹${safeFinal.toLocaleString('en-IN')}`;
+      const upiUri = `upi://pay?pa=${encodeURIComponent(MERCHANT_UPI_ID)}&pn=${encodeURIComponent(MERCHANT_NAME)}&am=${safeFinal}&cu=INR&tn=${encodeURIComponent(planLabel.slice(0, 45))}`;
+      const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
 
-    function copyUpiId() {
-      const tempInput = document.createElement('input');
-      tempInput.value = MERCHANT_UPI_ID;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempInput);
+      document.getElementById('upi-plan-label').textContent = couponCode
+        ? `${planLabel} (Coupon: ${couponCode})`
+        : planLabel;
 
-      const btn = document.getElementById('copy-upi-btn');
-      if (btn) {
-        btn.textContent = 'Copied!';
-        setTimeout(() => { btn.textContent = 'Copy ID'; }, 2000);
-      }
-    }
-
-    function resetIntakeForm() {
-      const formEl = document.getElementById('wellness-intake-form');
-      if (formEl) formEl.reset();
-      toggleKidsAgeField();
-      toggleOtherStruggleInput();
-      updateSelectedAmount();
-      updatePhoneConstraints();
-      document.getElementById('intake-confirmation').classList.add('hidden');
-      document.getElementById('wellness-intake-form').classList.remove('hidden');
-    }
-
-    window.scrollTestimonials = scrollTestimonials;
-    window.goToTestimonialSlide = goToTestimonialSlide;
-    window.scrollJourneyVideos = scrollJourneyVideos;
-    window.goToJourneySlide = goToJourneySlide;
-
-    // Auto-Rotating Single-Image Carousel for Ghar-Ka-Khana & Results (Every 2 Seconds)
-    let resultsAutoIndex = 0;
-    let resultsAutoTimer = null;
-    const resultsAutoCaptions = [
-      'Balanced Home Nutrition Chart (Ghar-Ka-Khana)',
-      'Real Client Result: 82 kg → 76 kg Transformation',
-      'Real Client Result: Inch Loss & Confidence',
-      'Happy Client Result: 88 kg → 69 kg Transformation',
-      'Post-Pregnancy Transformation: 70 kg → 56 kg'
-    ];
-
-    function setResultsAutoSlide(index) {
-      const slides = document.querySelectorAll('.results-auto-slide');
-      const dots = document.querySelectorAll('.results-auto-dot');
-      const captionEl = document.getElementById('results-auto-caption');
-      if (!slides.length) return;
-
-      resultsAutoIndex = (index + slides.length) % slides.length;
-      slides.forEach((img, idx) => {
-        if (idx === resultsAutoIndex) {
-          img.classList.remove('opacity-0', 'pointer-events-none');
-          img.classList.add('opacity-100');
+      const origDisplay = document.getElementById('upi-original-amount-display');
+      if (origDisplay) {
+        if (discountAmt > 0 && baseAmount > safeFinal) {
+          origDisplay.textContent = `₹${baseAmount.toLocaleString('en-IN')}`;
+          origDisplay.classList.remove('hidden');
         } else {
-          img.classList.remove('opacity-100');
-          img.classList.add('opacity-0', 'pointer-events-none');
+          origDisplay.classList.add('hidden');
         }
-      });
-
-      dots.forEach((dot, idx) => {
-        if (idx === resultsAutoIndex) {
-          dot.classList.remove('w-1.5', 'bg-white/60');
-          dot.classList.add('w-4', 'bg-marigold-400');
-        } else {
-          dot.classList.remove('w-4', 'bg-marigold-400');
-          dot.classList.add('w-1.5', 'bg-white/60');
-        }
-      });
-
-      if (captionEl && resultsAutoCaptions[resultsAutoIndex]) {
-        captionEl.textContent = resultsAutoCaptions[resultsAutoIndex];
       }
-    }
 
-    function stepResultsAutoCarousel(delta) {
-      setResultsAutoSlide(resultsAutoIndex + delta);
-      restartResultsAutoTimer();
-    }
-
-    function restartResultsAutoTimer() {
-      if (resultsAutoTimer) clearInterval(resultsAutoTimer);
-      resultsAutoTimer = setInterval(() => {
-        setResultsAutoSlide(resultsAutoIndex + 1);
-      }, 2000);
-    }
-
-    window.setResultsAutoSlide = setResultsAutoSlide;
-    window.stepResultsAutoCarousel = stepResultsAutoCarousel;
-    restartResultsAutoTimer();
-
-    window.selectPlanAndScroll = selectPlanAndScroll;
-    window.updateSelectedAmount = updateSelectedAmount;
-    window.updatePhoneConstraints = updatePhoneConstraints;
-    window.toggleKidsAgeField = toggleKidsAgeField;
-    window.toggleOtherStruggleInput = toggleOtherStruggleInput;
-    window.validateIntakeForm = validateIntakeForm;
-    window.openUpiModal = openUpiModal;
-    window.closeUpiModal = closeUpiModal;
-    window.copyUpiId = copyUpiId;
-    window.resetIntakeForm = resetIntakeForm;
-
-    updateSelectedAmount();
-    updatePhoneConstraints();
+      document.getElementById('upi-amount-display').textContent = amountFormatted;
+      document.getElementById('upi-qr-img').src = qrApiUrl;
+      document.getElementById('upi-deep-link').href = upiUri;
+    };
   </script>
 
-  <!-- FIREBASE FIRESTORE INTEGRATION + PAYMENT & WHATSAPP HANDOFF -->
+  <!-- FIREBASE FIRESTORE INTEGRATION + LIVE COUPONS, MEDIA & WHATSAPP HANDOFF -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, collection, onSnapshot, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCYE26mXsoadY9ox_FvbIION9CVKislaQc",
@@ -2582,270 +2611,264 @@
       });
 
     let pendingLeadData = null;
+    let liveDiscountCoupons = [];
     const intakeForm = document.getElementById('wellness-intake-form');
     const upiConfirmForm = document.getElementById('upi-confirm-form');
 
-    function pushLeadOnce({ offerTier, leadValue = 0, leadId = '', userUniqueId = '', paymentMethod = '', city = '' }) {
-      // Prevent duplicate pushes for the same submission
-      if (window.__creativenixLeadPushed) return;
-      window.__creativenixLeadPushed = true;
-
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({
-        event: 'landing_lead_submitted',
-        offer_tier: offerTier,
-        lead_value: Number(leadValue) || 0,
-        currency: 'INR',
-        lead_id: leadId,
-        user_unique_id: userUniqueId,
-        payment_method: paymentMethod,
-        city: city
-      });
-    }
-
-    async function saveLeadToFirebase(payload) {
-      const docRef = await addDoc(collection(db, "wellness_leads"), {
-        ...payload,
-        createdAtMs: Date.now(),
-        createdAt: serverTimestamp()
-      });
-      return docRef;
-    }
-
-    function generateUserUniqueId(fullName) {
-      const cleanedParts = String(fullName || '')
-        .trim()
-        .replace(/[^a-zA-Z\s]/g, '')
-        .split(/\s+/)
-        .filter(Boolean);
-      const firstNameRaw = cleanedParts[0] || '';
-      const lastNameRaw = cleanedParts.length > 1 ? cleanedParts[cleanedParts.length - 1] : '';
-      const firstThree = firstNameRaw.toUpperCase().padEnd(3, 'X').slice(0, 3);
-      const lastThree = lastNameRaw.toUpperCase().padEnd(3, 'X').slice(0, 3);
-      const now = new Date();
-      const dd = String(now.getDate()).padStart(2, '0');
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const yyyy = String(now.getFullYear());
-      return `${firstThree}${lastThree}${dd}${mm}${yyyy}`;
-    }
-
-    function showConfirmationCard(name, plan, waUrl, userUniqueId = '') {
-      document.getElementById('confirm-name').textContent = name || 'Friend';
-      document.getElementById('confirm-plan').textContent = plan;
-      const uidEl = document.getElementById('confirm-unique-id');
-      if (uidEl) uidEl.textContent = userUniqueId || '—';
-      const waBtn = document.getElementById('success-whatsapp-btn');
-      if (waBtn && waUrl) {
-        waBtn.href = waUrl;
-      }
-      document.getElementById('wellness-intake-form').classList.add('hidden');
-      document.getElementById('intake-confirmation').classList.remove('hidden');
-      document.getElementById('apply').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    if (intakeForm) {
-      intakeForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!window.validateIntakeForm()) return;
-
-        window.__creativenixLeadPushed = false;
-
-        const planSelect = document.getElementById('selected-plan');
-        const selectedOption = planSelect.options[planSelect.selectedIndex];
-        const planLabel = selectedOption.value;
-        const amountNum = parseInt(selectedOption.getAttribute('data-amount') || '0', 10);
-        const amountFormatted = amountNum > 0 ? `₹${amountNum.toLocaleString('en-IN')}` : '₹0 (Free Assessment)';
-
-        const fullName = document.getElementById('full-name').value.trim();
-        const userUniqueId = generateUserUniqueId(fullName);
-        const email = document.getElementById('email').value.trim().toLowerCase();
-        const cc = document.getElementById('country-code').value;
-        const phoneDigits = document.getElementById('phone').value.replace(/\D/g, '');
-        const fullPhone = cc === 'OTHER' ? `+${phoneDigits}` : `${cc} ${phoneDigits}`;
-        const age = document.getElementById('age').value.trim();
-        const occupation = document.getElementById('occupation').value;
-        const gender = document.getElementById('gender').value;
-        const city = document.getElementById('city').value.trim();
-        const maritalStatus = document.getElementById('marital-status').value;
-        const numKids = document.getElementById('num-kids').value;
-        const youngestKidAge = numKids === '0' ? 'N/A' : document.getElementById('youngest-kid-age').value.trim();
-
-        const selectedStruggles = Array.from(document.querySelectorAll('input[name="struggle"]:checked')).map(cb => {
-          if (cb.value === 'Other') {
-            const detail = document.getElementById('other-struggle-text').value.trim();
-            return detail ? `Other (${detail})` : 'Other';
-          }
-          return cb.value;
-        });
-        const otherStruggleDetail = selectedStruggles.includes('Other') || selectedStruggles.some(s => s.startsWith('Other ('))
-          ? (document.getElementById('other-struggle-text')?.value.trim() || '')
-          : '';
-        const problemSummary = selectedStruggles.join(', ');
-
-        pendingLeadData = {
-          userUniqueId,
-          selectedPlan: planLabel,
-          amountPaid: amountNum,
-          amountFormatted,
-          currency: 'INR',
-          fullName,
-          email,
-          countryCode: cc,
-          phone: fullPhone,
-          age,
-          occupation,
-          gender,
-          city,
-          maritalStatus,
-          numKids,
-          youngestKidAge,
-          kidsInfo: numKids === '0' ? '0 kids' : `${numKids} kid(s), youngest age: ${youngestKidAge}`,
-          biggestStruggles: selectedStruggles,
-          otherStruggleDetail,
-          problem: problemSummary,
-          upiIdPaidTo: amountNum > 0 ? '9821004542@ptyes' : 'N/A',
-          sourcePage: 'Above-the-Fold Instant Enrollment Variant'
-        };
-
-        if (amountNum === 0) {
-          const submitBtn = document.getElementById('submit-intake-btn');
-          const btnText = document.getElementById('submit-btn-text');
-          if (submitBtn) submitBtn.disabled = true;
-          btnText.textContent = 'Saving Your Assessment...';
-          try {
-            const freePayload = {
-              ...pendingLeadData,
-              paymentMethod: 'Free Assessment',
-              paymentStatus: 'Free Assessment Requested',
-              upiTransactionId: 'N/A'
-            };
-            const savedDocRef = await saveLeadToFirebase(freePayload);
-
-            pushLeadOnce({
-              offerTier: freePayload.selectedPlan,
-              leadValue: 0,
-              leadId: savedDocRef && savedDocRef.id ? savedDocRef.id : '',
-              userUniqueId: freePayload.userUniqueId,
-              paymentMethod: 'Free Assessment',
-              city: freePayload.city
+    signInAnonymously(auth)
+      .then(() => {
+        onSnapshot(
+          collection(db, 'discount_coupons'),
+          (snapshot) => {
+            const list = [];
+            snapshot.forEach((docSnap) => {
+              list.push({ id: docSnap.id, ...docSnap.data() });
             });
-
-            const waFreeMsg = encodeURIComponent(
-              `Hi Pramila! I just submitted my Free Wellness Assessment.\n\n` +
-              `*Member ID:* ${userUniqueId}\n` +
-              `*Name:* ${fullName}\n` +
-              `*Phone:* ${fullPhone}\n` +
-              `*City:* ${city}\n` +
-              `*Struggles:* ${problemSummary}`
-            );
-            const waFreeUrl = `https://wa.me/${COACH_WHATSAPP_NUMBER}?text=${waFreeMsg}`;
-            showConfirmationCard(fullName, planLabel, waFreeUrl, userUniqueId);
-            window.open(WHATSAPP_GROUP_INVITE_URL, '_blank', 'noopener,noreferrer');
-          } catch (err) {
-            console.error('Free assessment save failed:', err);
-            window.__creativenixLeadPushed = false;
-          } finally {
-            if (submitBtn) submitBtn.disabled = false;
-            btnText.textContent = 'Submit Free Wellness Assessment';
+            liveDiscountCoupons = list;
+          },
+          (err) => {
+            console.warn('Discount coupons listener notice:', err.message);
           }
-        } else {
-          const submitBtn = document.getElementById('submit-intake-btn');
-          const btnText = document.getElementById('submit-btn-text');
-          const originalBtnText = btnText ? btnText.textContent : `Proceed to Pay ₹${amountNum.toLocaleString('en-IN')} via UPI`;
-          if (submitBtn) submitBtn.disabled = true;
-          if (btnText) btnText.textContent = 'Saving Your Details...';
+        );
+      })
+      .catch(() => {});
 
-          try {
-            const initialPayload = {
-              ...pendingLeadData,
-              paymentMethod: 'Form Submitted (Pending UPI)',
-              paymentStatus: 'Form Submitted — Awaiting Payment',
-              upiTransactionId: 'Pending'
-            };
-            const savedDocRef = await saveLeadToFirebase(initialPayload);
+    window.applyUpiPromoCode = function () {
+      const codeInput = document.getElementById('upi-promo-input');
+      const feedbackEl = document.getElementById('upi-promo-feedback');
+      const applyBtn = document.getElementById('apply-promo-btn');
+      const removeBtn = document.getElementById('remove-promo-btn');
+      if (!codeInput || !feedbackEl) return;
 
-            // Fire GTM dataLayer lead event immediately after first form validates & saves
-            pushLeadOnce({
-              offerTier: initialPayload.selectedPlan,
-              leadValue: initialPayload.amountPaid,
-              leadId: savedDocRef && savedDocRef.id ? savedDocRef.id : '',
-              userUniqueId: initialPayload.userUniqueId,
-              paymentMethod: 'Form Submitted (Pending UPI)',
-              city: initialPayload.city
-            });
-
-            window.openUpiModal(planLabel, amountNum);
-          } catch (err) {
-            console.error('Initial paid lead save failed:', err);
-            window.__creativenixLeadPushed = false;
-            window.openUpiModal(planLabel, amountNum);
-          } finally {
-            if (submitBtn) submitBtn.disabled = false;
-            if (btnText) btnText.textContent = originalBtnText;
-          }
-        }
-      });
-    }
-
-    window.skipPaymentAndJoinGroup = async function () {
-      if (!pendingLeadData) {
-        window.closeUpiModal();
+      const enteredCode = codeInput.value.trim().toUpperCase();
+      if (!enteredCode) {
+        feedbackEl.textContent = 'Please enter a promo code first.';
+        feedbackEl.className = 'text-[11px] font-semibold text-red-600';
+        feedbackEl.classList.remove('hidden');
         return;
       }
 
-      const skipBtn = document.getElementById('skip-payment-group-btn');
-      if (skipBtn) {
-        skipBtn.disabled = true;
-        skipBtn.textContent = 'Saving Details & Opening Group...';
+      const baseAmount = Number(window.__upiBaseAmount) || 0;
+      const planLabel = String(window.__upiPlanLabel || '');
+      const matched = liveDiscountCoupons.find(c => String(c.code || '').toUpperCase() === enteredCode);
+
+      if (!matched || matched.status === 'inactive') {
+        feedbackEl.textContent = 'Invalid or expired promo code.';
+        feedbackEl.className = 'text-[11px] font-semibold text-red-600';
+        feedbackEl.classList.remove('hidden');
+        return;
       }
 
-      try {
-        const payLaterPayload = {
-          ...pendingLeadData,
-          amountPaid: 0,
-          amountFormatted: `₹0 (Selected: ${pendingLeadData.amountFormatted} — Pay Later)`,
-          paymentMethod: 'Pay Later / Group Join',
-          paymentStatus: 'Unpaid — Joined WhatsApp Group',
-          upiTransactionId: 'Pay Later'
-        };
-        const savedDocRef = await saveLeadToFirebase(payLaterPayload);
+      const minAmt = Number(matched.minAmount) || 0;
+      if (baseAmount < minAmt) {
+        feedbackEl.textContent = `Minimum plan amount for ${enteredCode} is ₹${minAmt.toLocaleString('en-IN')}.`;
+        feedbackEl.className = 'text-[11px] font-semibold text-red-600';
+        feedbackEl.classList.remove('hidden');
+        return;
+      }
 
-        pushLeadOnce({
-          offerTier: payLaterPayload.selectedPlan,
-          leadValue: 0,
-          leadId: savedDocRef && savedDocRef.id ? savedDocRef.id : '',
-          userUniqueId: payLaterPayload.userUniqueId,
-          paymentMethod: 'Pay Later / Group Join',
-          city: payLaterPayload.city
-        });
+      const targetPlans = Array.isArray(matched.targetPlans) && matched.targetPlans.length > 0 ? matched.targetPlans : ['ALL'];
+      const matchesPlan = targetPlans.includes('ALL') || targetPlans.some(p => planLabel.toLowerCase().includes(String(p).toLowerCase()));
+      if (!matchesPlan) {
+        feedbackEl.textContent = `Code ${enteredCode} does not apply to this selected plan.`;
+        feedbackEl.className = 'text-[11px] font-semibold text-red-600';
+        feedbackEl.classList.remove('hidden');
+        return;
+      }
 
-        const waMsg = encodeURIComponent(
-          `Hi Pramila! I just filled out the enrollment form for *${pendingLeadData.selectedPlan}* and joined the WhatsApp group.\n\n` +
-          `*Member ID:* ${pendingLeadData.userUniqueId}\n` +
-          `*Name:* ${pendingLeadData.fullName}\n` +
-          `*Phone:* ${pendingLeadData.phone}\n` +
-          `*City:* ${pendingLeadData.city}`
-        );
-        const waUrl = `https://wa.me/${COACH_WHATSAPP_NUMBER}?text=${waMsg}`;
+      const discountVal = Number(matched.discountValue) || 0;
+      const discountAmt = matched.discountType === 'flat'
+        ? Math.min(baseAmount, discountVal)
+        : Math.round((baseAmount * discountVal) / 100);
+      const finalAmt = Math.max(0, baseAmount - discountAmt);
 
-        window.closeUpiModal();
-        showConfirmationCard(
-          pendingLeadData.fullName,
-          `${pendingLeadData.selectedPlan} (Payment Pending — Group Access Unlocked)`,
-          waUrl,
-          pendingLeadData.userUniqueId
-        );
+      window.__appliedCoupon = {
+        code: enteredCode,
+        discountType: matched.discountType,
+        discountValue: discountVal,
+        discountAmount: discountAmt,
+        originalAmount: baseAmount,
+        finalAmount: finalAmt
+      };
 
-        window.open(WHATSAPP_GROUP_INVITE_URL, '_blank', 'noopener,noreferrer');
-      } catch (err) {
-        console.error('Pay later save failed:', err);
-        window.closeUpiModal();
-        window.open(WHATSAPP_GROUP_INVITE_URL, '_blank', 'noopener,noreferrer');
-      } finally {
-        if (skipBtn) {
-          skipBtn.disabled = false;
-          skipBtn.textContent = 'Pay Later — Join WhatsApp Community Group Now →';
+      if (pendingLeadData) {
+        pendingLeadData.originalAmount = baseAmount;
+        pendingLeadData.couponCode = enteredCode;
+        pendingLeadData.discountAmount = discountAmt;
+        pendingLeadData.amountPaid = finalAmt;
+        pendingLeadData.amountFormatted = `₹${finalAmt.toLocaleString('en-IN')}`;
+      }
+
+      window.refreshUpiModalAmount(finalAmt, discountAmt, enteredCode);
+      codeInput.disabled = true;
+      applyBtn?.classList.add('hidden');
+      removeBtn?.classList.remove('hidden');
+      feedbackEl.textContent = `🎉 Promo "${enteredCode}" applied! You saved ₹${discountAmt.toLocaleString('en-IN')}.`;
+      feedbackEl.className = 'text-[11px] font-semibold text-emerald-700';
+      feedbackEl.classList.remove('hidden');
+      if (typeof window.updateSelectedAmount === 'function') window.updateSelectedAmount();
+    };
+
+    window.applyFormPromoCode = function () {
+      const codeInput = document.getElementById('form-promo-input');
+      const feedbackEl = document.getElementById('form-promo-feedback');
+      const applyBtn = document.getElementById('form-apply-promo-btn');
+      const removeBtn = document.getElementById('form-remove-promo-btn');
+      const freeTrialOption = document.getElementById('free-trial-option');
+      const planSelect = document.getElementById('selected-plan');
+      if (!codeInput || !feedbackEl) return;
+
+      const enteredCode = codeInput.value.trim().toUpperCase();
+      if (!enteredCode) {
+        feedbackEl.textContent = 'Please enter a coupon code first (try NEWYEAR27).';
+        feedbackEl.className = 'text-[11px] font-semibold text-red-600';
+        feedbackEl.classList.remove('hidden');
+        return;
+      }
+
+      // Special Unlock: NEWYEAR27 unlocks the 3-Day Free Trial in the dropdown
+      if (enteredCode === 'NEWYEAR27') {
+        if (freeTrialOption) {
+          freeTrialOption.disabled = false;
+          freeTrialOption.textContent = '🎁 3-Day FREE Trial — ₹0 (Unlocked with NEWYEAR27)';
         }
+        if (planSelect) {
+          planSelect.value = '3-Day Free Trial (Live Zoom Yoga & Wellness Classes)';
+        }
+        window.__appliedCoupon = {
+          code: 'NEWYEAR27',
+          discountType: 'unlock_free_trial',
+          discountValue: 100,
+          discountAmount: 0,
+          originalAmount: 0,
+          finalAmount: 0
+        };
+        codeInput.disabled = true;
+        applyBtn?.classList.add('hidden');
+        removeBtn?.classList.remove('hidden');
+        feedbackEl.textContent = '🎉 Promocode NEWYEAR27 applied! 3-Day FREE Trial (₹0) is now unlocked & selected in the dropdown.';
+        feedbackEl.className = 'text-[11px] font-semibold text-emerald-700';
+        feedbackEl.classList.remove('hidden');
+        window.updateSelectedAmount();
+        return;
+      }
+
+      const { planName, amount } = window.getSelectedPlanInfo();
+      if (amount <= 0) {
+        feedbackEl.textContent = 'This trial/assessment is already ₹0 (Free). Select a paid plan to use a discount coupon.';
+        feedbackEl.className = 'text-[11px] font-semibold text-amber-700';
+        feedbackEl.classList.remove('hidden');
+        return;
+      }
+
+      const matched = liveDiscountCoupons.find(c => String(c.code || '').toUpperCase() === enteredCode);
+      if (!matched || matched.status === 'inactive') {
+        feedbackEl.textContent = 'Invalid or expired coupon code. Use NEWYEAR27 to unlock the 3-Day Free Trial.';
+        feedbackEl.className = 'text-[11px] font-semibold text-red-600';
+        feedbackEl.classList.remove('hidden');
+        return;
+      }
+
+      const minAmt = Number(matched.minAmount) || 0;
+      if (amount < minAmt) {
+        feedbackEl.textContent = `Minimum plan amount for ${enteredCode} is ₹${minAmt.toLocaleString('en-IN')}.`;
+        feedbackEl.className = 'text-[11px] font-semibold text-red-600';
+        feedbackEl.classList.remove('hidden');
+        return;
+      }
+
+      const targetPlans = Array.isArray(matched.targetPlans) && matched.targetPlans.length > 0 ? matched.targetPlans : ['ALL'];
+      const matchesPlan = targetPlans.includes('ALL') || targetPlans.some(p => planName.toLowerCase().includes(String(p).toLowerCase()));
+      if (!matchesPlan) {
+        feedbackEl.textContent = `Code ${enteredCode} does not apply to this selected plan.`;
+        feedbackEl.className = 'text-[11px] font-semibold text-red-600';
+        feedbackEl.classList.remove('hidden');
+        return;
+      }
+
+      const discountVal = Number(matched.discountValue) || 0;
+      const discountAmt = matched.discountType === 'flat'
+        ? Math.min(amount, discountVal)
+        : Math.round((amount * discountVal) / 100);
+      const finalAmt = Math.max(0, amount - discountAmt);
+
+      window.__appliedCoupon = {
+        code: enteredCode,
+        discountType: matched.discountType,
+        discountValue: discountVal,
+        discountAmount: discountAmt,
+        originalAmount: amount,
+        finalAmount: finalAmt
+      };
+
+      codeInput.disabled = true;
+      applyBtn?.classList.add('hidden');
+      removeBtn?.classList.remove('hidden');
+      feedbackEl.textContent = `🎉 Coupon "${enteredCode}" applied! You saved ₹${discountAmt.toLocaleString('en-IN')}.`;
+      feedbackEl.className = 'text-[11px] font-semibold text-emerald-700';
+      feedbackEl.classList.remove('hidden');
+      window.updateSelectedAmount();
+    };
+
+    window.removeFormPromoCode = function () {
+      const codeInput = document.getElementById('form-promo-input');
+      const feedbackEl = document.getElementById('form-promo-feedback');
+      const applyBtn = document.getElementById('form-apply-promo-btn');
+      const removeBtn = document.getElementById('form-remove-promo-btn');
+      const freeTrialOption = document.getElementById('free-trial-option');
+      const planSelect = document.getElementById('selected-plan');
+
+      const wasNewYearUnlock = window.__appliedCoupon && window.__appliedCoupon.code === 'NEWYEAR27';
+      window.__appliedCoupon = null;
+
+      if (wasNewYearUnlock) {
+        if (freeTrialOption) {
+          freeTrialOption.disabled = true;
+          freeTrialOption.textContent = '🔒 3-Day FREE Trial — Enter Promocode NEWYEAR27 to Unlock';
+        }
+        if (planSelect && planSelect.value === '3-Day Free Trial (Live Zoom Yoga & Wellness Classes)') {
+          planSelect.value = '₹499 — 1-Week Trial (30-min 1-on-1 Coaching + 5 Live Fitness Classes)';
+        }
+      }
+
+      if (codeInput) {
+        codeInput.disabled = false;
+        codeInput.value = '';
+      }
+      applyBtn?.classList.remove('hidden');
+      removeBtn?.classList.add('hidden');
+      if (feedbackEl) {
+        feedbackEl.textContent = '';
+        feedbackEl.classList.add('hidden');
+      }
+      window.updateSelectedAmount();
+    };
+
+    window.removeUpiPromoCode = function () {
+      const codeInput = document.getElementById('upi-promo-input');
+      const feedbackEl = document.getElementById('upi-promo-feedback');
+      const applyBtn = document.getElementById('apply-promo-btn');
+      const removeBtn = document.getElementById('remove-promo-btn');
+      const baseAmount = Number(window.__upiBaseAmount) || 0;
+
+      window.__appliedCoupon = null;
+      if (pendingLeadData) {
+        pendingLeadData.amountPaid = baseAmount;
+        pendingLeadData.amountFormatted = `₹${baseAmount.toLocaleString('en-IN')}`;
+        pendingLeadData.couponCode = '';
+        pendingLeadData.discountAmount = 0;
+      }
+
+      window.refreshUpiModalAmount(baseAmount, 0, '');
+      if (codeInput) {
+        codeInput.disabled = false;
+        codeInput.value = '';
+      }
+      applyBtn?.classList.remove('hidden');
+      removeBtn?.classList.add('hidden');
+      if (feedbackEl) {
+        feedbackEl.textContent = '';
+        feedbackEl.classList.add('hidden');
       }
     };
 
