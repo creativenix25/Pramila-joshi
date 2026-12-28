@@ -334,104 +334,345 @@
             <div class="text-center max-w-3xl mx-auto mb-10 space-y-2">
                 <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Verified Instagram Stories</span>
                 <h2 class="text-2xl sm:text-4xl font-extrabold text-emerald-950">Real Women, Real Transformations</h2>
+                    <p class="text-sm sm:text-base text-emerald-800/80 max-w-2xl">Watch real client video experiences on Instagram and read their key transformation takeaways below.</p>
+                </div>
+
+                <!-- Carousel Arrow Controls -->
+                <div class="flex items-center justify-center md:justify-end gap-3 shrink-0">
+                    <button type="button" onclick="scrollTestimonials(-1)" aria-label="Previous testimonials" class="w-11 h-11 rounded-full bg-sage-50 hover:bg-emerald-600 text-emerald-900 hover:text-white border border-emerald-200 shadow-sm flex items-center justify-center transition cursor-pointer">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button type="button" onclick="scrollTestimonials(1)" aria-label="Next testimonials" class="w-11 h-11 rounded-full bg-sage-50 hover:bg-emerald-600 text-emerald-900 hover:text-white border border-emerald-200 shadow-sm flex items-center justify-center transition cursor-pointer">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-sage-50/70 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between">
-                    <div class="p-6 bg-white space-y-3">
-                        <div class="flex text-amber-400 text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                        <h3 class="font-bold text-emerald-950 text-base">Visible Inch Loss &amp; Stamina</h3>
-                        <p class="text-emerald-900/90 text-sm leading-relaxed">"Building consistent daily habits, improving physical stamina and flexibility, and feeling healthier every week."</p>
+
+            <!-- 5 Verified Instagram Video Testimonial Cards -->
+            <div id="testimonialsCarousel" class="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+                
+                <!-- First Instagram Testimonial: https://www.instagram.com/p/Dg1fcqex8xr/ -->
+                <div class="testimonial-slide snap-start shrink-0 w-[86%] sm:w-[48%] lg:w-[31.5%] bg-sage-50/60 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
+                    <div>
+                        <div class="relative aspect-[4/5] bg-emerald-950 overflow-hidden">
+                            <iframe
+                                src="https://www.instagram.com/p/Dg1fcqex8xr/embed"
+                                title="Featured Client Transformation Story 1 on Instagram"
+                                class="w-full h-full border-0"
+                                loading="lazy">
+                            </iframe>
+                            <a href="https://www.instagram.com/p/Dg1fcqex8xr/" target="_blank" rel="noopener noreferrer" class="absolute top-3 right-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-95 text-white text-[11px] font-bold px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1.5 transition">
+                                <i class="fa-brands fa-instagram"></i>
+                                <span>Open Reel</span>
+                            </a>
+                        </div>
+
+                        <div class="p-5 sm:p-6 space-y-3 bg-white">
+                            <div class="flex items-center justify-between">
+                                <div class="flex text-amber-400 text-xs">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="text-[11px] font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">Featured Story</span>
+                            </div>
+                            <h3 class="font-bold text-emerald-950 text-base">Visible Inch Loss, Stamina &amp; Lasting Confidence</h3>
+                            <p class="text-emerald-900/90 text-sm leading-relaxed">
+                                "Shares her genuine transformation experience with Pramila ma'am—building consistent daily habits, improving physical stamina and flexibility, and feeling healthier and more confident every week."
+                            </p>
+                        </div>
                     </div>
-                    <div class="flex flex-wrap items-center justify-between px-5 py-4 border-t border-emerald-100 bg-sage-50 gap-2">
-                        <div class="flex items-center space-x-2.5 min-w-0">
+
+                    <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-t border-emerald-100 bg-sage-50 gap-2">
+                        <div class="flex items-center space-x-2.5">
                             <div class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shrink-0">01</div>
-                            <div class="min-w-0">
-                                <h4 class="text-xs font-bold text-emerald-950 whitespace-nowrap">Client Story #1</h4>
-                                <p class="text-[10px] text-emerald-600 whitespace-nowrap">Verified Instagram Video</p>
+                            <div>
+                                <h4 class="text-xs font-bold text-emerald-950">Client Story #1</h4>
+                                <p class="text-[10px] text-emerald-600">Verified Instagram Video</p>
                             </div>
                         </div>
-                        <a href="https://www.instagram.com/p/Dg1fcqex8xr/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-600 bg-pink-50 px-3 py-2 rounded-xl whitespace-nowrap">
-                            <i class="fa-brands fa-instagram"></i><span>Watch on Instagram</span>
+                        <a href="https://www.instagram.com/p/Dg1fcqex8xr/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-600 hover:text-pink-700 bg-pink-50 hover:bg-pink-100 px-3 py-2 rounded-xl transition shrink-0">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                            <span>Watch on Instagram</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                         </a>
                     </div>
                 </div>
-                <div class="bg-sage-50/70 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between">
-                    <div class="p-6 bg-white space-y-3">
-                        <div class="flex text-amber-400 text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                        <h3 class="font-bold text-emerald-950 text-base">Renewed Vitality &amp; Calm</h3>
-                        <p class="text-emerald-900/90 text-sm leading-relaxed">"Reclaiming physical strength, steady energy, and inner confidence through consistent live classes and personal care."</p>
+
+                <!-- Instagram Testimonial 2: https://www.instagram.com/reel/DTf-jZwgRvB/ -->
+                <div class="testimonial-slide snap-start shrink-0 w-[86%] sm:w-[48%] lg:w-[31.5%] bg-sage-50/60 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
+                    <div>
+                        <div class="relative aspect-[4/5] bg-emerald-950 overflow-hidden">
+                            <iframe
+                                src="https://www.instagram.com/reel/DTf-jZwgRvB/embed"
+                                title="Featured Client Transformation Story 2 on Instagram"
+                                class="w-full h-full border-0"
+                                loading="lazy">
+                            </iframe>
+                            <a href="https://www.instagram.com/reel/DTf-jZwgRvB/?hvrq=cG5wc2h1ZmxzMWV4" target="_blank" rel="noopener noreferrer" class="absolute top-3 right-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-95 text-white text-[11px] font-bold px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1.5 transition">
+                                <i class="fa-brands fa-instagram"></i>
+                                <span>Open Reel</span>
+                            </a>
+                        </div>
+
+                        <div class="p-5 sm:p-6 space-y-3 bg-white">
+                            <div class="flex items-center justify-between">
+                                <div class="flex text-amber-400 text-xs">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Video Summary</span>
+                            </div>
+                            <h3 class="font-bold text-emerald-950 text-base">Real Transformation &amp; Renewed Vitality</h3>
+                            <p class="text-emerald-900/90 text-sm leading-relaxed">
+                                "Shares her inspiring transformation journey with Pramila ma'am—reclaiming physical strength, steady energy, and inner confidence through consistent live classes and personal care."
+                            </p>
+                        </div>
                     </div>
-                    <div class="flex flex-wrap items-center justify-between px-5 py-4 border-t border-emerald-100 bg-sage-50 gap-2">
-                        <div class="flex items-center space-x-2.5 min-w-0">
+
+                    <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-t border-emerald-100 bg-sage-50 gap-2">
+                        <div class="flex items-center space-x-2.5">
                             <div class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shrink-0">02</div>
-                            <div class="min-w-0">
-                                <h4 class="text-xs font-bold text-emerald-950 whitespace-nowrap">Client Story #2</h4>
-                                <p class="text-[10px] text-emerald-600 whitespace-nowrap">Verified Instagram Reel</p>
+                            <div>
+                                <h4 class="text-xs font-bold text-emerald-950">Client Story #2</h4>
+                                <p class="text-[10px] text-emerald-600">Verified Instagram Reel</p>
                             </div>
                         </div>
-                        <a href="https://www.instagram.com/reel/DTf-jZwgRvB/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-600 bg-pink-50 px-3 py-2 rounded-xl whitespace-nowrap">
-                            <i class="fa-brands fa-instagram"></i><span>Watch on Instagram</span>
+                        <a href="https://www.instagram.com/reel/DTf-jZwgRvB/?hvrq=cG5wc2h1ZmxzMWV4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-600 hover:text-pink-700 bg-pink-50 hover:bg-pink-100 px-3 py-2 rounded-xl transition shrink-0">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                            <span>Watch on Instagram</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                         </a>
                     </div>
                 </div>
-                <div class="bg-sage-50/70 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between">
-                    <div class="p-6 bg-white space-y-3">
-                        <div class="flex text-amber-400 text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                        <h3 class="font-bold text-emerald-950 text-base">Sustainable Weight Loss</h3>
-                        <p class="text-emerald-900/90 text-sm leading-relaxed">"Broke years of weight stagnation without crash dieting and brought back confidence in her daily routine."</p>
+
+                <!-- Instagram Testimonial 3: https://www.instagram.com/p/Df7HeM6x_Wo/ -->
+                <div class="testimonial-slide snap-start shrink-0 w-[86%] sm:w-[48%] lg:w-[31.5%] bg-sage-50/60 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
+                    <div>
+                        <div class="relative aspect-[4/5] bg-emerald-950 overflow-hidden">
+                            <iframe
+                                src="https://www.instagram.com/p/Df7HeM6x_Wo/embed"
+                                title="Client Transformation Story 3 on Instagram"
+                                class="w-full h-full border-0"
+                                loading="lazy">
+                            </iframe>
+                            <a href="https://www.instagram.com/p/Df7HeM6x_Wo/" target="_blank" rel="noopener noreferrer" class="absolute top-3 right-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-95 text-white text-[11px] font-bold px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1.5 transition">
+                                <i class="fa-brands fa-instagram"></i>
+                                <span>Open Reel</span>
+                            </a>
+                        </div>
+
+                        <div class="p-5 sm:p-6 space-y-3 bg-white">
+                            <div class="flex items-center justify-between">
+                                <div class="flex text-amber-400 text-xs">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Video Summary</span>
+                            </div>
+                            <h3 class="font-bold text-emerald-950 text-base">Sustainable Weight Loss &amp; Daily Energy Boost</h3>
+                            <p class="text-emerald-900/90 text-sm leading-relaxed">
+                                "Shared how joining Pramila ma'am's live home yoga &amp; strength sessions helped break years of weight stagnation, improved daily stamina without crash dieting, and brought back confidence in her daily routine."
+                            </p>
+                        </div>
                     </div>
-                    <div class="flex flex-wrap items-center justify-between px-5 py-4 border-t border-emerald-100 bg-sage-50 gap-2">
-                        <div class="flex items-center space-x-2.5 min-w-0">
+
+                    <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-t border-emerald-100 bg-sage-50 gap-2">
+                        <div class="flex items-center space-x-2.5">
                             <div class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shrink-0">03</div>
-                            <div class="min-w-0">
-                                <h4 class="text-xs font-bold text-emerald-950 whitespace-nowrap">Client Story #3</h4>
-                                <p class="text-[10px] text-emerald-600 whitespace-nowrap">Verified Instagram Video</p>
+                            <div>
+                                <h4 class="text-xs font-bold text-emerald-950">Client Story #3</h4>
+                                <p class="text-[10px] text-emerald-600">Verified Instagram Video</p>
                             </div>
                         </div>
-                        <a href="https://www.instagram.com/p/Df7HeM6x_Wo/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-600 bg-pink-50 px-3 py-2 rounded-xl whitespace-nowrap">
-                            <i class="fa-brands fa-instagram"></i><span>Watch on Instagram</span>
+                        <a href="https://www.instagram.com/p/Df7HeM6x_Wo/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-600 hover:text-pink-700 bg-pink-50 hover:bg-pink-100 px-3 py-2 rounded-xl transition shrink-0">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                            <span>Watch on Instagram</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                         </a>
                     </div>
                 </div>
+
+                <!-- Instagram Testimonial 4: https://www.instagram.com/p/DJ6C-CtRVvd/ -->
+                <div class="testimonial-slide snap-start shrink-0 w-[86%] sm:w-[48%] lg:w-[31.5%] bg-sage-50/60 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
+                    <div>
+                        <div class="relative aspect-[4/5] bg-emerald-950 overflow-hidden">
+                            <iframe
+                                src="https://www.instagram.com/p/DJ6C-CtRVvd/embed"
+                                title="Client Transformation Story 4 on Instagram"
+                                class="w-full h-full border-0"
+                                loading="lazy">
+                            </iframe>
+                            <a href="https://www.instagram.com/p/DJ6C-CtRVvd/" target="_blank" rel="noopener noreferrer" class="absolute top-3 right-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-95 text-white text-[11px] font-bold px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1.5 transition">
+                                <i class="fa-brands fa-instagram"></i>
+                                <span>Open Reel</span>
+                            </a>
+                        </div>
+
+                        <div class="p-5 sm:p-6 space-y-3 bg-white">
+                            <div class="flex items-center justify-between">
+                                <div class="flex text-amber-400 text-xs">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Video Summary</span>
+                            </div>
+                            <h3 class="font-bold text-emerald-950 text-base">Hormonal Balance, Pain Relief &amp; Consistency</h3>
+                            <p class="text-emerald-900/90 text-sm leading-relaxed">
+                                "Highlights how personalized 1-on-1 attention, practical Indian home nutrition, and stress-calming breathwork relieved body stiffness, improved sleep quality, and made fitness effortless alongside family duties."
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-t border-emerald-100 bg-sage-50 gap-2">
+                        <div class="flex items-center space-x-2.5">
+                            <div class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shrink-0">04</div>
+                            <div>
+                                <h4 class="text-xs font-bold text-emerald-950">Client Story #4</h4>
+                                <p class="text-[10px] text-emerald-600">Verified Instagram Video</p>
+                            </div>
+                        </div>
+                        <a href="https://www.instagram.com/p/DJ6C-CtRVvd/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-600 hover:text-pink-700 bg-pink-50 hover:bg-pink-100 px-3 py-2 rounded-xl transition shrink-0">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                            <span>Watch on Instagram</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Instagram Testimonial 5: https://www.instagram.com/p/DYrT3GuRV-o/ -->
+                <div class="testimonial-slide snap-start shrink-0 w-[86%] sm:w-[48%] lg:w-[31.5%] bg-sage-50/60 rounded-3xl shadow-md border border-emerald-100 overflow-hidden flex flex-col justify-between hover:border-emerald-400 hover:shadow-xl transition duration-300">
+                    <div>
+                        <div class="relative aspect-[4/5] bg-emerald-950 overflow-hidden">
+                            <iframe
+                                src="https://www.instagram.com/p/DYrT3GuRV-o/embed"
+                                title="Client Transformation Story 5 on Instagram"
+                                class="w-full h-full border-0"
+                                loading="lazy">
+                            </iframe>
+                            <a href="https://www.instagram.com/p/DYrT3GuRV-o/" target="_blank" rel="noopener noreferrer" class="absolute top-3 right-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-95 text-white text-[11px] font-bold px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1.5 transition">
+                                <i class="fa-brands fa-instagram"></i>
+                                <span>Open Reel</span>
+                            </a>
+                        </div>
+
+                        <div class="p-5 sm:p-6 space-y-3 bg-white">
+                            <div class="flex items-center justify-between">
+                                <div class="flex text-amber-400 text-xs">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Video Summary</span>
+                            </div>
+                            <h3 class="font-bold text-emerald-950 text-base">Mindset Calm, Inch Loss &amp; Renewed Self-Confidence</h3>
+                            <p class="text-emerald-900/90 text-sm leading-relaxed">
+                                "Shares her honest journey from feeling overwhelmed and tired of starting over to losing stubborn belly inches, reducing anxiety, and feeling strong and supported every single week."
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-t border-emerald-100 bg-sage-50 gap-2">
+                        <div class="flex items-center space-x-2.5">
+                            <div class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shrink-0">05</div>
+                            <div>
+                                <h4 class="text-xs font-bold text-emerald-950">Client Story #5</h4>
+                                <p class="text-[10px] text-emerald-600">Verified Instagram Video</p>
+                            </div>
+                        </div>
+                        <a href="https://www.instagram.com/p/DYrT3GuRV-o/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-600 hover:text-pink-700 bg-pink-50 hover:bg-pink-100 px-3 py-2 rounded-xl transition shrink-0">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                            <span>Watch on Instagram</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Carousel Pagination Dots (5 Dots) -->
+            <div id="carouselDots" class="flex items-center justify-center gap-2 mt-6">
+                <button type="button" onclick="goToTestimonialSlide(0)" aria-label="Slide 1" class="carousel-dot w-6 h-2.5 rounded-full bg-emerald-600 transition-all cursor-pointer"></button>
+                <button type="button" onclick="goToTestimonialSlide(1)" aria-label="Slide 2" class="carousel-dot w-2.5 h-2.5 rounded-full bg-emerald-200 hover:bg-emerald-400 transition-all cursor-pointer"></button>
+                <button type="button" onclick="goToTestimonialSlide(2)" aria-label="Slide 3" class="carousel-dot w-2.5 h-2.5 rounded-full bg-emerald-200 hover:bg-emerald-400 transition-all cursor-pointer"></button>
+                <button type="button" onclick="goToTestimonialSlide(3)" aria-label="Slide 4" class="carousel-dot w-2.5 h-2.5 rounded-full bg-emerald-200 hover:bg-emerald-400 transition-all cursor-pointer"></button>
+                <button type="button" onclick="goToTestimonialSlide(4)" aria-label="Slide 5" class="carousel-dot w-2.5 h-2.5 rounded-full bg-emerald-200 hover:bg-emerald-400 transition-all cursor-pointer"></button>
             </div>
         </div>
     </section>
 
-    <!-- 5. Pricing / Offers -->
+    <!-- 5. Start Small, Feel the Difference (Offers & Pricing Section Placed Right Before the Form) -->
     <section id="services" class="py-16 sm:py-20 bg-sage-50 border-t border-emerald-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+            <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3 sm:space-y-4">
                 <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Low-Barrier Starter Offers</span>
                 <h2 class="text-2xl sm:text-4xl font-extrabold text-emerald-950">Start Small, Feel the Difference</h2>
+                <p class="text-sm sm:text-base text-emerald-800/80">Begin with a <strong class="text-emerald-900">₹499 1-Week Trial</strong> or grab our <strong class="text-emerald-900">Pay Right Now ₹2,000</strong> monthly discount.</p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-stretch">
-                <div onclick="highlightPriceCard(this)" class="price-card bg-white rounded-3xl p-6 sm:p-8 shadow-lg border-2 border-emerald-200 flex flex-col justify-between cursor-pointer">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+                <!-- Plan 1: 1-Week Trial -->
+                <div onclick="highlightPriceCard(this)" class="price-card group bg-white rounded-3xl p-6 sm:p-8 shadow-lg border-2 border-emerald-200 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:border-emerald-600 hover:ring-4 hover:ring-emerald-500/15 cursor-pointer relative">
+                    <div class="absolute -top-3 right-6 bg-emerald-600 group-hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1 rounded-full shadow transition-colors">Best For Beginners</div>
                     <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 group-hover:bg-emerald-600 group-hover:text-white text-emerald-700 flex items-center justify-center text-xl mb-6 transition-colors duration-300">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
                         <h3 class="text-xl font-bold text-emerald-950 mb-1">1-Week Coaching Trial</h3>
-                        <p class="text-3xl font-extrabold text-emerald-600 mb-3">₹499</p>
-                        <p class="text-emerald-800/80 text-sm mb-6">30-min 1-on-1 personal class + 5 days/week live yoga.</p>
+                        <p class="text-3xl font-extrabold text-emerald-600 mb-2">₹499 <span class="text-xs font-semibold text-emerald-700 block sm:inline">(Adjusted when you upgrade)</span></p>
+                        <p class="text-emerald-800/80 text-sm mb-6">Experience 1-on-1 personal guidance and live group yoga before committing to a full plan.</p>
+                        <ul class="space-y-3 text-xs text-emerald-900 font-medium mb-8">
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>One 30-Min 1-on-1 Personal Class</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>5 Days/Week Live Yoga Classes</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>₹499 Adjusted If Your Plan Exceeds</span></li>
+                        </ul>
                     </div>
-                    <a href="#apply" onclick="event.stopPropagation(); selectPlanAndScroll('1-Week Trial (₹499)', 499)" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl text-center text-sm transition">Select ₹499 Trial</a>
+                    <a href="#apply" onclick="event.stopPropagation(); highlightPriceCard(this.closest('.price-card')); selectPlanAndScroll('1-Week Trial (₹499)', 499)" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl text-center text-sm transition shadow">
+                        Select ₹499 Trial
+                    </a>
                 </div>
 
-                <div id="pay-right-now-card" onclick="highlightPriceCard(this)" class="price-card bg-gradient-to-b from-amber-50 to-white rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-amber-400 flex flex-col justify-between cursor-pointer">
+                <!-- Plan 2: Pay Right Now Offer -->
+                <div id="pay-right-now-card" onclick="highlightPriceCard(this)" class="price-card group bg-gradient-to-b from-amber-50 to-white rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-amber-400 flex flex-col justify-between relative transform lg:-translate-y-2 transition-all duration-300 hover:-translate-y-3 hover:shadow-amber-500/25 hover:border-amber-500 hover:ring-4 hover:ring-amber-400/25 cursor-pointer">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-amber-400 group-hover:bg-amber-500 text-emerald-950 text-xs font-extrabold px-4 py-1 rounded-full shadow uppercase tracking-wider whitespace-nowrap transition-colors">
+                        ⚡ Pay Right Now Offer
+                    </div>
                     <div>
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 group-hover:bg-amber-400 group-hover:text-emerald-950 text-amber-700 flex items-center justify-center text-xl mb-6 transition-colors duration-300">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
                         <h3 class="text-xl font-extrabold text-emerald-950 mb-1">1-Month Wellness Plan</h3>
-                        <p class="text-3xl font-extrabold text-emerald-900 mb-3">₹2,000 <span class="text-sm line-through text-gray-500">₹3,000/mo</span></p>
-                        <p class="text-emerald-800/90 text-sm mb-6">20 live classes + personalized nutrition &amp; habit guidance.</p>
+                        <div class="bg-amber-100/80 group-hover:bg-amber-100 border border-amber-300 rounded-2xl p-3 my-3 transition-colors">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-900 block">Pay Right Now Price</span>
+                            <p class="text-3xl font-extrabold text-emerald-900">₹2,000 <span class="text-sm line-through text-gray-500 font-medium">₹3,000/mo</span></p>
+                        </div>
+                        <p class="text-emerald-800/90 text-sm mb-6">Pay right now and save ₹1,000 instantly on your first full month of guided transformation.</p>
+                        <ul class="space-y-3 text-xs text-emerald-900 font-semibold mb-8">
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>20 Live Yoga &amp; Fitness Classes (Mon–Fri)</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Personalized Nutrition &amp; Habit Guidance</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Weight, Stress &amp; PCOD/PCOS Support</span></li>
+                        </ul>
                     </div>
-                    <a href="#apply" onclick="event.stopPropagation(); selectPlanAndScroll('1-Month Pay Right Now Offer (₹2,000)', 2000)" class="w-full bg-amber-400 hover:bg-amber-500 text-emerald-950 font-extrabold py-4 rounded-xl text-center text-sm transition shadow-lg">Pay ₹2,000 Right Now</a>
+                    <a href="#apply" onclick="event.stopPropagation(); highlightPriceCard(this.closest('.price-card')); selectPlanAndScroll('1-Month Pay Right Now Offer (₹2,000)', 2000)" class="w-full bg-amber-400 hover:bg-amber-500 text-emerald-950 font-extrabold py-4 rounded-xl text-center text-sm transition shadow-lg">
+                        Pay ₹2,000 Right Now
+                    </a>
                 </div>
 
-                <div onclick="highlightPriceCard(this)" class="price-card bg-white rounded-3xl p-6 sm:p-8 shadow-lg border-2 border-emerald-200 flex flex-col justify-between cursor-pointer">
+                <!-- Plan 3: December Special Offer -->
+                <div onclick="highlightPriceCard(this)" class="price-card group md:col-span-2 lg:col-span-1 bg-white rounded-3xl p-6 sm:p-8 shadow-lg border-2 border-emerald-200 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:border-emerald-600 hover:ring-4 hover:ring-emerald-500/15 cursor-pointer relative">
+                    <div class="absolute -top-3 right-6 bg-emerald-900 group-hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1 rounded-full shadow transition-colors">Valid Till December</div>
                     <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 group-hover:bg-emerald-600 group-hover:text-white text-emerald-700 flex items-center justify-center text-xl mb-6 transition-colors duration-300">
+                            <i class="fa-solid fa-crown"></i>
+                        </div>
                         <h3 class="text-xl font-bold text-emerald-950 mb-1">Holistic Healing Special</h3>
-                        <p class="text-xl font-extrabold text-emerald-600 mb-3">₹8,000 (6M) / ₹12,000 (1Y)</p>
-                        <p class="text-emerald-800/80 text-sm mb-6">Yoga, meditation, chakra healing &amp; personal counseling.</p>
+                        <p class="text-xl font-extrabold text-emerald-600 mb-2">₹8,000 (6M) / ₹12,000 (1Y)</p>
+                        <p class="text-emerald-800/80 text-sm mb-6">Limited to 7 serious students! One-time payment offer valid till December (Regular ₹3,000/mo).</p>
+                        <ul class="space-y-3 text-xs text-emerald-900 font-medium mb-8">
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Yoga, Meditation &amp; Chakra Healing</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Fitness Training &amp; Personal Counseling</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-emerald-600"></i><span>Direct WhatsApp Support: +91 97828 98174</span></li>
+                        </ul>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
-                        <a href="#apply" onclick="event.stopPropagation(); selectPlanAndScroll('6-Month Special Offer (₹8,000)', 8000)" class="bg-sage-50 hover:bg-emerald-600 hover:text-white text-emerald-900 font-bold py-3 rounded-xl text-center text-xs transition border border-emerald-300">6M — ₹8,000</a>
-                        <a href="#apply" onclick="event.stopPropagation(); selectPlanAndScroll('1-Year Special Offer (₹12,000)', 12000)" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl text-center text-xs transition shadow">1Y — ₹12,000</a>
+                        <a href="#apply" onclick="event.stopPropagation(); highlightPriceCard(this.closest('.price-card')); selectPlanAndScroll('6-Month Special Offer (₹8,000)', 8000)" class="bg-sage-50 hover:bg-emerald-600 hover:text-white text-emerald-900 font-bold py-3 rounded-xl text-center text-xs transition border border-emerald-300">
+                            6M — ₹8,000
+                        </a>
+                        <a href="#apply" onclick="event.stopPropagation(); highlightPriceCard(this.closest('.price-card')); selectPlanAndScroll('1-Year Special Offer (₹12,000)', 12000)" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl text-center text-xs transition shadow">
+                            1Y — ₹12,000
+                        </a>
                     </div>
                 </div>
             </div>
