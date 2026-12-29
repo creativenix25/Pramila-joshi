@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pramila Joshi | Instant Trial &amp; Holistic Women's Wellness Enrollment</title>
+  <meta name="description" content="Start your ₹499 1-week trial or holistic wellness journey with Pramila Joshi. Live Zoom yoga & fitness (5 AM–9 PM), WhatsApp coaching, and personalized nutrition for women aged 30–50." />
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KK962BJ3"></script>
+  <script>
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Lora"', 'serif'],
+          },
+          colors: {
+            forest: {
+              950: '#0C241A',
+              900: '#163D2D',
+              800: '#21543E',
+              700: '#2D6E52',
+              600: '#3D8B68',
+              200: '#BCE5CF',
+              100: '#DFF4E8',
+              50: '#F5FBF7',
+            },
+            cream: {
+              50: '#FDFBF7',
+              100: '#F8F3E8',
+              200: '#EFE5D1',
+            },
+            marigold: {
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+              700: '#B45309',
+            }
+          },
+          boxShadow: {
+            gentle: '0 12px 35px -8px rgba(22, 61, 45, 0.08)',
+            elevated: '0 24px 48px -12px rgba(22, 61, 45, 0.16)',
+          },
+          keyframes: {
+            doodleFloat: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-4px) rotate(2deg)' },
+            },
+            doodlePulse: {
+              '0%, 100%': { transform: 'scale(1)' },
+              '50%': { transform: 'scale(1.07)' },
+            },
+            doodleWave: {
+              '0%, 100%': { transform: 'translateX(0px)' },
+              '50%': { transform: 'translateX(3px)' },
+            }
+          },
+          animation: {
+            'doodle-float': 'doodleFloat 3.5s ease-in-out infinite',
+            'doodle-pulse': 'doodlePulse 2.8s ease-in-out infinite',
+            'doodle-wave': 'doodleWave 2.4s ease-in-out infinite',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .notepad-paper {
+      background-color: #FFFDF7;
+      background-image:
+        linear-gradient(90deg, transparent 42px, rgba(225, 112, 85, 0.35) 42px, rgba(225, 112, 85, 0.35) 44px, transparent 44px),
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(22, 61, 45, 0.11) 32px);
+      line-height: 32px;
+    }
+    @media (max-width: 640px) {
+      .notepad-paper {
+        background-image:
+          linear-gradient(90deg, transparent 22px, rgba(225, 112, 85, 0.32) 22px, rgba(225, 112, 85, 0.32) 23.5px, transparent 23.5px),
+          repeating-linear-gradient(to bottom, transparent 0px, transparent 29px, rgba(22, 61, 45, 0.11) 30px);
+        line-height: 30px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-cream-50 text-slate-800 font-sans antialiased selection:bg-forest-200 selection:text-forest-950 overflow-x-hidden">
+
+  <!-- TOP PROMO STRIP + NAVIGATION HEADER -->
+  <div class="sticky top-0 z-50 shadow-xs">
+    <div class="bg-forest-950 text-cream-50 py-2 px-3 sm:px-4 text-xs sm:text-sm border-b border-forest-800">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5 text-center sm:text-left">
+        <p class="font-medium text-forest-100 leading-snug">
+          <span class="inline-block bg-marigold-500 text-forest-950 font-extrabold text-[10px] sm:text-xs uppercase tracking-wider px-2.5 py-0.5 rounded-full mr-1.5 sm:mr-2">
+            5 AM – 9 PM Live Zoom
+          </span>
+          <span>Use code <strong class="bg-marigold-400 text-forest-950 px-2 py-0.5 rounded-md font-mono font-extrabold tracking-wider">NEWYEAR27</strong> to unlock your <strong>3-Day FREE Trial</strong>!</span>
+        </p>
+        <a href="#programs" class="inline-flex items-center gap-1 text-marigold-400 hover:text-marigold-300 font-bold underline underline-offset-4 whitespace-nowrap text-xs sm:text-sm">
+          <span>Compare Plans ↓</span>
+        </a>
+      </div>
+    </div>
+
+    <header class="bg-white/95 backdrop-blur-md border-b border-cream-200">
+      <div class="max-w-7xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+        <a href="#" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-forest-900 text-cream-50 font-serif font-bold text-base sm:text-lg flex items-center justify-center shadow-xs shrink-0">
+            PJ
+          </div>
+          <div class="min-w-0">
+            <span class="block font-serif font-bold text-base sm:text-xl text-forest-950 leading-none truncate">Pramila Joshi</span>
+            <span class="block text-[10px] sm:text-[11px] text-forest-700 font-medium mt-1 truncate">Fitness Life &amp; Relationship Coach</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700">
+          <a href="#mirror" class="hover:text-forest-800 transition-colors">Is This You?</a>
+          <a href="#pramila-journey" class="hover:text-forest-800 transition-colors">Pramila's Journey</a>
+          <a href="#letter" class="hover:text-forest-800 transition-colors">Coach's Note</a>
+          <a href="#journey-steps" class="hover:text-forest-800 transition-colors">Daily Benefits</a>
+          <a href="#testimonials-section" class="hover:text-forest-800 transition-colors">Stories</a>
+          <a href="#services" class="hover:text-forest-800 transition-colors">All Programs</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="#services" class="hidden sm:inline-flex lg:hidden px-3 py-2 rounded-full bg-forest-50 hover:bg-forest-100 text-forest-900 font-bold text-xs border border-forest-200 transition-all">
+            Plans
+          </a>
+          <a href="#apply" class="px-3.5 sm:px-4 py-2 rounded-full bg-marigold-500 hover:bg-marigold-600 text-forest-950 font-extrabold text-xs sm:text-sm shadow-xs transition-all">
+            Enroll Now ↑
+          </a>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- SECTION 1: HERO + ABOVE-THE-FOLD BOOKING FORM -->
+  <section id="top-booking-form" class="pt-8 pb-16 sm:pt-12 sm:pb-20 bg-gradient-to-b from-cream-100/80 via-cream-50 to-white border-b border-cream-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+        <!-- LEFT COLUMN -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="inline-flex items-center gap-2 bg-white border border-cream-200 px-3.5 py-1.5 rounded-full shadow-2xs">
+            <span class="w-2 h-2 rounded-full bg-forest-600 animate-pulse"></span>
+            <span class="text-xs font-bold text-forest-900">Exclusively for Women Aged 30–50</span>
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-forest-950 leading-[1.18]">
+            Your Body Isn't Broken… <span class="italic text-forest-700 font-normal">You've Just Been Putting Yourself Last for Too Long.</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            No boring gyms, no starving diets, and no complicated rules. Join live Zoom workouts anytime between <strong>5:00 AM and 9:00 PM</strong> with daily <strong>WhatsApp coaching</strong> and simple home food.
+          </p>
+
+          <div class="bg-white rounded-3xl p-3.5 sm:p-4 shadow-gentle border border-cream-200">
+            <div class="relative rounded-2xl overflow-hidden bg-gradient-to-b from-forest-50 via-white to-forest-100/60 border border-cream-200/80">
+              <img
+                src="./Serene White Yoga Namaste Pose.png"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x720/163D2D/DFF4E8?text=Pramila+Joshi';"
+                alt="Pramila Joshi — Fitness Life Coach & Relationship Coach"
+                class="w-full max-h-[430px] object-contain mx-auto block pt-2"
+              />
+              <div class="p-3 sm:p-3.5 bg-white/95 backdrop-blur-md border-t border-cream-200">
+                <p class="font-serif font-bold text-forest-950 text-sm sm:text-base">Pramila Joshi</p>
+                <p class="text-[11px] text-forest-700 font-semibold">Fitness Life Coach • Relationship &amp; Emotional Wellness Mentor</p>
+              </div>
+            </div>
+            <p class="font-serif italic text-xs text-slate-600 text-center mt-3 px-1">
+              "Give me just 45 minutes a day—and let's bring your energy, strength, and peace back."
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 text-xs font-semibold text-forest-900">
+            <div class="bg-white border border-cream-200 rounded-xl p-3 flex items-center gap-2.5">
+              <svg class="w-6 h-6 shrink-0 animate-doodle-pulse" viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="12" stroke="#163D2D" stroke-width="2.2"/>
+                <path d="M16 9V16L20 19" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <span>5 AM – 9 PM Zoom Slots</span>
+            </div>
+            <div class="bg-white border border-cream-200 rounded-xl p-3 flex items-center gap-2.5">
+              <svg class="w-6 h-6 shrink-0 animate-doodle-pulse" viewBox="0 0 32 32" fill="none">
+                <path d="M16 26C16 26 6 19.5 6 12C6 8.5 8.8 6 12 6C14 6 15.4 7 16 8.5C16.6 7 18 6 20 6C23.2 6 26 8.5 26 12C26 19.5 16 26 16 26Z" stroke="#163D2D" stroke-width="2.2" stroke-linejoin="round"/>
+              </svg>
+              <span>Weight &amp; PCOD Support</span>
+            </div>
+            <div class="bg-white border border-cream-200 rounded-xl p-3 flex items-center gap-2.5 col-span-2">
+              <svg class="w-6 h-6 shrink-0 animate-doodle-wave" viewBox="0 0 32 32" fill="none">
+                <path d="M6 17H26C26 22.5 21.5 26 16 26C10.5 26 6 22.5 6 17Z" stroke="#163D2D" stroke-width="2.2"/>
+                <path d="M12 12C12 10 14 9 14 7M19 12C19 10 21 9 21 7" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span>Ghar-Ka-Khana Diet</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: BOOKING FORM -->
+        <div id="apply" class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-8 border-2 border-forest-800/15 shadow-elevated">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-cream-200">
+            <div>
+              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider bg-marigold-100 text-marigold-700 px-3 py-0.5 rounded-full">
+                Quick Enrollment • Takes 60 Seconds
+              </span>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-forest-950 mt-1">
+                Reserve Your Trial or Coaching Spot Now
+              </h2>
+            </div>
+            <div class="text-left sm:text-right">
+              <span class="text-[11px] text-slate-500 block">Selected Fee:</span>
+              <span id="header-payable-badge" class="text-lg font-extrabold text-forest-800">₹499</span>
+            </div>
+          </div>
+
+          <form id="wellness-intake-form" class="space-y-4 sm:space-y-5" novalidate>
+            <div class="bg-forest-50 rounded-2xl p-3.5 sm:p-4 border border-forest-200">
+              <label for="selected-plan" class="block text-xs font-extrabold uppercase tracking-wider text-forest-900 mb-1.5">
+                Choose Your Program / Trial <span class="text-red-500">*</span>
+              </label>
+              <select
+                id="selected-plan"
+                name="selectedPlan"
+                onchange="updateSelectedAmount()"
+                required
+                class="w-full rounded-xl border border-forest-300 bg-white px-3.5 py-2.5 text-base sm:text-sm font-bold text-forest-950 focus:outline-none focus:ring-2 focus:ring-forest-700">
+                <option id="free-trial-option" value="3-Day Free Trial (Live Zoom Yoga & Wellness Classes)" data-amount="0" disabled>🔒 3-Day FREE Trial — Enter Promocode NEWYEAR27 to Unlock</option>
+                <option value="₹499 — 1-Week Trial (30-min 1-on-1 Coaching + 5 Live Fitness Classes)" data-amount="499" selected>₹499 — 1-Week Trial (30-min 1-on-1 Coaching + 5 Live Fitness Classes)</option>
+                <option value="₹3,000 — 1-Month Premium Wellness Plan" data-amount="3000">₹3,000 — 1-Month Premium Wellness Plan</option>
+                <option value="₹5,999 — 3-Month Wellness Plan (60 Classes + 3 One-on-One Sessions)" data-amount="5999">₹5,999 — 3-Month Wellness Plan (60 Classes + 3 One-on-One Sessions)</option>
+                <option value="₹15,000 — 3-Month Personalized Transformation Plan (One-Time Offer)" data-amount="15000">₹15,000 — 3-Month Personalized Transformation Plan (One-Time Offer)</option>
+                <option value="₹999 — 1-on-1 History & Personalized Roadmap Session (6-Month Signature Mentorship)" data-amount="999">₹999 — 1-on-1 History &amp; Personalized Roadmap Session (6-Month Signature Mentorship)</option>
+                <option value="Free Wellness Assessment Call First" data-amount="0">Not sure yet — Book Free Wellness Assessment First</option>
+              </select>
+
+              <div class="mt-3 pt-2.5 border-t border-forest-200/80 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label for="form-promo-input" class="block text-[11px] font-extrabold uppercase tracking-wider text-forest-900">
+                    Have a Coupon / Promo Code?
+                  </label>
+                  <button
+                    type="button"
+                    onclick="document.getElementById('form-promo-input').value='NEWYEAR27'; applyFormPromoCode();"
+                    class="inline-flex items-center gap-1 bg-marigold-400 hover:bg-marigold-500 text-forest-950 font-mono font-extrabold text-[11px] px-2.5 py-0.5 rounded-full shadow-xs border border-marigold-600/30 transition cursor-pointer animate-pulse">
+                    <span>🎉 Use NEWYEAR27</span>
+                    <span class="font-sans font-bold text-[10px] underline">Unlock Free Trial</span>
+                  </button>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input
+                    type="text"
+                    id="form-promo-input"
+                    placeholder="Enter NEWYEAR27 to unlock 3-Day Free Trial"
+                    oninput="this.value = this.value.toUpperCase().replace(/[^A-Z0-9_-]/g, '')"
+                    class="flex-1 min-w-0 rounded-xl border border-forest-300 bg-white px-3 py-2 text-xs font-mono font-bold uppercase focus:outline-none focus:ring-2 focus:ring-forest-700"
+                  />
+                  <button type="button" id="form-apply-promo-btn" onclick="applyFormPromoCode()" class="px-3.5 py-2 rounded-xl bg-forest-800 hover:bg-forest-900 text-white font-bold text-xs transition cursor-pointer shrink-0">
+                    Apply
+                  </button>
+                  <button type="button" id="form-remove-promo-btn" onclick="removeFormPromoCode()" class="hidden px-2.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs border border-red-200 transition cursor-pointer shrink-0">
+                    Remove
+                  </button>
+                </div>
+                <p id="form-promo-feedback" class="hidden text-[11px] font-semibold"></p>
+              </div>
+
+              <div class="mt-2.5 flex items-center justify-between text-xs text-forest-800 px-1">
+                <span>Payable Amount:</span>
+                <div class="flex items-baseline gap-1.5">
+                  <span id="display-original-amount" class="hidden text-xs line-through text-slate-400 font-semibold"></span>
+                  <span id="display-payable-amount" class="text-sm sm:text-base font-extrabold text-forest-800">₹499</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="full-name" class="block text-xs font-extrabold uppercase tracking-wider text-forest-900 mb-1">
+                  Full Name <span class="text-red-500">*</span>
+                </label>
+                <input type="text" id="full-name" name="fullName" required placeholder="e.g. Priya Sharma" class="w-full rounded-xl border border-slate-200 bg-cream-50/40 px-3.5 py-2.5 text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700" />
+                <p id="err-name" class="hidden text-xs font-semibold text-red-600 mt-1"></p>
+              </div>
+
+              <div>
+                <label for="email" class="block text-xs font-extrabold uppercase tracking-wider text-forest-900 mb-1">
+                  Email Address <span class="text-red-500">*</span>
+                </label>
+                <input type="email" id="email" name="email" required placeholder="e.g. priya.sharma@gmail.com" class="w-full rounded-xl border border-slate-200 bg-cream-50/40 px-3.5 py-2.5 text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700" />
+                <p id="err-email" class="hidden text-xs font-semibold text-red-600 mt-1"></p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+              <div class="md:col-span-8">
+                <label for="phone" class="block text-xs font-extrabold uppercase tracking-wider text-forest-900 mb-1">
+                  WhatsApp / Phone Number <span class="text-red-500">*</span>
+                </label>
+                <div class="flex flex-col sm:flex-row rounded-xl border border-slate-200 focus-within:ring-2 focus-within:ring-forest-700 bg-cream-50/40 overflow-hidden">
+                  <select id="country-code" onchange="updatePhoneConstraints()" aria-label="Country Code" class="px-2.5 py-2.5 bg-cream-100 border-b sm:border-b-0 sm:border-r border-slate-200 text-sm font-semibold text-forest-900 focus:outline-none">
+                    <option value="+91" data-min="10" data-max="10" selected>🇮🇳 +91</option>
+                    <option value="+1" data-min="10" data-max="10">🇺🇸 +1</option>
+                    <option value="+44" data-min="10" data-max="11">🇬🇧 +44</option>
+                    <option value="+971" data-min="9" data-max="9">🇦🇪 +971</option>
+                    <option value="+61" data-min="9" data-max="9">🇦🇺 +61</option>
+                    <option value="+65" data-min="8" data-max="8">🇸🇬 +65</option>
+                    <option value="OTHER" data-min="7" data-max="15">🌍 Other</option>
+                  </select>
+                  <input type="tel" id="phone" name="phone" inputmode="numeric" maxlength="10" required placeholder="10-digit mobile number" class="w-full px-3 py-2.5 text-base sm:text-sm bg-transparent focus:outline-none" />
+                </div>
+                <p id="phone-hint" class="text-[11px] text-forest-700 mt-1">Enter exact 10-digit Indian mobile number.</p>
+                <p id="err-phone" class="hidden text-xs font-semibold text-red-600 mt-1"></p>
+              </div>
+
+              <div class="md:col-span-4">
+                <label for="age" class="block text-xs font-extrabold uppercase tracking-wider text-forest-900 mb-1">
+                  Age <span class="text-red-500">*</span>
+                </label>
+                <input type="number" id="age" name="age" min="15" max="90" required placeholder="e.g. 38" class="w-full rounded-xl border border-slate-200 bg-cream-50/40 px-3.5 py-2.5 text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700" />
+                <p id="err-age" class="hidden text-xs font-semibold text-red-600 mt-1"></p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="occupation" class="block text-xs font-extrabold uppercase tracking-wider text-forest-900 mb-1">
+                  Occupation <span class="text-red-500">*</span>
+                </label>
+                <select id="occupation" name="occupation" required class="w-full rounded-xl border border-slate-200 bg-cream-50/40 px-3.5 py-2.5 text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700">
+                  <option value="" disabled selected>Select occupation</option>
+                  <option value="Working">Working</option>
+                  <option value="Housewife">Housewife</option>
+                  <option value="Business Owner">Business Owner</option>
+                  <option value="Others">Others</option>
+                </select>
+                <p id="err-occupation" class="hidden text-xs font-semibold text-red-600 mt-1"></p>
+              </div>
+
+              <div>
+                <label for="gender" class="block text-xs font-extrabold uppercase tracking-wider text-forest-900 mb-1">
+                  Gender <span class="text-red-500">*</span>
+                </label>
+                <select id="gender" name="gender" required class="w-full rounded-xl border border-slate-200 bg-cream-50/40 px-3.5 py-2.5 text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700">
+                  <option value="" disabled selected>Select gender</option>
+                  <option value="Female">Female</option>
+                  <option value="Male">Male</option>
+                  <option value="Non-Binary / Other">Non-Binary / Other</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+                <p id="err-gender" class="hidden text-xs font-semibold text-red-600 mt-1"></p>
+              </div>
+
+              <div>
+                <label for="city" class="block text-xs font-extrabold uppercase tracking-wider text-forest-900 mb-1">
+                  City (India) <span class="text-red-500">*</span>
+                </label>
+                <input type="text" id="city" name="city" list="indian-city-options" required placeholder="Type e.g. Mum, Del, Pun..." autocomplete="off" class="w-full rounded-xl border border-slate-200 bg-cream-50/40 px-3.5 py-2.5 text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700" />
+                <datalist id="indian-city-options">
+                  <option value="Mumbai">
+                  <option value="Delhi">
+                  <option value="New Delhi">
+                  <option value="Bengaluru">
+                  <option value="Hyderabad">
+                  <option value="Ahmedabad">
+                  <option value="Chennai">
+                  <option value="Kolkata">
+                  <option value="Surat">
+                  <option value="Pune">
+                  <option value="Jaipur">
+                  <option value="Lucknow">
+                  <option value="Gurugram">
+                  <option value="Noida">
+                  <option value="Chandigarh">
+                  <option value="Indore">
+                  <option value="Nagpur">
+                  <option value="Kochi">
+                </datalist>
+                <p id="err-city" class="hidden text-xs font-semibold text-red-600 mt-1"></p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="marital-status" class="block text-xs font-extrabold uppercase tracking-wider text-forest-900 mb-1">
+                  Marital Status <span class="text-red-500">*</span>
+                </label>
+                <select id="marital-status" name="maritalStatus" required class="w-full rounded-xl border border-slate-200 bg-cream-50/40 px-3.5 py-3 text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700">
+                  <option value="" disabled selected>Select status</option>
+                  <option value="Single">Single</option>
+                  <option value="Married">Married</option>
+                  <option value="Divorced">Divorced</option>
+                  <option value="Widowed">Widowed</option>
+                  <option value="In a Relationship">In a Relationship</option>
+                </select>
+                <p id="err-marital" class="hidden text-xs font-semibold text-red-600 mt-1"></p>
+              </div>
+
+              <div>
+                <label for="num-kids" class="block text-xs font-extrabold uppercase tracking-wider text-forest-900 mb-1">
+                  No. Of Kids <span class="text-red-500">*</span>
+                </label>
+                <select id="num-kids" name="numKids" onchange="toggleKidsAgeField()" required class="w-full rounded-xl border border-slate-200 bg-cream-50/40 px-3.5 py-3 text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700">
+                  <option value="" disabled selected>Select kids</option>
+                  <option value="0">0</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4+">4 or more</option>
+                </select>
+                <p id="err-num-kids" class="hidden text-xs font-semibold text-red-600 mt-1"></p>
+              </div>
+
+              <div>
+                <label for="youngest-kid-age" class="block text-xs font-extrabold uppercase tracking-wider text-forest-900 mb-1">
+                  Youngest Kid Age <span id="kid-age-required-star" class="text-red-500 hidden">*</span>
+                </label>
+                <input type="number" id="youngest-kid-age" name="youngestKidAge" min="0" max="60" placeholder="e.g. 5" class="w-full rounded-xl border border-slate-200 bg-cream-50/40 px-3.5 py-3 text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700 disabled:bg-slate-100 disabled:text-slate-400" />
+                <p id="err-youngest-kid-age" class="hidden text-xs font-semibold text-red-600 mt-1"></p>
+              </div>
+            </div>
+
+            <div class="bg-cream-50 rounded-2xl p-3.5 sm:p-4 border border-cream-200">
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-forest-900 mb-2">
+                What is the biggest struggle right now? <span class="text-red-500">*</span>
+                <span class="text-forest-700 font-normal normal-case block sm:inline sm:ml-1">(Choose 1 or more)</span>
+              </label>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-0.5">
+                <label class="flex items-center space-x-2.5 bg-white px-3 py-2.5 rounded-xl border border-cream-200 cursor-pointer hover:border-forest-600 transition">
+                  <input type="checkbox" name="struggle" value="Belly fat" class="w-4 h-4 accent-emerald-800 rounded shrink-0">
+                  <span class="text-xs sm:text-sm font-medium text-forest-950">Belly fat</span>
+                </label>
+                <label class="flex items-center space-x-2.5 bg-white px-3 py-2.5 rounded-xl border border-cream-200 cursor-pointer hover:border-forest-600 transition">
+                  <input type="checkbox" name="struggle" value="Back pain" class="w-4 h-4 accent-emerald-800 rounded shrink-0">
+                  <span class="text-xs sm:text-sm font-medium text-forest-950">Back pain</span>
+                </label>
+                <label class="flex items-center space-x-2.5 bg-white px-3 py-2.5 rounded-xl border border-cream-200 cursor-pointer hover:border-forest-600 transition">
+                  <input type="checkbox" name="struggle" value="Low energy" class="w-4 h-4 accent-emerald-800 rounded shrink-0">
+                  <span class="text-xs sm:text-sm font-medium text-forest-950">Low energy</span>
+                </label>
+                <label class="flex items-center space-x-2.5 bg-white px-3 py-2.5 rounded-xl border border-cream-200 cursor-pointer hover:border-forest-600 transition">
+                  <input type="checkbox" name="struggle" value="Stress and anxiety" class="w-4 h-4 accent-emerald-800 rounded shrink-0">
+                  <span class="text-xs sm:text-sm font-medium text-forest-950">Stress &amp; anxiety</span>
+                </label>
+                <label class="flex items-center space-x-2.5 bg-white px-3 py-2.5 rounded-xl border border-cream-200 cursor-pointer hover:border-forest-600 transition col-span-2 sm:col-span-1">
+                  <input type="checkbox" id="struggle-other-cb" name="struggle" value="Other" onchange="toggleOtherStruggleInput()" class="w-4 h-4 accent-emerald-800 rounded shrink-0">
+                  <span class="text-xs sm:text-sm font-medium text-forest-950">Other</span>
+                </label>
+              </div>
+              <div id="other-struggle-wrap" class="hidden mt-2.5">
+                <input type="text" id="other-struggle-text" placeholder="Specify your other struggle (e.g. PCOD/PCOS, thyroid, sleep)..." class="w-full rounded-xl border border-forest-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700" />
+                <p id="err-other-struggle" class="hidden text-xs font-semibold text-red-600 mt-1"></p>
+              </div>
+              <p id="err-struggles" class="hidden text-xs font-semibold text-red-600 mt-1.5"></p>
+            </div>
+
+            <div id="form-general-error" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-semibold p-2.5 rounded-xl">
+              Please fix the highlighted fields above before proceeding.
+            </div>
+
+            <div>
+              <button type="submit" id="submit-intake-btn" class="w-full py-3.5 sm:py-4 px-6 rounded-2xl bg-forest-900 hover:bg-forest-950 text-white font-extrabold text-sm sm:text-base shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2">
+                <span id="submit-btn-text">Proceed to Pay ₹499 via UPI</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </button>
+              <p class="text-center text-[11px] text-slate-500 mt-2.5">
+                🔒 Enter <strong class="font-mono text-forest-900">NEWYEAR27</strong> above to unlock the ₹0 3-Day Free Trial. 100% Confidential.
+              </p>
+            </div>
+          </form>
+
+          <div id="intake-confirmation" class="hidden bg-emerald-50 rounded-2xl p-6 sm:p-8 border border-emerald-200 text-center space-y-4">
+            <div class="w-14 h-14 rounded-full bg-emerald-600 text-white flex items-center justify-center mx-auto shadow-md">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-forest-950">
+              Booking &amp; Details Saved!
+            </h3>
+            <p id="confirm-summary-text" class="text-sm sm:text-base text-emerald-900 max-w-xl mx-auto leading-relaxed">
+              Thank you, <strong id="confirm-name">Friend</strong>! Your <strong id="confirm-plan">3-Day FREE Trial</strong> request has been saved.
+            </p>
+            <span id="confirm-unique-id" class="hidden">—</span>
+            <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 pt-2">
+              <a id="confirm-whatsapp-btn" href="https://wa.me/919782898174" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-sm shadow-md transition-colors">
+                <span>Send Details on WhatsApp</span>
+              </a>
+              <a id="join-whatsapp-group-btn" href="https://chat.whatsapp.com/D4MoQ3L1MoQGQUvy8L3jr9" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-forest-900 hover:bg-forest-950 text-white font-extrabold text-sm shadow-md transition-colors">
+                <span>Join VIP WhatsApp Community</span>
+              </a>
+            </div>
+            <div class="pt-1">
+              <button type="button" onclick="resetIntakeForm()" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-100 text-forest-950 font-bold text-sm transition-colors cursor-pointer">
+                Book Another Session
+              </button>
+            </div>
+            <p class="text-xs text-emerald-800 pt-1">
+              Prefer email? Reach us at <a href="mailto:business.pramila.joshi@gmail.com?subject=Wellness%20Booking%20Inquiry" class="underline font-semibold hover:text-forest-950">business.pramila.joshi@gmail.com</a>
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: EMPATHY MIRROR -->
+  <section id="mirror" class="py-16 sm:py-24 bg-white border-b border-cream-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center space-y-4 mb-12">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-marigold-700 bg-cream-100 px-3.5 py-1.5 rounded-full">
+          Be Honest With Yourself for 30 Seconds
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-950 leading-snug">
+          Have You Tried Everything… Yet Still Feel Stuck in the Same Loop?
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto">
+          If you nod "yes" to even two of these, please know—it is <strong>not</strong> your fault.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Point 1 + Animated Doodle -->
+        <div class="bg-cream-50 border border-cream-200 rounded-3xl p-5 sm:p-6 flex items-start gap-4 shadow-2xs hover:border-forest-600/40 transition-colors">
+          <div class="w-16 h-16 rounded-2xl bg-white border border-cream-200 flex items-center justify-center shrink-0">
+            <svg class="w-12 h-12 animate-doodle-float" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="22" stroke="#163D2D" stroke-width="3" stroke-linecap="round"/>
+              <path d="M32 18V32L41 37" stroke="#163D2D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 12C17 9 20 8 23 8M41 8C44 8 47 9 50 12" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="32" cy="32" r="2.5" fill="#D97706"/>
+            </svg>
+          </div>
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-forest-700">01 • Overwhelmed Routine</span>
+            <h3 class="font-serif font-bold text-lg text-forest-950 mt-0.5">
+              "I start strong on Monday, and by Thursday life takes over."
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+              Between kids' tiffins, office deadlines, and household chores, rigid gym routines fall apart—and you end up blaming yourself.
+            </p>
+          </div>
+        </div>
+
+        <!-- Point 2 + Animated Doodle -->
+        <div class="bg-cream-50 border border-cream-200 rounded-3xl p-5 sm:p-6 flex items-start gap-4 shadow-2xs hover:border-forest-600/40 transition-colors">
+          <div class="w-16 h-16 rounded-2xl bg-white border border-cream-200 flex items-center justify-center shrink-0">
+            <svg class="w-12 h-12 animate-doodle-pulse" viewBox="0 0 64 64" fill="none">
+              <path d="M10 42C16 24 24 46 32 28C40 12 46 38 54 22" stroke="#163D2D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="54" cy="22" r="4" fill="#F59E0B"/>
+              <path d="M12 50H52" stroke="#163D2D" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 4"/>
+            </svg>
+          </div>
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-marigold-700">02 • Yo-Yo Crash Diets</span>
+            <h3 class="font-serif font-bold text-lg text-forest-950 mt-0.5">
+              "I lose 3 kilos with starving… and gain 4 kilos right back."
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+              Crash diets ignore women's hormones, PCOD/PCOS, thyroid, and cortisol stress after 30—making belly fat cling tighter.
+            </p>
+          </div>
+        </div>
+
+        <!-- Point 3 + Animated Doodle -->
+        <div class="bg-cream-50 border border-cream-200 rounded-3xl p-5 sm:p-6 flex items-start gap-4 shadow-2xs hover:border-forest-600/40 transition-colors">
+          <div class="w-16 h-16 rounded-2xl bg-white border border-cream-200 flex items-center justify-center shrink-0">
+            <svg class="w-12 h-12 animate-doodle-wave" viewBox="0 0 64 64" fill="none">
+              <circle cx="30" cy="36" r="14" stroke="#163D2D" stroke-width="3"/>
+              <path d="M25 34C26 35.5 28 35.5 29 34M33 34C34 35.5 36 35.5 37 34" stroke="#163D2D" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M26 42C28.5 40 32.5 40 35 42" stroke="#163D2D" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M42 14H50L42 22H50" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-forest-700">03 • Silent Exhaustion</span>
+            <h3 class="font-serif font-bold text-lg text-forest-950 mt-0.5">
+              "My body is tired, my back aches, and my mind never switches off."
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+              You smile for everyone all day, yet inside you feel emotionally drained, stiff, or unseen in your own home.
+            </p>
+          </div>
+        </div>
+
+        <!-- Point 4 + Animated Doodle -->
+        <div class="bg-cream-50 border border-cream-200 rounded-3xl p-5 sm:p-6 flex items-start gap-4 shadow-2xs hover:border-forest-600/40 transition-colors">
+          <div class="w-16 h-16 rounded-2xl bg-white border border-cream-200 flex items-center justify-center shrink-0">
+            <svg class="w-12 h-12 animate-doodle-float" viewBox="0 0 64 64" fill="none">
+              <path d="M32 48C32 48 14 36.5 14 23.5C14 17.5 18.8 13 24.5 13C28 13 30.8 14.8 32 17.5C33.2 14.8 36 13 39.5 13C45.2 13 50 17.5 50 23.5C50 36.5 32 48 32 48Z" stroke="#163D2D" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M24 27L29 32L40 21" stroke="#D97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-marigold-700">04 • True Understanding</span>
+            <h3 class="font-serif font-bold text-lg text-forest-950 mt-0.5">
+              "I just want someone who truly understands me—not another lecture."
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+              You want clarity on what to eat, gentle strength that heals stiffness, and a coach who checks in on you like family.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 bg-forest-900 text-white rounded-3xl p-6 sm:p-8 text-center space-y-3 shadow-gentle">
+        <p class="font-serif italic text-xl sm:text-2xl text-cream-50">
+          "Here is the truth nobody tells women over 30: You cannot heal a stressed body with more punishment."
+        </p>
+        <p class="text-sm sm:text-base text-forest-100 max-w-2xl mx-auto">
+          When we combine <strong>joyful daily movement</strong>, <strong>simple home food</strong>, and <strong>emotional calm</strong>, your energy rises first—and stubborn fat naturally lets go.
+        </p>
+      </div>
+    </div>
+  </section>
+  
+
+  <!-- SECTION 3: PRAMILA'S JOURNEY + 3-COLUMN GALLERY -->
+  <section id="pramila-journey" class="py-16 sm:py-24 bg-cream-50 border-b border-cream-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-forest-800 bg-forest-100 px-3.5 py-1.5 rounded-full">
+            INSTAGRAM REELS &amp; COACHING HIGHLIGHTS
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-950 mt-3">Pramila's Journey</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl">
+            Swipe through Pramila Joshi's real coaching moments, live Zoom workouts, and client milestones.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" onclick="scrollJourneyVideos(-1)" aria-label="Previous Video" class="w-10 h-10 rounded-full bg-white hover:bg-forest-900 hover:text-white text-forest-950 border border-cream-200 flex items-center justify-center font-bold transition cursor-pointer">←</button>
+          <button type="button" onclick="scrollJourneyVideos(1)" aria-label="Next Video" class="w-10 h-10 rounded-full bg-forest-900 hover:bg-forest-950 text-white flex items-center justify-center font-bold transition cursor-pointer">→</button>
+        </div>
+      </div>
+
+      <div id="journey-videos-carousel" class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-4 mb-4">
+        <div class="snap-start shrink-0 w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-white rounded-3xl overflow-hidden border border-cream-200 shadow-gentle flex flex-col justify-between">
+          <div class="aspect-video bg-forest-950 relative overflow-hidden">
+            <iframe src="https://www.instagram.com/reel/DU_NHkqAS7T/embed" title="Pramila's Journey — Reel 1" class="w-full h-full border-0" loading="lazy" allowtransparency="true"></iframe>
+            <span class="absolute top-3 left-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shadow">Reel 01</span>
+          </div>
+          <div class="p-5 flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-serif font-bold text-base text-forest-950">Holistic Wellness &amp; Mindset</h3>
+              <p class="text-xs text-slate-600 mt-0.5">Daily coaching moment with Pramila</p>
+            </div>
+            <a href="https://www.instagram.com/reel/DU_NHkqAS7T/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-800 font-extrabold text-xs shrink-0 transition">Open ↗</a>
+          </div>
+        </div>
+
+        <div class="snap-start shrink-0 w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-white rounded-3xl overflow-hidden border border-cream-200 shadow-gentle flex flex-col justify-between">
+          <div class="aspect-video bg-forest-950 relative overflow-hidden">
+            <iframe src="https://www.instagram.com/reel/DW51cFCkZ55/embed" title="Pramila's Journey — Reel 2" class="w-full h-full border-0" loading="lazy" allowtransparency="true"></iframe>
+            <span class="absolute top-3 left-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shadow">Reel 02</span>
+          </div>
+          <div class="p-5 flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-serif font-bold text-base text-forest-950">Daily Yoga &amp; Core Flow</h3>
+              <p class="text-xs text-slate-600 mt-0.5">Live Zoom practice highlight</p>
+            </div>
+            <a href="https://www.instagram.com/reel/DW51cFCkZ55/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-800 font-extrabold text-xs shrink-0 transition">Open ↗</a>
+          </div>
+        </div>
+
+        <div class="snap-start shrink-0 w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-white rounded-3xl overflow-hidden border border-cream-200 shadow-gentle flex flex-col justify-between">
+          <div class="aspect-video bg-forest-950 relative overflow-hidden">
+            <iframe src="https://www.instagram.com/reel/DTsFi_PkWfo/embed" title="Pramila's Journey — Reel 3" class="w-full h-full border-0" loading="lazy" allowtransparency="true"></iframe>
+            <span class="absolute top-3 left-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shadow">Reel 03</span>
+          </div>
+          <div class="p-5 flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-serif font-bold text-base text-forest-950">Women's Strength &amp; Balance</h3>
+              <p class="text-xs text-slate-600 mt-0.5">Sustainable fitness for women 30–50</p>
+            </div>
+            <a href="https://www.instagram.com/reel/DTsFi_PkWfo/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-800 font-extrabold text-xs shrink-0 transition">Open ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div class="bg-white rounded-2xl overflow-hidden border border-cream-200 shadow-xs">
+          <img src="./coach 2.png" onerror="this.onerror=null;this.src='https://placehold.co/600x450/163D2D/DFF4E8?text=Personal+Coaching';" alt="Personal 1-on-1 Coaching" class="w-full h-56 object-cover" />
+          <div class="p-3.5">
+            <p class="font-bold text-forest-950 text-xs sm:text-sm">Personal 1-on-1 Coaching</p>
+            <p class="text-[11px] text-slate-600 mt-0.5">Tailored guidance for women aged 30–50</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl overflow-hidden border border-cream-200 shadow-xs">
+          <img src="./classes 1.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/600x450/DFF4E8/163D2D?text=Live+Zoom+Batches';" alt="Daily Live Zoom Batches" class="w-full h-56 object-cover" />
+          <div class="p-3.5">
+            <p class="font-bold text-forest-950 text-xs sm:text-sm">Daily Live Zoom Batches</p>
+            <p class="text-[11px] text-slate-600 mt-0.5">Flexible slots from 5:00 AM to 9:00 PM</p>
+          </div>
+        </div>
+
+        <div id="results-auto-card" class="bg-white rounded-2xl overflow-hidden border border-cream-200 shadow-xs relative">
+          <div class="w-full h-56 bg-[#F6F4EC] relative overflow-hidden">
+            <img src="./food chart.png" onerror="this.onerror=null;this.src='https://placehold.co/600x450/FEF3C7/B45309?text=Healthy+Food+Chart';" alt="Healthy Food Chart" class="results-auto-slide absolute inset-0 w-full h-full object-contain p-2 transition-opacity duration-500 opacity-100" />
+            <img src="./before and after 1.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/600x450/DFF4E8/163D2D?text=Transformation';" alt="Client Transformation" class="results-auto-slide absolute inset-0 w-full h-full object-contain p-1 transition-opacity duration-500 opacity-0 pointer-events-none" />
+           <img src="./before and after 2.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/600x450/DFF4E8/163D2D?text=Transformation';" alt="Client Transformation" class="results-auto-slide absolute inset-0 w-full h-full object-contain p-1 transition-opacity duration-500 opacity-0 pointer-events-none" />
+            <img src="./before and after 3.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/600x450/DFF4E8/163D2D?text=Transformation';" alt="Client Transformation" class="results-auto-slide absolute inset-0 w-full h-full object-contain p-1 transition-opacity duration-500 opacity-0 pointer-events-none" />
+            <img src="./before and after 4.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/600x450/DFF4E8/163D2D?text=Transformation';" alt="Client Transformation" class="results-auto-slide absolute inset-0 w-full h-full object-contain p-1 transition-opacity duration-500 opacity-0 pointer-events-none" />
+            <button type="button" onclick="stepResultsAutoCarousel(-1)" aria-label="Previous Result Image" class="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/90 text-forest-950 text-xs font-extrabold shadow flex items-center justify-center cursor-pointer z-10">‹</button>
+            <button type="button" onclick="stepResultsAutoCarousel(1)" aria-label="Next Result Image" class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/90 text-forest-950 text-xs font-extrabold shadow flex items-center justify-center cursor-pointer z-10">›</button>
+          </div>
+          <div class="p-3.5">
+            <p class="font-bold text-forest-950 text-xs sm:text-sm">Ghar-Ka-Khana &amp; Results</p>
+            <p id="results-auto-caption" class="text-[11px] text-slate-600 mt-0.5">Balanced Home Nutrition &amp; Real Client Results</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: COACH NOTE -->
+  <section id="letter" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div class="lg:col-span-4">
+          <div class="relative bg-gradient-to-b from-sky-100/70 via-white to-cream-100 rounded-3xl p-5 sm:p-6 border-2 border-dashed border-forest-600/35 shadow-gentle text-center">
+            <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest text-forest-800 bg-white border border-forest-200 px-3 py-1 rounded-full mb-3">
+              Your Mentor &amp; Guide
+            </span>
+            <img src="./Peaceful Wellness Double Thumbs-Up.png" onerror="this.onerror=null;this.src='./Serene White Yoga Namaste Pose.png';" alt="Pramila Joshi" class="w-full max-w-[330px] h-auto object-contain rounded-2xl mx-auto" />
+            <div class="mt-4 bg-white/95 rounded-2xl p-3.5 border border-cream-200">
+              <p class="font-serif font-bold text-forest-950 text-base">Pramila Joshi</p>
+              <p class="text-xs text-forest-700 font-semibold mt-0.5">500+ Women Transformed Across India</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8">
+          <div class="relative rounded-3xl shadow-elevated border-2 border-amber-200/90 overflow-hidden bg-[#FFFDF7]">
+            <div class="bg-forest-950 px-6 py-3.5 flex items-center justify-between border-b-2 border-amber-300/60">
+              <span class="text-xs font-semibold text-cream-100">Personal Coach's Notepad</span>
+              <span class="text-[11px] font-extrabold uppercase tracking-widest text-marigold-300">Mind • Body • Soul</span>
+            </div>
+            <div class="notepad-paper pl-9 pr-5 sm:pl-16 sm:pr-10 py-7 sm:py-10 space-y-4 text-slate-800 text-[15px] sm:text-[17px]">
+              <p style="font-family: 'Caveat', cursive;" class="text-2xl sm:text-3xl text-forest-900 font-bold">Dear Friend,</p>
+             <p>
+                  Over the years of working closely with hundreds of women—homemakers, working mothers, teachers, and entrepreneurs—I noticed a heartbreaking pattern.
+                </p>
+                <p>
+                  You are the emotional backbone of your family. You remember everyone's doctor appointments, everyone's favorite meals, and everyone's birthdays. Yet when it comes to your own back pain, weight gain, PCOD, or sleepless nights, you tell yourself: <em class="text-forest-900 font-medium">"I'll start next month when things calm down."</em>
+                </p>
+                <p class="font-bold text-forest-950">
+                  Things never magically calm down unless you decide you matter too.
+                </p>
+                <p>
+                  That is why I designed my classes to fit into real life—not a fantasy schedule. Whether you can join on Zoom at <strong>6:00 AM before the house wakes up</strong> or at <strong>7:30 PM after dinner</strong>, our batches run from <strong>5:00 AM to 9:00 PM</strong>. And between sessions, I stay right beside you on <strong>WhatsApp</strong> so you never feel lost.
+                </p>
+                <p class="font-serif italic text-base sm:text-lg text-forest-950 pt-1">
+                  "Your health is your wealth. Your peace is your power. Give me just 45 minutes a day—and let's bring you back to yourself."
+                </p>
+
+                <!-- Handwritten Signature Footer -->
+                <div class="pt-3 flex flex-wrap items-end justify-between gap-4 border-t border-amber-200/80">
+                  <div>
+                    <p style="font-family: 'Caveat', cursive;" class="text-2xl sm:text-3xl font-bold text-forest-900 leading-none">
+                      With warmth &amp; commitment, Pramila Joshi
+                    </p>
+                    <p class="text-xs font-bold text-forest-700 mt-1">
+                      Fitness Life Coach &amp; Relationship Coach
+                    </p>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-marigold-700 bg-amber-100/80 px-3 py-1 rounded-full">
+                    🌿 Mind • Body • Soul
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: DAILY BENEFITS -->
+  <section id="journey-steps" class="py-16 sm:py-24 bg-cream-50 border-y border-cream-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-forest-800 bg-forest-100 px-3.5 py-1.5 rounded-full">Simple, Practical &amp; Built for Real Life</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-950">What Your Days Start Looking Like With Us</h2>
+      <p class="text-slate-600 text-base">
+          No boring gym machines. No expensive supplements. No complicated rules. Just steady, joyful progress.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1: Soft Mint Forest Highlight -->
+        <div class="bg-gradient-to-br from-forest-100/90 via-forest-50 to-white rounded-3xl p-6 border-2 border-forest-200 shadow-gentle hover:-translate-y-1 transition-all space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="inline-block text-xs font-extrabold text-forest-950 bg-forest-200/80 px-3 py-1 rounded-full">5:00 AM – 9:00 PM</span>
+            <svg class="w-11 h-11 animate-doodle-float" viewBox="0 0 48 48" fill="none">
+              <rect x="6" y="10" width="26" height="22" rx="5" stroke="#163D2D" stroke-width="2.6"/>
+              <path d="M32 18L42 13V30L32 25V18Z" stroke="#D97706" stroke-width="2.6" stroke-linejoin="round"/>
+              <circle cx="19" cy="21" r="4" stroke="#163D2D" stroke-width="2.4"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-forest-950">Live Zoom Workouts on Your Clock</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Missed your morning batch? Hop into an evening slot on Zoom. Every session blends <strong>Yoga, Cardio, Strength &amp; Core</strong> tailored to your fitness level.
+          </p>
+        </div>
+
+        <!-- Card 2: Warm Marigold / Cream Highlight -->
+        <div class="bg-gradient-to-br from-amber-100/80 via-cream-100 to-white rounded-3xl p-6 border-2 border-amber-300/80 shadow-gentle hover:-translate-y-1 transition-all space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="inline-block text-xs font-extrabold text-marigold-700 bg-amber-200/70 px-3 py-1 rounded-full">Ghar-Ka-Khana</span>
+            <svg class="w-11 h-11 animate-doodle-pulse" viewBox="0 0 48 48" fill="none">
+              <path d="M8 26H40C40 34 33 40 24 40C15 40 8 34 8 26Z" stroke="#163D2D" stroke-width="2.6"/>
+              <path d="M17 19C17 16 19 15 19 12M24 19C24 16 26 15 26 12M31 19C31 16 33 15 33 12" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-forest-950">Practical Home Diet Guidance</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Eat regular Indian meals with your family. We teach you simple portion balance and hormone-friendly food timing so you lose fat without feeling deprived.
+          </p>
+        </div>
+
+        <!-- Card 3: Deep Forest Accent Card -->
+        <div class="bg-gradient-to-br from-forest-900 to-forest-800 text-white rounded-3xl p-6 border-2 border-forest-700 shadow-gentle hover:-translate-y-1 transition-all space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="inline-block text-xs font-extrabold text-forest-950 bg-marigold-400 px-3 py-1 rounded-full">Daily Accountability</span>
+            <svg class="w-11 h-11 animate-doodle-wave" viewBox="0 0 48 48" fill="none">
+              <rect x="8" y="10" width="32" height="24" rx="8" stroke="#DFF4E8" stroke-width="2.6"/>
+              <path d="M16 34L12 40L22 34" stroke="#DFF4E8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M16 22H32" stroke="#FBBF24" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-white">Active WhatsApp Coach Support</h3>
+          <p class="text-sm text-forest-100 leading-relaxed">
+            Have a question about dinner, period cramps, or back stiffness? Message us on WhatsApp and get real human guidance—not an automated bot.
+          </p>
+        </div>
+
+        <!-- Card 4: Warm Sand / Peach Highlight -->
+        <div class="bg-gradient-to-br from-orange-100/75 via-cream-50 to-white rounded-3xl p-6 border-2 border-orange-200 shadow-gentle hover:-translate-y-1 transition-all space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="inline-block text-xs font-extrabold text-orange-900 bg-orange-200/70 px-3 py-1 rounded-full">Sisterhood</span>
+            <svg class="w-11 h-11 animate-doodle-pulse" viewBox="0 0 48 48" fill="none">
+              <circle cx="17" cy="18" r="5" stroke="#163D2D" stroke-width="2.6"/>
+              <circle cx="31" cy="18" r="5" stroke="#D97706" stroke-width="2.6"/>
+              <path d="M8 36C9 30 13 27 17 27C21 27 25 30 26 36" stroke="#163D2D" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M22 36C23 30 27 27 31 27C35 27 39 30 40 36" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-forest-950">Women Empowerment Community</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Surround yourself with women aged 30–50 who cheer for your milestones, share healthy recipes, and remind you that you are never alone.
+          </p>
+        </div>
+
+        <!-- Card 5: Sage Emerald Highlight -->
+        <div class="bg-gradient-to-br from-emerald-100/85 via-forest-50 to-white rounded-3xl p-6 border-2 border-emerald-300/70 shadow-gentle hover:-translate-y-1 transition-all space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="inline-block text-xs font-extrabold text-emerald-950 bg-emerald-200/80 px-3 py-1 rounded-full">Evergreen Toolkit</span>
+            <svg class="w-11 h-11 animate-doodle-float" viewBox="0 0 48 48" fill="none">
+              <path d="M10 12C15 10 20 11 24 14C28 11 33 10 38 12V36C33 34 28 35 24 38C20 35 15 34 10 36V12Z" stroke="#163D2D" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M24 14V38" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-forest-950">Lifetime Access to Resources</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Keep our foundational wellness guides, habit trackers, and calming practices with you for life so your transformation stays permanent.
+          </p>
+        </div>
+
+        <!-- Card 6: Golden Sunburst Highlight -->
+        <div class="bg-gradient-to-br from-yellow-100/85 via-amber-50 to-white rounded-3xl p-6 border-2 border-yellow-300/80 shadow-gentle hover:-translate-y-1 transition-all space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="inline-block text-xs font-extrabold text-amber-950 bg-yellow-300/70 px-3 py-1 rounded-full">Clear Milestones</span>
+            <svg class="w-11 h-11 animate-doodle-pulse" viewBox="0 0 48 48" fill="none">
+              <path d="M10 34L19 25L26 30L38 16" stroke="#163D2D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M30 16H38V24" stroke="#D97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="8" y1="40" x2="40" y2="40" stroke="#163D2D" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-forest-950">Monthly Progress Tracking</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            We track your inches, weight, stamina, sleep quality, stress resilience, and habits every month so you see undeniable proof of your growth.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: "I THOUGHT IT WAS TOO LATE FOR ME… UNTIL I STARTED." TESTIMONIALS CAROUSEL -->
+  <section id="testimonials-section" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div class="space-y-2.5">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-marigold-700 bg-cream-100 px-3.5 py-1.5 rounded-full">
+            Women Just Like You • Real Video &amp; Photo Stories
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-950">
+            "I Thought It Was Too Late for Me… Until I Started."
+          </h2>
+          <p class="text-sm text-slate-600">
+            Swipe or use the arrows to watch verified client video stories on Instagram, transformation photos, and member reviews.
+          </p>
+        </div>
+
+        <!-- Carousel Controls -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onclick="scrollTestimonials(-1)"
+            aria-label="Previous Testimonial"
+            class="w-11 h-11 rounded-full bg-cream-50 hover:bg-forest-900 hover:text-white text-forest-950 border border-cream-200 shadow-xs flex items-center justify-center font-bold transition cursor-pointer">
+            ←
+          </button>
+          <button
+            type="button"
+            onclick="scrollTestimonials(1)"
+            aria-label="Next Testimonial"
+            class="w-11 h-11 rounded-full bg-forest-900 hover:bg-forest-950 text-white shadow-xs flex items-center justify-center font-bold transition cursor-pointer">
+            →
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal Snap Testimonials Carousel -->
+      <div id="testimonials-carousel" class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-4">
+
+        <!-- SLIDE 1: FEATURED INSTAGRAM VIDEO TESTIMONIAL (Dg1fcqex8xr) -->
+        <div class="snap-start shrink-0 w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-cream-50 rounded-3xl overflow-hidden border border-cream-200 shadow-gentle flex flex-col justify-between">
+          <div>
+            <div class="aspect-video bg-forest-950 relative overflow-hidden">
+              <iframe
+                src="https://www.instagram.com/p/Dg1fcqex8xr/embed"
+                title="Featured Client Video Testimonial — Pramila Joshi"
+                class="w-full h-full border-0"
+                loading="lazy"
+                allowtransparency="true">
+              </iframe>
+              <a
+                href="https://www.instagram.com/p/Dg1fcqex8xr/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="absolute top-3 left-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-95 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shadow">
+                ▶ Featured Instagram Story
+              </a>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex text-marigold-500 text-xs">★★★★★</div>
+                <a
+                  href="https://www.instagram.com/p/Dg1fcqex8xr/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[11px] font-extrabold text-pink-700 hover:text-pink-800 underline">
+                  Watch on Instagram →
+                </a>
+              </div>
+              <p class="text-sm text-slate-700 italic leading-relaxed">
+                "Video Summary: Starting with Pramila ma'am's holistic guidance helped me break through years of hesitation, regain daily energy, and achieve sustainable results with simple home habits."
+              </p>
+            </div>
+          </div>
+          <a
+            href="https://www.instagram.com/p/Dg1fcqex8xr/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-6 py-4 border-t border-cream-200 bg-white hover:bg-forest-50 transition flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-forest-900 text-white font-serif font-bold flex items-center justify-center shrink-0">01</div>
+              <div>
+                <p class="font-bold text-forest-950 text-sm">Verified Member Story</p>
+                <p class="text-xs text-forest-700">Holistic Transformation • Instagram</p>
+              </div>
+            </div>
+            <span class="text-xs font-extrabold text-forest-900">Open ↗</span>
+          </a>
+        </div>
+
+        <!-- SLIDE 2: INSTAGRAM REEL TESTIMONIAL (DTf-jZwgRvB) -->
+        <div class="snap-start shrink-0 w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-cream-50 rounded-3xl overflow-hidden border border-cream-200 shadow-gentle flex flex-col justify-between">
+          <div>
+            <div class="aspect-video bg-forest-950 relative overflow-hidden">
+              <iframe
+                src="https://www.instagram.com/reel/DTf-jZwgRvB/embed"
+                title="Client Video Testimonial — Pramila Joshi"
+                class="w-full h-full border-0"
+                loading="lazy"
+                allowtransparency="true">
+              </iframe>
+              <a
+                href="https://www.instagram.com/reel/DTf-jZwgRvB/?hvrq=cG5wc2h1ZmxzMWV4"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="absolute top-3 left-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-95 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shadow">
+                ▶ Instagram Reel Story
+              </a>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex text-marigold-500 text-xs">★★★★★</div>
+                <a
+                  href="https://www.instagram.com/reel/DTf-jZwgRvB/?hvrq=cG5wc2h1ZmxzMWV4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[11px] font-extrabold text-pink-700 hover:text-pink-800 underline">
+                  Watch on Instagram →
+                </a>
+              </div>
+              <p class="text-sm text-slate-700 italic leading-relaxed">
+                "Video Summary: Joining Pramila ma'am's live Zoom sessions helped me overcome hesitation, lose stubborn weight, build daily stamina, and feel confident and energetic again—all with simple home meals."
+              </p>
+            </div>
+          </div>
+          <a
+            href="https://www.instagram.com/reel/DTf-jZwgRvB/?hvrq=cG5wc2h1ZmxzMWV4"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-6 py-4 border-t border-cream-200 bg-white hover:bg-forest-50 transition flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-forest-800 text-white font-serif font-bold flex items-center justify-center shrink-0">02</div>
+              <div>
+                <p class="font-bold text-forest-950 text-sm">Verified Member Reel</p>
+                <p class="text-xs text-forest-700">Transformation &amp; Confidence • Instagram</p>
+              </div>
+            </div>
+            <span class="text-xs font-extrabold text-forest-900">Open ↗</span>
+          </a>
+        </div>
+
+        <!-- SLIDE 3: PREVIOUS INSTAGRAM VIDEO TESTIMONIAL #1 (Df7HeM6x_Wo) -->
+        <div class="snap-start shrink-0 w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-cream-50 rounded-3xl overflow-hidden border border-cream-200 shadow-gentle flex flex-col justify-between">
+          <div>
+            <div class="aspect-video bg-forest-950 relative overflow-hidden">
+              <iframe
+                src="https://www.instagram.com/p/Df7HeM6x_Wo/embed"
+                title="Client Video Testimonial 1 — Pramila Joshi"
+                class="w-full h-full border-0"
+                loading="lazy"
+                allowtransparency="true">
+              </iframe>
+              <a
+                href="https://www.instagram.com/p/Df7HeM6x_Wo/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="absolute top-3 left-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-95 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shadow">
+                ▶ Instagram Video Story
+              </a>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex text-marigold-500 text-xs">★★★★★</div>
+                <a
+                  href="https://www.instagram.com/p/Df7HeM6x_Wo/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[11px] font-extrabold text-pink-700 hover:text-pink-800 underline">
+                  Watch on Instagram →
+                </a>
+              </div>
+              <p class="text-sm text-slate-700 italic leading-relaxed">
+                "Video Summary: Joining Pramila ma'am's live Zoom sessions helped me lose stubborn weight, build daily stamina, and feel energetic throughout the day—all with simple home meals and personal guidance."
+              </p>
+            </div>
+          </div>
+          <a
+            href="https://www.instagram.com/p/Df7HeM6x_Wo/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-6 py-4 border-t border-cream-200 bg-white hover:bg-forest-50 transition flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-forest-700 text-white font-serif font-bold flex items-center justify-center shrink-0">03</div>
+              <div>
+                <p class="font-bold text-forest-950 text-sm">Verified Member Story</p>
+                <p class="text-xs text-forest-700">Fat Loss &amp; Daily Energy • Instagram</p>
+              </div>
+            </div>
+            <span class="text-xs font-extrabold text-forest-900">Open ↗</span>
+          </a>
+        </div>
+
+        <!-- SLIDE 4: PREVIOUS INSTAGRAM VIDEO TESTIMONIAL #2 (DJ6C-CtRVvd) -->
+        <div class="snap-start shrink-0 w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-cream-50 rounded-3xl overflow-hidden border border-cream-200 shadow-gentle flex flex-col justify-between">
+          <div>
+            <div class="aspect-video bg-forest-950 relative overflow-hidden">
+              <iframe
+                src="https://www.instagram.com/p/DJ6C-CtRVvd/embed"
+                title="Client Video Testimonial 2 — Pramila Joshi"
+                class="w-full h-full border-0"
+                loading="lazy"
+                allowtransparency="true">
+              </iframe>
+              <a
+                href="https://www.instagram.com/p/DJ6C-CtRVvd/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="absolute top-3 left-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-95 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shadow">
+                ▶ Instagram Video Story
+              </a>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex text-marigold-500 text-xs">★★★★★</div>
+                <a
+                  href="https://www.instagram.com/p/DJ6C-CtRVvd/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[11px] font-extrabold text-pink-700 hover:text-pink-800 underline">
+                  Watch on Instagram →
+                </a>
+              </div>
+              <p class="text-sm text-slate-700 italic leading-relaxed">
+                "Video Summary: Even with a busy family and work schedule, the flexible 5 AM–9 PM Zoom batches and constant WhatsApp support made consistency effortless—relieving body stiffness and balancing hormones."
+              </p>
+            </div>
+          </div>
+          <a
+            href="https://www.instagram.com/p/DJ6C-CtRVvd/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-6 py-4 border-t border-cream-200 bg-white hover:bg-forest-50 transition flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-forest-900 text-white font-serif font-bold flex items-center justify-center shrink-0">04</div>
+              <div>
+                <p class="font-bold text-forest-950 text-sm">Verified Member Story</p>
+                <p class="text-xs text-forest-700">Hormone Balance &amp; Flexibility • Instagram</p>
+              </div>
+            </div>
+            <span class="text-xs font-extrabold text-forest-900">Open ↗</span>
+          </a>
+        </div>
+
+        <!-- SLIDE 5: PREVIOUS INSTAGRAM VIDEO TESTIMONIAL #3 (DYrT3GuRV-o) -->
+        <div class="snap-start shrink-0 w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-cream-50 rounded-3xl overflow-hidden border border-cream-200 shadow-gentle flex flex-col justify-between">
+          <div>
+            <div class="aspect-video bg-forest-950 relative overflow-hidden">
+              <iframe
+                src="https://www.instagram.com/p/DYrT3GuRV-o/embed"
+                title="Client Video Testimonial 3 — Pramila Joshi"
+                class="w-full h-full border-0"
+                loading="lazy"
+                allowtransparency="true">
+              </iframe>
+              <a
+                href="https://www.instagram.com/p/DYrT3GuRV-o/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="absolute top-3 left-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-95 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shadow">
+                ▶ Instagram Video Story
+              </a>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex text-marigold-500 text-xs">★★★★★</div>
+                <a
+                  href="https://www.instagram.com/p/DYrT3GuRV-o/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[11px] font-extrabold text-pink-700 hover:text-pink-800 underline">
+                  Watch on Instagram →
+                </a>
+              </div>
+              <p class="text-sm text-slate-700 italic leading-relaxed">
+                "Video Summary: After trying multiple diets without lasting results, Pramila ma'am's personal 1-on-1 coaching helped me shed inches, sleep peacefully, and feel calm and confident again."
+              </p>
+            </div>
+          </div>
+          <a
+            href="https://www.instagram.com/p/DYrT3GuRV-o/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-6 py-4 border-t border-cream-200 bg-white hover:bg-forest-50 transition flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-forest-800 text-white font-serif font-bold flex items-center justify-center shrink-0">05</div>
+              <div>
+                <p class="font-bold text-forest-950 text-sm">Verified Member Story</p>
+                <p class="text-xs text-forest-700">Inch Loss &amp; Stress Relief • Instagram</p>
+              </div>
+            </div>
+            <span class="text-xs font-extrabold text-forest-900">Open ↗</span>
+          </a>
+        </div>
+
+        <!-- SLIDE 6: PHOTO TESTIMONIAL SLOT 1 + REVIEW -->
+        <div class="snap-start shrink-0 w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-cream-50 rounded-3xl overflow-hidden border border-cream-200 shadow-gentle flex flex-col justify-between">
+          <div>
+            <div class="aspect-video bg-forest-100 relative overflow-hidden">
+              <img
+                src="./before and after 1.jpeg"
+                onerror="this.onerror=null;this.src='https://placehold.co/640x360/DFF4E8/163D2D?text=Client+Transformation+Story';"
+                alt="Sunita Nair Transformation"
+                class="w-full h-full object-contain bg-[#F6F4EC]"
+              />
+              <span class="absolute top-3 left-3 bg-forest-900 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full">
+                📸 Transformation Story
+              </span>
+            </div>
+            <div class="p-6">
+              <div class="flex text-marigold-500 text-xs mb-2">★★★★★</div>
+              <p class="text-sm text-slate-700 italic leading-relaxed">
+                "As a mom of two, I had zero time to commute to a gym. Joining on Zoom between 5 AM and 9 PM saved me. My lower back pain is gone and I've lost 6+ kg steadily!"
+              </p>
+            </div>
+          </div>
+          <div class="px-6 py-4 border-t border-cream-200 bg-white flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-forest-800 text-white font-serif font-bold flex items-center justify-center shrink-0">S</div>
+            <div>
+              <p class="font-bold text-forest-950 text-sm">Sunita Nair</p>
+              <p class="text-xs text-forest-700">Mother of 2 • Mumbai</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 7: PHOTO TESTIMONIAL SLOT 2 + REVIEW -->
+        <div class="snap-start shrink-0 w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-cream-50 rounded-3xl overflow-hidden border border-cream-200 shadow-gentle flex flex-col justify-between">
+          <div>
+            <div class="aspect-video bg-amber-50 relative overflow-hidden">
+              <img
+                src="./before and after 3.jpeg"
+                onerror="this.onerror=null;this.src='https://placehold.co/640x360/FEF3C7/B45309?text=Client+Transformation+Story';"
+                alt="Ritu Patel Transformation"
+                class="w-full h-full object-contain bg-[#F6F4EC]"
+              />
+              <span class="absolute top-3 left-3 bg-marigold-500 text-forest-950 text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full">
+                📸 Transformation Story
+              </span>
+            </div>
+            <div class="p-6">
+              <div class="flex text-marigold-500 text-xs mb-2">★★★★★</div>
+              <p class="text-sm text-slate-700 italic leading-relaxed">
+                "I started with the ₹499 1-week trial after failing three diets. That single 30-minute 1-on-1 session with Pramila gave me more clarity than years of guesswork!"
+              </p>
+            </div>
+          </div>
+          <div class="px-6 py-4 border-t border-cream-200 bg-white flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-forest-700 text-white font-serif font-bold flex items-center justify-center shrink-0">R</div>
+            <div>
+              <p class="font-bold text-forest-950 text-sm">Ritu Patel</p>
+              <p class="text-xs text-forest-700">Working Professional • Pune</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Carousel Pagination Dots (7 Slides) -->
+      <div id="testimonials-dots" class="flex items-center justify-center gap-2 mt-4">
+        <button type="button" onclick="goToTestimonialSlide(0)" aria-label="Slide 1" class="testimonial-dot w-6 h-2.5 rounded-full bg-forest-900 transition-all cursor-pointer"></button>
+        <button type="button" onclick="goToTestimonialSlide(1)" aria-label="Slide 2" class="testimonial-dot w-2.5 h-2.5 rounded-full bg-forest-300 transition-all cursor-pointer"></button>
+        <button type="button" onclick="goToTestimonialSlide(2)" aria-label="Slide 3" class="testimonial-dot w-2.5 h-2.5 rounded-full bg-forest-300 transition-all cursor-pointer"></button>
+        <button type="button" onclick="goToTestimonialSlide(3)" aria-label="Slide 4" class="testimonial-dot w-2.5 h-2.5 rounded-full bg-forest-300 transition-all cursor-pointer"></button>
+        <button type="button" onclick="goToTestimonialSlide(4)" aria-label="Slide 5" class="testimonial-dot w-2.5 h-2.5 rounded-full bg-forest-300 transition-all cursor-pointer"></button>
+        <button type="button" onclick="goToTestimonialSlide(5)" aria-label="Slide 6" class="testimonial-dot w-2.5 h-2.5 rounded-full bg-forest-300 transition-all cursor-pointer"></button>
+        <button type="button" onclick="goToTestimonialSlide(6)" aria-label="Slide 7" class="testimonial-dot w-2.5 h-2.5 rounded-full bg-forest-300 transition-all cursor-pointer"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: #services PRICING CARDS (ALL 4 PLANS IN ONE ROW ON DESKTOP) -->
+  <section id="services" class="py-16 sm:py-24 bg-cream-50 border-t border-cream-200">
+    <div id="programs" class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-forest-800 bg-forest-100 px-3.5 py-1.5 rounded-full">
+          TAKE ONE SMALL STEP TODAY
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-950">
+          How Would You Like to Begin?
+        </h2>
+        <p class="text-slate-600 text-base">
+          Whether you want to test the waters for 7 days or dive into deeper 1-on-1 transformation, pick what feels right for you right now.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+        <!-- STEP 1: ₹499 1-WEEK EXPERIENCE TRIAL -->
+        <div
+          onclick="selectPlanAndScroll('₹499 — 1-Week Trial (30-min 1-on-1 Coaching + 5 Live Fitness Classes)')"
+          class="group cursor-pointer bg-forest-950 text-white rounded-3xl p-5 sm:p-6 shadow-elevated border-2 border-marigold-500/80 hover:border-marigold-400 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-2xl hover:ring-4 hover:ring-marigold-400/30 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <span class="inline-block bg-marigold-500 text-forest-950 font-extrabold text-[10px] uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+              Most Loved First Step
+            </span>
+            <h3 class="font-serif text-xl font-bold text-white group-hover:text-marigold-300 transition-colors">1-Week Personal Trial</h3>
+            <p class="text-xs sm:text-sm text-forest-200 mt-2">
+              Experience live Zoom classes and get a private 1-on-1 call before committing to a longer plan.
+            </p>
+            <div class="my-4 p-3.5 rounded-2xl bg-forest-900 border border-forest-700 group-hover:border-marigold-400/70 transition-colors">
+              <span class="text-3xl font-extrabold text-marigold-400">₹499</span>
+              <span class="text-[11px] text-forest-200 block mt-0.5">Complete 7-Day Experience</span>
+            </div>
+            <ul class="space-y-2 text-xs text-forest-100">
+              <li class="flex items-start gap-2"><span class="text-marigold-400 font-bold">✓</span><span><strong>30-Min 1-on-1 Personal Call</strong> with Pramila Joshi</span></li>
+              <li class="flex items-start gap-2"><span class="text-marigold-400 font-bold">✓</span><span><strong>5 Live Zoom Classes</strong> (5 AM – 9 PM choice)</span></li>
+              <li class="flex items-start gap-2"><span class="text-marigold-400 font-bold">✓</span><span>Personal batch &amp; routine roadmap</span></li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            onclick="event.stopPropagation(); selectPlanAndScroll('₹499 — 1-Week Trial (30-min 1-on-1 Coaching + 5 Live Fitness Classes)')"
+            class="mt-6 w-full py-3.5 px-4 rounded-2xl bg-marigold-500 group-hover:bg-marigold-400 text-forest-950 font-extrabold text-xs sm:text-sm transition-all cursor-pointer">
+            Select ₹499 Trial ↑
+          </button>
+        </div>
+
+        <!-- STEP 2: 3-MONTH WELLNESS & 1-ON-1 ROADMAP PLAN (₹5,999) -->
+        <div
+          onclick="selectPlanAndScroll('₹5,999 — 3-Month Wellness Plan (60 Classes + 3 One-on-One Sessions)')"
+          class="group cursor-pointer bg-white hover:bg-forest-50/70 rounded-3xl p-5 sm:p-6 shadow-gentle border-2 border-cream-200 hover:border-forest-700 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-elevated hover:ring-4 hover:ring-forest-600/15 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <span class="inline-block bg-forest-100 group-hover:bg-forest-800 group-hover:text-white text-forest-900 font-extrabold text-[10px] uppercase tracking-wider px-3 py-1 rounded-full mb-3 transition-colors">
+              For Weight &amp; PCOD/PCOS
+            </span>
+            <h3 class="font-serif text-xl font-bold text-forest-950">3-Month Wellness Plan</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2">
+              Build lasting strength, hormone balance, and healthy home nutrition over 90 days.
+            </p>
+            <div class="my-4 p-3.5 rounded-2xl bg-cream-50 group-hover:bg-white border border-cream-200 group-hover:border-forest-300 transition-colors">
+              <div class="flex items-baseline gap-2">
+                <span class="text-3xl font-extrabold text-forest-950">₹5,999</span>
+                <span class="text-xs line-through text-slate-400">₹6,999</span>
+              </div>
+              <span class="text-[11px] text-forest-700 font-semibold block mt-0.5">One-Time Offer (Or ₹3,000/mo)</span>
+            </div>
+            <ul class="space-y-2 text-xs text-slate-700">
+              <li class="flex items-start gap-2"><span class="text-forest-700 font-bold">✓</span><span><strong>60 Live Zoom Classes</strong> (Mon–Fri, 5 AM–9 PM)</span></li>
+              <li class="flex items-start gap-2"><span class="text-forest-700 font-bold">✓</span><span><strong>3 Private 1-on-1 Sessions</strong> (1 hr/month)</span></li>
+              <li class="flex items-start gap-2"><span class="text-forest-700 font-bold">✓</span><span><strong>Dietitian Support</strong> &amp; daily WhatsApp check-ins</span></li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            onclick="event.stopPropagation(); selectPlanAndScroll('₹5,999 — 3-Month Wellness Plan (60 Classes + 3 One-on-One Sessions)')"
+            class="mt-6 w-full py-3.5 px-4 rounded-2xl bg-forest-900 group-hover:bg-forest-800 text-white font-bold text-xs sm:text-sm transition-all cursor-pointer">
+            Select 3-Month Plan (₹5,999) ↑
+          </button>
+        </div>
+
+        <!-- STEP 3: 3-MONTH PERSONALIZED TRANSFORMATION PLAN (₹15,000) -->
+        <div
+          onclick="selectPlanAndScroll('₹15,000 — 3-Month Personalized Transformation Plan (One-Time Offer)')"
+          class="group cursor-pointer bg-white hover:bg-forest-50/70 rounded-3xl p-5 sm:p-6 shadow-gentle border-2 border-forest-700/25 hover:border-forest-800 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-elevated hover:ring-4 hover:ring-forest-700/20 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <span class="inline-block bg-forest-800 text-white font-extrabold text-[10px] uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+              Deep 1-on-1 Focus
+            </span>
+            <h3 class="font-serif text-xl font-bold text-forest-950">3-Month Personalized Plan</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2">
+              Intensive 1-on-1 handholding for stubborn weight, PCOD/PCOS, and emotional blocks.
+            </p>
+            <div class="my-4 p-3.5 rounded-2xl bg-forest-50 group-hover:bg-white border border-forest-200 group-hover:border-forest-400 transition-colors">
+              <div class="flex items-baseline gap-2">
+                <span class="text-3xl font-extrabold text-forest-950">₹15,000</span>
+                <span class="text-xs line-through text-slate-400">₹25,000+</span>
+              </div>
+              <span class="text-[11px] text-forest-700 font-semibold block mt-0.5">One-Time Special Offer</span>
+            </div>
+            <ul class="space-y-2 text-xs text-slate-700">
+              <li class="flex items-start gap-2"><span class="text-forest-700 font-bold">✓</span><span><strong>Complete Live Zoom Fitness Program</strong> included as bonus</span></li>
+              <li class="flex items-start gap-2"><span class="text-forest-700 font-bold">✓</span><span><strong>Deep 1-on-1 Personal Coaching</strong> on health &amp; habits</span></li>
+              <li class="flex items-start gap-2"><span class="text-forest-700 font-bold">✓</span><span><strong>Custom Dietitian Support</strong> &amp; stress mastery</span></li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            onclick="event.stopPropagation(); selectPlanAndScroll('₹15,000 — 3-Month Personalized Transformation Plan (One-Time Offer)')"
+            class="mt-6 w-full py-3.5 px-4 rounded-2xl bg-forest-900 group-hover:bg-forest-800 text-white font-bold text-xs sm:text-sm transition-all cursor-pointer">
+            Select Personalized Plan (₹15,000) ↑
+          </button>
+        </div>
+
+        <!-- STEP 4: 1-ON-1 HISTORY SESSION FOR 6-MONTH SIGNATURE MENTORSHIP (₹999) -->
+        <div
+          onclick="selectPlanAndScroll('₹999 — 1-on-1 History & Personalized Roadmap Session (6-Month Signature Mentorship)')"
+          class="group cursor-pointer bg-white hover:bg-amber-50/50 rounded-3xl p-5 sm:p-6 shadow-gentle border-2 border-cream-200 hover:border-marigold-500 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-elevated hover:ring-4 hover:ring-marigold-500/20 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <span class="inline-block bg-marigold-100 group-hover:bg-marigold-500 group-hover:text-forest-950 text-marigold-700 font-extrabold text-[10px] uppercase tracking-wider px-3 py-1 rounded-full mb-3 transition-colors">
+              6-Month Flagship Entry
+            </span>
+            <h3 class="font-serif text-xl font-bold text-forest-950">1-on-1 History &amp; Roadmap Call</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2">
+              Considering our private 6-Month Holistic Mentorship (75 1-on-1 sessions + 3 bonus)? Start here.
+            </p>
+            <div class="my-4 p-3.5 rounded-2xl bg-cream-50 group-hover:bg-white border border-cream-200 group-hover:border-marigold-400 transition-colors">
+              <div class="flex items-baseline gap-2">
+                <span class="text-3xl font-extrabold text-forest-950">₹999</span>
+                <span class="text-xs line-through text-slate-400">₹2,500</span>
+              </div>
+              <span class="text-[11px] text-forest-700 font-semibold block mt-0.5">30–60 Min Private History Call</span>
+            </div>
+            <ul class="space-y-2 text-xs text-slate-700">
+              <li class="flex items-start gap-2"><span class="text-forest-700 font-bold">✓</span><span>Deep review of health, hormones &amp; emotional blocks</span></li>
+              <li class="flex items-start gap-2"><span class="text-forest-700 font-bold">✓</span><span>Custom 6-Month Body, Mind &amp; Relationship Blueprint</span></li>
+              <li class="flex items-start gap-2"><span class="text-forest-700 font-bold">✓</span><span>Includes <strong>+3 Bonus 1-on-1 Sessions</strong> if enrolled</span></li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            onclick="event.stopPropagation(); selectPlanAndScroll('₹999 — 1-on-1 History & Personalized Roadmap Session (6-Month Signature Mentorship)')"
+            class="mt-6 w-full py-3.5 px-4 rounded-2xl bg-forest-800 group-hover:bg-marigold-500 group-hover:text-forest-950 text-white font-bold text-xs sm:text-sm transition-all cursor-pointer">
+            Select History Session (₹999) ↑
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UPI PAYMENT MODAL -->
+  <div id="upi-modal" class="hidden fixed inset-0 z-50 bg-forest-950/75 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-7 shadow-2xl border border-cream-200 relative my-auto">
+      <button type="button" onclick="skipPaymentAndJoinGroup()" aria-label="Close Payment Modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-cream-100 hover:bg-cream-200 text-forest-900 flex items-center justify-center font-bold cursor-pointer">✕</button>
+
+      <div class="text-center">
+        <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider bg-marigold-100 text-marigold-700 px-3 py-1 rounded-full">Direct 0% Fee UPI Payment</span>
+        <h3 class="font-serif text-xl sm:text-2xl font-bold text-forest-950 mt-2">Complete Your Payment</h3>
+        <p id="upi-plan-label" class="text-xs text-slate-600 mt-1 font-medium"></p>
+
+        <div class="mt-3 inline-flex items-baseline gap-1.5 bg-cream-50 border border-cream-200 px-4 py-1.5 rounded-xl">
+          <span class="text-xs font-semibold text-slate-600">Payable Amount:</span>
+          <span id="upi-original-amount-display" class="hidden text-xs line-through text-slate-400 font-semibold"></span>
+          <span id="upi-amount-display" class="text-xl sm:text-2xl font-extrabold text-forest-950">₹499</span>
+        </div>
+      </div>
+
+      <div class="mt-4 bg-forest-50/80 border border-forest-200 rounded-2xl p-3 space-y-2">
+        <label for="upi-promo-input" class="block text-[11px] font-extrabold uppercase tracking-wider text-forest-900">Have a Promo / Coupon Code?</label>
+        <div class="flex items-center gap-2">
+          <input type="text" id="upi-promo-input" placeholder="e.g. FIT20 or SAVE500" oninput="this.value = this.value.toUpperCase().replace(/[^A-Z0-9_-]/g, '')" class="flex-1 min-w-0 rounded-xl border border-forest-300 bg-white px-3 py-2 text-xs font-mono font-bold uppercase focus:outline-none focus:ring-2 focus:ring-forest-700" />
+          <button type="button" id="apply-promo-btn" onclick="applyUpiPromoCode()" class="px-3.5 py-2 rounded-xl bg-forest-800 hover:bg-forest-900 text-white font-bold text-xs transition cursor-pointer shrink-0">Apply</button>
+          <button type="button" id="remove-promo-btn" onclick="removeUpiPromoCode()" class="hidden px-2.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs border border-red-200 transition cursor-pointer shrink-0">Remove</button>
+        </div>
+        <p id="upi-promo-feedback" class="hidden text-[11px] font-semibold"></p>
+      </div>
+
+      <div class="mt-4 flex flex-col items-center">
+        <div class="p-3 bg-white rounded-2xl border-2 border-cream-200 shadow-xs">
+          <img id="upi-qr-img" src="" alt="Scan UPI QR Code" class="w-40 h-40 sm:w-44 sm:h-44 object-contain" />
+        </div>
+        <div class="mt-2.5 flex items-center gap-2 bg-cream-50 border border-cream-200 px-3 py-1.5 rounded-xl">
+          <span class="text-xs font-bold text-forest-950 select-all" id="merchant-upi-text">9821004542@ptyes</span>
+          <button type="button" onclick="copyUpiId()" id="copy-upi-btn" class="text-[11px] font-extrabold text-marigold-700 hover:text-marigold-600 underline cursor-pointer">Copy ID</button>
+        </div>
+        <a id="upi-deep-link" href="#" class="mt-3 w-full py-2.5 px-4 rounded-xl bg-forest-100 hover:bg-forest-200 text-forest-950 font-bold text-xs text-center transition-colors">Open UPI App Directly (Mobile) →</a>
+      </div>
+
+      <form id="upi-confirm-form" class="mt-4 pt-4 border-t border-cream-200 space-y-3">
+        <div>
+          <label for="upi-utr" class="block text-xs font-bold text-forest-950 mb-1">12-Digit UPI Ref / UTR Number <span class="font-normal text-slate-500">(Optional)</span></label>
+          <input type="text" id="upi-utr" maxlength="24" placeholder="e.g., 432198765432 (optional)" class="w-full rounded-xl border border-slate-200 bg-cream-50/50 px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest-700" />
+        </div>
+        <button type="submit" id="upi-final-btn" class="w-full py-3.5 px-4 rounded-2xl bg-forest-900 hover:bg-forest-950 text-white font-extrabold text-xs sm:text-sm shadow-md transition-all cursor-pointer">I Have Paid — Send Screenshot on Whatsapp→</button>
+        <button type="button" id="skip-payment-group-btn" onclick="skipPaymentAndJoinGroup()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 font-bold text-xs transition-colors cursor-pointer">Join WhatsApp Community Group Now →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-forest-950 text-forest-200 pt-14 pb-10 border-t border-forest-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-forest-800">
+        <div class="space-y-2 max-w-lg">
+          <p class="font-serif font-bold text-lg text-white">Pramila Joshi</p>
+          <p class="text-xs sm:text-sm text-forest-300">Helping women aged 30–50 build lasting strength, calm minds, hormonal harmony, and deeper self-love.</p>
+        </div>
+        <div class="text-xs sm:text-sm space-y-1.5">
+          <p class="font-bold text-white">Have a question before joining?</p>
+          <p class="text-forest-300">Email: <a href="mailto:business.pramila.joshi@gmail.com" class="text-marigold-400 underline font-semibold">business.pramila.joshi@gmail.com</a></p>
+         
+        </div>
+      </div>
+      <p class="text-[11px] sm:text-xs text-forest-400">© 2026 Pramila Joshi (pramilajoshi.com). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- CORE FORM, VALIDATION, CAROUSEL & UPI HELPERS -->
+  <script>
+    const MERCHANT_UPI_ID = '9821004542@ptyes';
+    const MERCHANT_NAME = 'Pramila Joshi';
+    const COACH_WHATSAPP_NUMBER = '919782898174';
+    const WHATSAPP_GROUP_INVITE_URL = 'https://chat.whatsapp.com/D4MoQ3L1MoQGQUvy8L3jr9';
+
+    function scrollCarousel(id, direction) {
+      const container = document.getElementById(id);
+      if (!container) return;
+      const slideWidth = container.clientWidth >= 1024
+        ? container.clientWidth / 3
+        : (container.clientWidth >= 768 ? container.clientWidth / 2 : container.clientWidth);
+      container.scrollBy({ left: direction * slideWidth, behavior: 'smooth' });
+    }
+    window.scrollTestimonials = (dir) => scrollCarousel('testimonials-carousel', dir);
+    window.scrollJourneyVideos = (dir) => scrollCarousel('journey-videos-carousel', dir);
+
+    let resultsAutoIndex = 0;
+    const resultsAutoCaptions = [
+      'Balanced Home Nutrition & Real Client Results',
+      'Client Transformation — 82kg to 76kg'
+    ];
+    function setResultsAutoSlide(index) {
+      const slides = document.querySelectorAll('.results-auto-slide');
+      const captionEl = document.getElementById('results-auto-caption');
+      if (!slides.length) return;
+      resultsAutoIndex = ((index % slides.length) + slides.length) % slides.length;
+      slides.forEach((img, idx) => {
+        if (idx === resultsAutoIndex) {
+          img.classList.remove('opacity-0', 'pointer-events-none');
+          img.classList.add('opacity-100');
+        } else {
+          img.classList.remove('opacity-100');
+          img.classList.add('opacity-0', 'pointer-events-none');
+        }
+      });
+      if (captionEl && resultsAutoCaptions[resultsAutoIndex]) {
+        captionEl.textContent = resultsAutoCaptions[resultsAutoIndex];
+      }
+    }
+    window.stepResultsAutoCarousel = (delta) => setResultsAutoSlide(resultsAutoIndex + delta);
+    setInterval(() => setResultsAutoSlide(resultsAutoIndex + 1), 2500);
+
+    function setFieldError(id, msg) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = msg || '';
+      el.classList.toggle('hidden', !msg);
+    }
+
+    function hasMeaningfulLetters(val, minLetters = 2) {
+      return ((String(val || '').match(/[A-Za-z\u0900-\u097F]/g) || []).length) >= minLetters;
+    }
+
+    function getSelectedPlanInfo() {
+      const selectEl = document.getElementById('selected-plan');
+      if (!selectEl) return { planName: '3-Day Free Trial (Live Zoom Yoga & Wellness Classes)', amount: 0 };
+      const selectedOption = selectEl.options[selectEl.selectedIndex];
+      return {
+        planName: selectedOption.value,
+        amount: Number(selectedOption.getAttribute('data-amount')) || 0
+      };
+    }
+    window.getSelectedPlanInfo = getSelectedPlanInfo;
+
+    function updateSelectedAmount() {
+      const { planName, amount } = getSelectedPlanInfo();
+      const displayEl = document.getElementById('display-payable-amount');
+      const origEl = document.getElementById('display-original-amount');
+      const badgeEl = document.getElementById('header-payable-badge');
+      const btnTextEl = document.getElementById('submit-btn-text');
+
+      if (amount > 0 && window.__appliedCoupon && window.__appliedCoupon.code === 'NEWYEAR27') {
+        window.__appliedCoupon = null;
+        const freeTrialOption = document.getElementById('free-trial-option');
+        if (freeTrialOption) {
+          freeTrialOption.disabled = true;
+          freeTrialOption.textContent = '🔒 3-Day FREE Trial — Enter Promocode NEWYEAR27 to Unlock';
+        }
+        const codeInput = document.getElementById('form-promo-input');
+        if (codeInput) {
+          codeInput.disabled = false;
+          codeInput.value = '';
+        }
+        document.getElementById('form-apply-promo-btn')?.classList.remove('hidden');
+        document.getElementById('form-remove-promo-btn')?.classList.add('hidden');
+        document.getElementById('form-promo-feedback')?.classList.add('hidden');
+      }
+
+      let finalAmount = amount;
+      let hasDiscount = false;
+      if (window.__appliedCoupon && amount > 0) {
+        const discountVal = Number(window.__appliedCoupon.discountValue) || 0;
+        const discountAmt = window.__appliedCoupon.discountType === 'flat'
+          ? Math.min(amount, discountVal)
+          : Math.round((amount * discountVal) / 100);
+        finalAmount = Math.max(0, amount - discountAmt);
+        hasDiscount = discountAmt > 0;
+      }
+
+      const formatted = finalAmount > 0 ? `₹${finalAmount.toLocaleString('en-IN')}` : '₹0 (Free)';
+      if (origEl) {
+        origEl.textContent = `₹${amount.toLocaleString('en-IN')}`;
+        origEl.classList.toggle('hidden', !hasDiscount);
+      }
+      if (displayEl) displayEl.textContent = finalAmount > 0 ? formatted : (planName.includes('3-Day') ? '₹0 (Free Trial)' : '₹0 (Free Assessment)');
+      if (badgeEl) badgeEl.textContent = formatted;
+      if (btnTextEl) btnTextEl.textContent = finalAmount > 0 ? `Proceed to Pay ₹${finalAmount.toLocaleString('en-IN')} via UPI` : (planName.includes('3-Day') ? 'Claim My 3-Day Free Trial →' : 'Submit Free Wellness Assessment');
+    }
+    window.updateSelectedAmount = updateSelectedAmount;
+
+    function selectPlanAndScroll(planLabel) {
+      const planDropdown = document.getElementById('selected-plan');
+      const confirmationBox = document.getElementById('intake-confirmation');
+      const intakeForm = document.getElementById('wellness-intake-form');
+      if (confirmationBox && intakeForm && !confirmationBox.classList.contains('hidden')) {
+        confirmationBox.classList.add('hidden');
+        intakeForm.classList.remove('hidden');
+      }
+      if (planDropdown) {
+        for (let i = 0; i < planDropdown.options.length; i++) {
+          if (planDropdown.options[i].value === planLabel) {
+            planDropdown.selectedIndex = i;
+            break;
+          }
+        }
+        updateSelectedAmount();
+      }
+      document.getElementById('top-booking-form')?.scrollIntoView({ behavior: 'smooth' });
+    }
+    window.selectPlanAndScroll = selectPlanAndScroll;
+
+    function updatePhoneConstraints() {
+      const countrySelect = document.getElementById('country-code');
+      const phoneInputEl = document.getElementById('phone');
+      const hintEl = document.getElementById('phone-hint');
+      if (!countrySelect || !phoneInputEl) return;
+      const selected = countrySelect.options[countrySelect.selectedIndex];
+      const maxLen = Number(selected.getAttribute('data-max')) || 10;
+      phoneInputEl.maxLength = maxLen;
+      if (phoneInputEl.value.length > maxLen) phoneInputEl.value = phoneInputEl.value.slice(0, maxLen);
+      if (hintEl) hintEl.textContent = countrySelect.value === '+91' ? 'Enter exact 10-digit Indian mobile number.' : `Enter phone digits for ${countrySelect.value}.`;
+    }
+    window.updatePhoneConstraints = updatePhoneConstraints;
+
+    function toggleKidsAgeField() {
+      const numKids = document.getElementById('num-kids')?.value;
+      const kidsAgeInput = document.getElementById('youngest-kid-age');
+      const reqStar = document.getElementById('kid-age-required-star');
+      if (!kidsAgeInput) return;
+      if (numKids === '0') {
+        kidsAgeInput.value = '';
+        kidsAgeInput.disabled = true;
+        kidsAgeInput.required = false;
+        reqStar?.classList.add('hidden');
+        setFieldError('err-youngest-kid-age', '');
+      } else {
+        kidsAgeInput.disabled = false;
+        const hasKids = Boolean(numKids);
+        kidsAgeInput.required = hasKids;
+        reqStar?.classList.toggle('hidden', !hasKids);
+      }
+    }
+    window.toggleKidsAgeField = toggleKidsAgeField;
+
+    function toggleOtherStruggleInput() {
+      const otherCb = document.getElementById('struggle-other-cb');
+      const wrap = document.getElementById('other-struggle-wrap');
+      const textInput = document.getElementById('other-struggle-text');
+      if (!otherCb || !wrap) return;
+      wrap.classList.toggle('hidden', !otherCb.checked);
+      if (!otherCb.checked && textInput) textInput.value = '';
+    }
+    window.toggleOtherStruggleInput = toggleOtherStruggleInput;
+
+    document.getElementById('phone')?.addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/\D/g, '');
+    });
+
+    function validateIntakeForm() {
+      let valid = true;
+      ['err-name', 'err-email', 'err-phone', 'err-age', 'err-occupation', 'err-gender', 'err-city', 'err-marital', 'err-num-kids', 'err-youngest-kid-age', 'err-struggles', 'err-other-struggle'].forEach((id) => setFieldError(id, ''));
+      document.getElementById('form-general-error')?.classList.add('hidden');
+
+      const nameVal = document.getElementById('full-name').value.trim();
+      if (!hasMeaningfulLetters(nameVal, 2) || /\d/.test(nameVal)) {
+        setFieldError('err-name', 'Please enter a valid full name.');
+        valid = false;
+      }
+
+      const emailVal = document.getElementById('email').value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
+        setFieldError('err-email', 'Please enter a valid email address.');
+        valid = false;
+      }
+
+      const ccVal = document.getElementById('country-code').value;
+      const digitsOnly = document.getElementById('phone').value.replace(/\D/g, '');
+      if (ccVal === '+91' && !/^[6-9]\d{9}$/.test(digitsOnly)) {
+        setFieldError('err-phone', 'Indian mobile number (+91) must be exact 10 digits.');
+        valid = false;
+      } else if (digitsOnly.length < 7) {
+        setFieldError('err-phone', 'Please enter a valid phone number.');
+        valid = false;
+      }
+
+      const ageVal = parseInt(document.getElementById('age').value, 10);
+      if (isNaN(ageVal) || ageVal < 15 || ageVal > 90) {
+        setFieldError('err-age', 'Please enter a valid age between 15 and 90.');
+        valid = false;
+      }
+
+      if (!document.getElementById('occupation').value) {
+        setFieldError('err-occupation', 'Please select your occupation.');
+        valid = false;
+      }
+      if (!document.getElementById('gender').value) {
+        setFieldError('err-gender', 'Please select your gender.');
+        valid = false;
+      }
+      if (!hasMeaningfulLetters(document.getElementById('city').value.trim(), 2)) {
+        setFieldError('err-city', 'Please enter your city.');
+        valid = false;
+      }
+      if (!document.getElementById('marital-status').value) {
+        setFieldError('err-marital', 'Please select your marital status.');
+        valid = false;
+      }
+
+      const numKidsVal = document.getElementById('num-kids').value;
+      if (!numKidsVal) {
+        setFieldError('err-num-kids', 'Please select number of kids.');
+        valid = false;
+      } else if (numKidsVal !== '0' && document.getElementById('youngest-kid-age').value.trim() === '') {
+        setFieldError('err-youngest-kid-age', 'Please enter youngest kid age.');
+        valid = false;
+      }
+
+      const checkedStruggles = Array.from(document.querySelectorAll('input[name="struggle"]:checked')).map((cb) => cb.value);
+      if (checkedStruggles.length === 0) {
+        setFieldError('err-struggles', 'Please select at least one struggle option.');
+        valid = false;
+      } else if (checkedStruggles.includes('Other') && !hasMeaningfulLetters(document.getElementById('other-struggle-text').value.trim(), 2)) {
+        setFieldError('err-other-struggle', 'Please describe your other struggle.');
+        valid = false;
+      }
+
+      if (!valid) document.getElementById('form-general-error')?.classList.remove('hidden');
+      return valid;
+    }
+
+    function closeUpiModal() {
+      document.getElementById('upi-modal')?.classList.add('hidden');
+    }
+    window.closeUpiModal = closeUpiModal;
+
+    function copyUpiId() {
+      const btn = document.getElementById('copy-upi-btn');
+      const temp = document.createElement('textarea');
+      temp.value = MERCHANT_UPI_ID;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        if (btn) {
+          const prev = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = prev; }, 1800);
+        }
+      } finally {
+        document.body.removeChild(temp);
+      }
+    }
+    window.copyUpiId = copyUpiId;
+
+    function resetIntakeForm() {
+      const form = document.getElementById('wellness-intake-form');
+      const confirmBox = document.getElementById('intake-confirmation');
+      form?.reset();
+      window.removeFormPromoCode?.();
+      toggleKidsAgeField();
+      toggleOtherStruggleInput();
+      updatePhoneConstraints();
+      updateSelectedAmount();
+      window.__creativenixLeadPushed = false;
+      confirmBox?.classList.add('hidden');
+      form?.classList.remove('hidden');
+    }
+    window.resetIntakeForm = resetIntakeForm;
+
+    function generateUniqueUserId(fullName) {
+      const parts = String(fullName || 'USER').trim().split(/\s+/).filter(Boolean);
+      const first3 = (parts[0] || 'USR').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase().padEnd(3, 'X');
+      const last3 = (parts.length > 1 ? parts[parts.length - 1] : parts[0] || 'USR').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase().padEnd(3, 'X');
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const yyyy = String(now.getFullYear());
+      return `${first3}${last3}${dd}${mm}${yyyy}`;
+    }
+    window.generateUniqueUserId = generateUniqueUserId;
+
+    function showConfirmationCard(fullName, planText, waGroupUrl, uniqueId, waDirectUrl) {
+      const form = document.getElementById('wellness-intake-form');
+      const confirmBox = document.getElementById('intake-confirmation');
+      const confirmName = document.getElementById('confirm-name');
+      const confirmPlan = document.getElementById('confirm-plan');
+      const confirmUniqueId = document.getElementById('confirm-unique-id');
+      if (confirmName) confirmName.textContent = fullName || 'Friend';
+      if (confirmPlan) confirmPlan.textContent = planText || '3-Day FREE Trial';
+      if (confirmUniqueId) confirmUniqueId.textContent = uniqueId || '—';
+      const joinBtn = document.getElementById('join-whatsapp-group-btn');
+      if (joinBtn && waGroupUrl) joinBtn.href = waGroupUrl;
+      const waBtn = document.getElementById('confirm-whatsapp-btn');
+      if (waBtn && waDirectUrl) waBtn.href = waDirectUrl;
+      form?.classList.add('hidden');
+      confirmBox?.classList.remove('hidden');
+      confirmBox?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    window.showConfirmationCard = showConfirmationCard;
+
+    function openUpiModal(planLabel, amountNum) {
+      const modal = document.getElementById('upi-modal');
+      window.__upiBaseAmount = Number(amountNum) || 0;
+      window.__upiPlanLabel = planLabel;
+      window.__appliedCoupon = null;
+      window.refreshUpiModalAmount(amountNum, 0, '');
+      modal?.classList.remove('hidden');
+    }
+
+    window.refreshUpiModalAmount = function (finalAmount, discountAmt = 0, couponCode = '') {
+      const baseAmount = Number(window.__upiBaseAmount) || 0;
+      const planLabel = window.__upiPlanLabel || 'Wellness Program';
+      const safeFinal = Math.max(0, Math.round(Number(finalAmount) || 0));
+      const amountFormatted = `₹${safeFinal.toLocaleString('en-IN')}`;
+      const upiUri = `upi://pay?pa=${encodeURIComponent(MERCHANT_UPI_ID)}&pn=${encodeURIComponent(MERCHANT_NAME)}&am=${safeFinal}&cu=INR&tn=${encodeURIComponent(planLabel.slice(0, 45))}`;
+      document.getElementById('upi-plan-label').textContent = couponCode ? `${planLabel} (Coupon: ${couponCode})` : planLabel;
+      const origDisplay = document.getElementById('upi-original-amount-display');
+      if (origDisplay) {
+        origDisplay.textContent = `₹${baseAmount.toLocaleString('en-IN')}`;
+        origDisplay.classList.toggle('hidden', !(discountAmt > 0 && baseAmount > safeFinal));
+      }
+      document.getElementById('upi-amount-display').textContent = amountFormatted;
+      document.getElementById('upi-qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
+      document.getElementById('upi-deep-link').href = upiUri;
+    };
+  </script>
+
+  <!-- FIREBASE FIRESTORE INTEGRATION -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, onSnapshot, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCYE26mXsoadY9ox_FvbIION9CVKislaQc",
+      authDomain: "fit-with-pramila-cd79f.firebaseapp.com",
+      projectId: "fit-with-pramila-cd79f",
+      storageBucket: "fit-with-pramila-cd79f.firebasestorage.app",
+      messagingSenderId: "453938937512",
+      appId: "1:453938937512:web:2a0b6c51057075ad9a4c9d",
+      measurementId: "G-L50N1XZT3G"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let pendingLeadData = null;
+    let liveDiscountCoupons = [];
+    const intakeForm = document.getElementById('wellness-intake-form');
+    const upiConfirmForm = document.getElementById('upi-confirm-form');
+
+    async function saveLeadToFirebase(payload) {
+      await signInAnonymously(auth);
+      return await addDoc(collection(db, 'wellness_leads'), {
+        ...payload,
+        sourcePage: 'index.html',
+        source: 'referral',
+        createdAt: serverTimestamp(),
+        createdAtMs: Date.now()
+      });
+    }
+
+    function pushLeadOnce({ offerTier, leadValue, leadId, userUniqueId, paymentMethod, city }) {
+      if (window.__creativenixLeadPushed) return;
+      window.__creativenixLeadPushed = true;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'wellness_lead_saved',
+        offer_tier: offerTier || '',
+        value: Number(leadValue) || 0,
+        currency: 'INR',
+        lead_id: leadId || '',
+        user_unique_id: userUniqueId || '',
+        payment_method: paymentMethod || '',
+        city: city || ''
+      });
+    }
+
+    window.skipPaymentAndJoinGroup = function () {
+      closeUpiModal();
+      if (pendingLeadData) {
+        showConfirmationCard(
+          pendingLeadData.fullName,
+          `${pendingLeadData.selectedPlan} (${pendingLeadData.amountFormatted} — Pay Later)`,
+          WHATSAPP_GROUP_INVITE_URL,
+          pendingLeadData.userUniqueId
+        );
+      }
+      window.open(WHATSAPP_GROUP_INVITE_URL, '_blank', 'noopener,noreferrer');
+    };
+
+    window.applyFormPromoCode = function () {
+      const codeInput = document.getElementById('form-promo-input');
+      const feedbackEl = document.getElementById('form-promo-feedback');
+      const applyBtn = document.getElementById('form-apply-promo-btn');
+      const removeBtn = document.getElementById('form-remove-promo-btn');
+      const freeTrialOption = document.getElementById('free-trial-option');
+      const planSelect = document.getElementById('selected-plan');
+      const enteredCode = codeInput?.value.trim().toUpperCase() || '';
+
+      if (enteredCode === 'NEWYEAR27') {
+        if (freeTrialOption) {
+          freeTrialOption.disabled = false;
+          freeTrialOption.textContent = '🎁 3-Day FREE Trial — ₹0 (Unlocked with NEWYEAR27)';
+        }
+        if (planSelect) planSelect.value = '3-Day Free Trial (Live Zoom Yoga & Wellness Classes)';
+        window.__appliedCoupon = { code: 'NEWYEAR27', discountType: 'unlock_free_trial', discountValue: 100, discountAmount: 0, originalAmount: 0, finalAmount: 0 };
+        codeInput.disabled = true;
+        applyBtn?.classList.add('hidden');
+        removeBtn?.classList.remove('hidden');
+        if (feedbackEl) {
+          feedbackEl.textContent = '🎉 Promocode NEWYEAR27 applied! 3-Day FREE Trial (₹0) is now unlocked.';
+          feedbackEl.className = 'text-[11px] font-semibold text-emerald-700';
+          feedbackEl.classList.remove('hidden');
+        }
+        window.updateSelectedAmount();
+        return;
+      }
+
+      const { amount } = window.getSelectedPlanInfo();
+      const matched = liveDiscountCoupons.find((c) => String(c.code || '').toUpperCase() === enteredCode && c.status !== 'inactive');
+      if (!matched || amount <= 0) {
+        if (feedbackEl) {
+          feedbackEl.textContent = 'Invalid or expired coupon code. Use NEWYEAR27 to unlock the 3-Day Free Trial.';
+          feedbackEl.className = 'text-[11px] font-semibold text-red-600';
+          feedbackEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const discountVal = Number(matched.discountValue) || 0;
+      const discountAmt = matched.discountType === 'flat' ? Math.min(amount, discountVal) : Math.round((amount * discountVal) / 100);
+      const finalAmt = Math.max(0, amount - discountAmt);
+      window.__appliedCoupon = { code: enteredCode, discountType: matched.discountType, discountValue: discountVal, discountAmount: discountAmt, originalAmount: amount, finalAmount: finalAmt };
+      codeInput.disabled = true;
+      applyBtn?.classList.add('hidden');
+      removeBtn?.classList.remove('hidden');
+      if (feedbackEl) {
+        feedbackEl.textContent = `🎉 Coupon "${enteredCode}" applied! You saved ₹${discountAmt.toLocaleString('en-IN')}.`;
+        feedbackEl.className = 'text-[11px] font-semibold text-emerald-700';
+        feedbackEl.classList.remove('hidden');
+      }
+      window.updateSelectedAmount();
+    };
+
+    window.removeFormPromoCode = function () {
+      const codeInput = document.getElementById('form-promo-input');
+      const feedbackEl = document.getElementById('form-promo-feedback');
+      const applyBtn = document.getElementById('form-apply-promo-btn');
+      const removeBtn = document.getElementById('form-remove-promo-btn');
+      const freeTrialOption = document.getElementById('free-trial-option');
+      const planSelect = document.getElementById('selected-plan');
+
+      if (window.__appliedCoupon?.code === 'NEWYEAR27' && freeTrialOption) {
+        freeTrialOption.disabled = true;
+        freeTrialOption.textContent = '🔒 3-Day FREE Trial — Enter Promocode NEWYEAR27 to Unlock';
+        if (planSelect?.value === '3-Day Free Trial (Live Zoom Yoga & Wellness Classes)') {
+          planSelect.value = '₹499 — 1-Week Trial (30-min 1-on-1 Coaching + 5 Live Fitness Classes)';
+        }
+      }
+      window.__appliedCoupon = null;
+      if (codeInput) { codeInput.disabled = false; codeInput.value = ''; }
+      applyBtn?.classList.remove('hidden');
+      removeBtn?.classList.add('hidden');
+      feedbackEl?.classList.add('hidden');
+      window.updateSelectedAmount();
+    };
+
+    window.applyUpiPromoCode = function () {
+      const codeInput = document.getElementById('upi-promo-input');
+      const feedbackEl = document.getElementById('upi-promo-feedback');
+      const enteredCode = codeInput?.value.trim().toUpperCase() || '';
+      const baseAmount = Number(window.__upiBaseAmount) || 0;
+      const matched = liveDiscountCoupons.find((c) => String(c.code || '').toUpperCase() === enteredCode && c.status !== 'inactive');
+      if (!matched) {
+        if (feedbackEl) {
+          feedbackEl.textContent = 'Invalid or expired promo code.';
+          feedbackEl.className = 'text-[11px] font-semibold text-red-600';
+          feedbackEl.classList.remove('hidden');
+        }
+        return;
+      }
+      const discountVal = Number(matched.discountValue) || 0;
+      const discountAmt = matched.discountType === 'flat' ? Math.min(baseAmount, discountVal) : Math.round((baseAmount * discountVal) / 100);
+      const finalAmt = Math.max(0, baseAmount - discountAmt);
+      window.__appliedCoupon = { code: enteredCode, discountAmount: discountAmt, finalAmount: finalAmt };
+      if (pendingLeadData) {
+        pendingLeadData.couponCode = enteredCode;
+        pendingLeadData.discountAmount = discountAmt;
+        pendingLeadData.amountPaid = finalAmt;
+        pendingLeadData.amountFormatted = `₹${finalAmt.toLocaleString('en-IN')}`;
+      }
+      window.refreshUpiModalAmount(finalAmt, discountAmt, enteredCode);
+      codeInput.disabled = true;
+      document.getElementById('apply-promo-btn')?.classList.add('hidden');
+      document.getElementById('remove-promo-btn')?.classList.remove('hidden');
+      if (feedbackEl) {
+        feedbackEl.textContent = `🎉 Promo "${enteredCode}" applied!`;
+        feedbackEl.className = 'text-[11px] font-semibold text-emerald-700';
+        feedbackEl.classList.remove('hidden');
+      }
+    };
+
+    window.removeUpiPromoCode = function () {
+      const codeInput = document.getElementById('upi-promo-input');
+      const baseAmount = Number(window.__upiBaseAmount) || 0;
+      window.__appliedCoupon = null;
+      if (pendingLeadData) {
+        pendingLeadData.couponCode = '';
+        pendingLeadData.discountAmount = 0;
+        pendingLeadData.amountPaid = baseAmount;
+        pendingLeadData.amountFormatted = `₹${baseAmount.toLocaleString('en-IN')}`;
+      }
+      window.refreshUpiModalAmount(baseAmount, 0, '');
+      if (codeInput) { codeInput.disabled = false; codeInput.value = ''; }
+      document.getElementById('apply-promo-btn')?.classList.remove('hidden');
+      document.getElementById('remove-promo-btn')?.classList.add('hidden');
+      document.getElementById('upi-promo-feedback')?.classList.add('hidden');
+    };
+
+    if (intakeForm) {
+      intakeForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!validateIntakeForm()) return;
+
+        const submitBtn = document.getElementById('submit-intake-btn');
+        const originalHtml = submitBtn ? submitBtn.innerHTML : '';
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Saving Your Booking...'; }
+
+        try {
+          const fullName = document.getElementById('full-name').value.trim();
+          const email = document.getElementById('email').value.trim();
+          const countryCode = document.getElementById('country-code').value;
+          const phone = `${countryCode} ${document.getElementById('phone').value.replace(/\D/g, '')}`;
+          const age = Number(document.getElementById('age').value);
+          const occupation = document.getElementById('occupation').value;
+          const gender = document.getElementById('gender').value;
+          const city = document.getElementById('city').value.trim();
+          const maritalStatus = document.getElementById('marital-status').value;
+          const numKids = document.getElementById('num-kids').value;
+          const youngestKidAge = numKids === '0' ? 'N/A' : document.getElementById('youngest-kid-age').value.trim();
+          const checkedStruggles = Array.from(document.querySelectorAll('input[name="struggle"]:checked')).map((cb) => cb.value);
+          const otherStruggleDetail = checkedStruggles.includes('Other') ? document.getElementById('other-struggle-text').value.trim() : '';
+          const problem = checkedStruggles.map((s) => (s === 'Other' && otherStruggleDetail ? `Other: ${otherStruggleDetail}` : s)).join(', ');
+
+          const { planName, amount } = getSelectedPlanInfo();
+          const coupon = window.__appliedCoupon || null;
+          const finalAmount = coupon && amount > 0 ? Number(coupon.finalAmount ?? amount) : amount;
+          const userUniqueId = generateUniqueUserId(fullName);
+
+          pendingLeadData = {
+            userUniqueId, fullName, email, countryCode, phone, age, occupation, gender, city,
+            maritalStatus, numKids, youngestKidAge, biggestStruggles: checkedStruggles, otherStruggleDetail, problem,
+            selectedPlan: planName, originalAmount: amount, couponCode: coupon ? coupon.code : '',
+            discountAmount: coupon && amount > 0 ? Number(coupon.discountAmount ?? 0) : 0,
+            amountPaid: finalAmount, amountFormatted: finalAmount > 0 ? `₹${finalAmount.toLocaleString('en-IN')}` : '₹0 (Free)',
+            paymentMethod: finalAmount > 0 ? 'Pending UPI Modal' : 'Free Trial / Assessment',
+            paymentStatus: finalAmount > 0 ? 'Form Submitted (Pending UPI)' : 'Confirmed (Free)',
+            upiTransactionId: ''
+          };
+
+          const savedDocRef = await saveLeadToFirebase(pendingLeadData);
+          pushLeadOnce({ offerTier: planName, leadValue: finalAmount, leadId: savedDocRef?.id || '', userUniqueId, paymentMethod: pendingLeadData.paymentMethod, city });
+
+          if (finalAmount > 0) {
+            openUpiModal(planName, amount);
+          } else {
+            const waMsg = encodeURIComponent(
+              `Hi Pramila! I claimed the *${planName}*.\n\n` +
+              `*Name:* ${fullName}\n` +
+              `*Phone:* ${phone}\n` +
+              `*Email:* ${email}\n` +
+              `*City:* ${city}\n` +
+              `*Struggles:* ${problem}`
+            );
+            const waDirectUrl = `https://wa.me/${COACH_WHATSAPP_NUMBER}?text=${waMsg}`;
+            showConfirmationCard(
+              fullName,
+              planName.includes('3-Day') ? '3-Day FREE Trial' : planName,
+              WHATSAPP_GROUP_INVITE_URL,
+              userUniqueId,
+              waDirectUrl
+            );
+          }
+        } catch (err) {
+          console.error('Form submit error:', err);
+          const generalErr = document.getElementById('form-general-error');
+          if (generalErr) {
+            generalErr.textContent = 'Could not save your booking right now. Please try again.';
+            generalErr.classList.remove('hidden');
+          }
+        } finally {
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = originalHtml; }
+        }
+      });
+    }
+
+    if (upiConfirmForm) {
+      upiConfirmForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!pendingLeadData) return;
+        const utrInput = document.getElementById('upi-utr').value.trim();
+        const paymentRef = utrInput || 'Screenshot via WhatsApp';
+
+        await saveLeadToFirebase({
+          ...pendingLeadData,
+          paymentMethod: 'UPI + WhatsApp Receipt',
+          paymentStatus: utrInput ? 'Paid (UTR Submitted + WhatsApp)' : 'Submitted (Awaiting Screenshot Verification)',
+          upiTransactionId: paymentRef
+        });
+
+        const waMsg = encodeURIComponent(
+          `Hi Pramila! I have just paid *${pendingLeadData.amountFormatted}* via UPI for *${pendingLeadData.selectedPlan}*.\n\n` +
+          `*Member ID:* ${pendingLeadData.userUniqueId}\n` +
+          `*Name:* ${pendingLeadData.fullName}\n` +
+          `*Phone:* ${pendingLeadData.phone}\n` +
+          `*Email:* ${pendingLeadData.email}\n` +
+          `*City:* ${pendingLeadData.city}\n` +
+          `*Struggles:* ${pendingLeadData.problem}\n` +
+          `*UPI Ref:* ${paymentRef}\n\n` +
+          `Attaching my payment screenshot below 👇`
+        );
+        const waDirectUrl = `https://wa.me/${COACH_WHATSAPP_NUMBER}?text=${waMsg}`;
+
+        closeUpiModal();
+        showConfirmationCard(
+          pendingLeadData.fullName,
+          `${pendingLeadData.selectedPlan} (${pendingLeadData.amountFormatted})`,
+          WHATSAPP_GROUP_INVITE_URL,
+          pendingLeadData.userUniqueId,
+          waDirectUrl
+        );
+        window.open(waDirectUrl, '_blank', 'noopener,noreferrer');
+      });
+    }
+
+    signInAnonymously(auth).then(() => {
+      onSnapshot(collection(db, 'discount_coupons'), (snapshot) => {
+        liveDiscountCoupons = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+      }, () => {});
+    }).catch(() => {});
+  </script>
+</body>
+</html>
